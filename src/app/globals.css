@@ -1,26 +1,133 @@
 @import "tailwindcss";
 
+/* Clearday tokens. See DESIGN.md before adding anything. */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  color-scheme: light dark;
+  --bg: oklch(0.985 0.004 70);
+  --surface: oklch(1 0 0);
+  --ink: oklch(0.24 0.012 70);
+  --ink-2: oklch(0.49 0.012 70);
+  --line: oklch(0.92 0.006 70);
+  --accent: oklch(0.55 0.17 40);
+  --on-accent: oklch(1 0 0);
+  --shadow-raised: 0 0 0 1px rgb(0 0 0 / 0.06), 0 1px 2px -1px rgb(0 0 0 / 0.06), 0 2px 4px rgb(0 0 0 / 0.04);
+  --shadow-float: 0 0 0 1px rgb(0 0 0 / 0.06), 0 4px 8px -2px rgb(0 0 0 / 0.08), 0 12px 24px -6px rgb(0 0 0 / 0.08);
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --bg: oklch(0.17 0.006 70);
+    --surface: oklch(0.215 0.007 70);
+    --ink: oklch(0.94 0.006 70);
+    --ink-2: oklch(0.72 0.01 70);
+    --line: oklch(0.28 0.008 70);
+    --accent: oklch(0.74 0.14 45);
+    --on-accent: oklch(0.17 0.006 70);
+    --shadow-raised: 0 0 0 1px rgb(255 255 255 / 0.08);
+    --shadow-float: 0 0 0 1px rgb(255 255 255 / 0.1), 0 12px 24px -6px rgb(0 0 0 / 0.5);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --font-sans: var(--font-hanken);
 }
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+h1, h2 { text-wrap: balance; }
+.num { font-variant-numeric: tabular-nums; }
+input { font-size: max(16px, 1em); } /* no iOS zoom on focus */
+
+:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent);
+}
+
+.shadow-raised { box-shadow: var(--shadow-raised); }
+.shadow-float { box-shadow: var(--shadow-float); }
+
+/* Press feedback on touch-down */
+.pressable { transition: transform 160ms var(--ease-out), background-color 150ms ease, color 150ms ease; }
+.pressable:active { transform: scale(0.97); }
+
+/* Checkbox: the check draws itself */
+.check-path {
+  stroke-dasharray: 14;
+  stroke-dashoffset: 14;
+  transition: stroke-dashoffset 160ms var(--ease-out);
+}
+[aria-checked="true"] .check-path { stroke-dashoffset: 0; }
+
+/* Strike-through draws left to right (works across wrapped lines) */
+.strike {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: 0 58%;
+  background-size: 0% 1.5px;
+  transition: background-size 160ms var(--ease-out), color 150ms ease;
+}
+.strike[data-done="true"] { background-size: 100% 1.5px; }
+
+/* Composer: the focus ring wraps the whole field, not just the input */
+.composer { transition: box-shadow 150ms ease; }
+/* Neutral, not accent: the field is focused most of the time, and orange means "action" */
+.composer:focus-within { box-shadow: 0 0 0 1px color-mix(in oklch, var(--ink-2) 55%, transparent), var(--shadow-raised); }
+.composer input:focus-visible { box-shadow: none; }
+.row input:focus-visible { box-shadow: none; } /* editing is already obvious: caret + row tint */
+.row[data-editing="true"] { background: var(--surface); }
+
+/* New rows arrive quietly (adding happens often) */
+@keyframes row-in { from { opacity: 0; transform: translateY(4px); } }
+.row-in { animation: row-in 150ms var(--ease-out); }
+
+/* Toast */
+/* Tailwind centers with the `translate` property, so animate `transform` only */
+@keyframes toast-in { from { opacity: 0; transform: translateY(8px) scale(0.97); } }
+.toast-in { animation: toast-in 200ms var(--ease-out); }
+
+/* The signature moment: "Clear day." */
+@keyframes horizon { from { transform: scaleX(0); } }
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } }
+.clear-play .horizon { animation: horizon 300ms var(--ease-out) both; transform-origin: left; }
+.clear-play .rise { animation: rise 300ms var(--ease-out) both; }
+.clear-play .rise-2 { animation: rise 300ms var(--ease-out) 80ms both; }
+
+/* Row actions: on hover/focus with a mouse; on touch, only while the row is being edited (tap a task). */
+.row-actions { opacity: 0; transition: opacity 150ms ease; }
+.row:hover .row-actions, .row:focus-within .row-actions { opacity: 1; }
+@media (hover: hover) { .row[data-editing="true"] .row-actions { display: none; } }
+@media (hover: none) {
+  .row-actions { display: none; opacity: 1; }
+  .row[data-editing="true"] .row-actions { display: flex; }
+}
+
+/* Small-looking controls with a 44px touch target */
+.hit { position: relative; }
+@media (hover: none) { .hit::after { content: ""; position: absolute; inset: -6px -2px; } }
+
+.toast-pos { bottom: max(24px, calc(env(safe-area-inset-bottom) + 12px)); }
+
+@media (prefers-reduced-motion: reduce) {
+  .row-in, .toast-in { animation-name: fade-in; }
+  .clear-play .horizon { animation: none; }
+  .clear-play .rise, .clear-play .rise-2 { animation-name: fade-in; }
+  .pressable:active { transform: none; }
+}
+@keyframes fade-in { from { opacity: 0; } }
+
+/* Skeleton shown for one frame while local data loads */
+@keyframes pulse-soft { 50% { opacity: 0.5; } }
+.skeleton { background: var(--line); border-radius: 6px; animation: pulse-soft 1.6s ease-in-out infinite; }
