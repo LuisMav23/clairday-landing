@@ -166,7 +166,7 @@ export default function Home({ searchParams }: PageProps<"/">) {
           <h2>Yours, and nobody else’s.</h2>
           <dl>
             <div><dt>No account</dt><dd>Open it and start typing. There’s nothing to sign up for.</dd></div>
-            <div><dt>Data not collected</dt><dd>Your tasks stay on your Mac. The app sends nothing anywhere.</dd></div>
+            <div><dt>Your tasks are private</dt><dd>Clairday stores your tasks on your Mac and syncs them through your own iCloud account when sync is on. We can’t read your tasks.</dd></div>
             <div><dt>Works offline</dt><dd>On a plane or in a tunnel, it behaves the same.</dd></div>
             <div><dt>Your next meeting, in the list</dt><dd>Clairday reads Apple Calendar, and through it any Google or Exchange account you’ve added to your Mac.</dd></div>
           </dl>
