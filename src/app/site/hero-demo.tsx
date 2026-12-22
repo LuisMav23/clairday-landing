@@ -1,51 +1,57 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { Fragment, useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { Headphones, Send, ToggleLeft, WeatherMoon, type JiggiconHandle } from "jiggicons-react";
-import { dueLabel, startOfDay } from "@/lib/dates";
-import { parseInput, type Parsed } from "@/lib/parse";
+import { startOfDay } from "@/lib/dates";
+import { Glyph } from "../app/clairday/glyph";
+import { ChipLine, Facts, Tick, read } from "./bits";
+import { NONE, heldKeys, useHeld } from "./hero-keys";
 import { FULL, cue, siteSound } from "./sound";
 
 /**
- * The hero: a desk with an editor open, and the Quick Entry panel one keystroke away.
+ * The hero: a live Quick Entry panel over the dawn sky.
  * ⌃⇧Space (or a click on the keys) opens it, like the Mac app. Typing uses the real parser,
- * so "tomorrow", "every friday", "someday" and #tags turn into chips as you type.
+ * so "tomorrow 4pm", "every friday", "someday" and #tags turn into chips as you type.
  *
+ * On load, after the headline is in, the keys press themselves (here and in the headline's
+ * "Press ⌃⇧Space") and Quick Entry pops up, so the page shows what the shortcut does.
  * Motion follows the app's rules: opening by keyboard is instant (the hotkey stays a reflex),
  * a click gets a short scale-in; new rows slide in, finished rows linger then fold away, and
  * "Clear day." is the one moment with the moon's motion, the horizon line and its sound.
  */
 
-type Item = { id: number; text: string; meta: string[]; done: boolean; leaving: boolean };
+type Item = { id: number; text: string; meta: string[]; today: boolean; done: boolean; leaving: boolean };
 
 const START: Item[] = [
-  { id: 1, text: "Ship v2", meta: ["due Fri", "#work"], done: false, leaving: false },
-  { id: 2, text: "Reply to Mara about the March invoice", meta: ["#acme"], done: false, leaving: false },
-  { id: 3, text: "Stand-up notes", meta: ["every weekday"], done: false, leaving: false },
+  { id: 1, text: "Ship v2", meta: ["due Fri", "pin:", "#work"], today: true, done: false, leaving: false },
+  { id: 2, text: "Reply to Mara about the March invoice", meta: ["#acme"], today: true, done: false, leaving: false },
+  { id: 3, text: "Stand-up notes", meta: ["repeat:Weekdays"], today: true, done: false, leaving: false },
 ];
-const TRIES = ["Call Anna tomorrow #home", "Pay rent every friday", "Learn Rust someday"];
-const REPEAT = { daily: "every day", weekdays: "every weekday", weekly: "every week" } as const;
-const WEEKDAY = new Intl.DateTimeFormat("en-US", { weekday: "long" });
+const TRIES = ["Call Anna tomorrow 4pm #home", "Pay rent every friday", "Learn Rust someday"];
 const LINGER_MS = 650; // the check stays visible before the row folds away (as in the app)
 const FOLD_MS = 220;
-
-function chips(p: Parsed, today: number): string[] {
-  const out: string[] = [];
-  if (p.repeat === "weekly" && p.due !== null) out.push(`every ${WEEKDAY.format(p.due)}`);
-  else if (p.repeat) out.push(REPEAT[p.repeat]);
-  else if (p.someday) out.push("Someday");
-  else if (p.due !== null) out.push(dueLabel(p.due, today));
-  for (const t of p.tags) out.push(`#${t}`);
-  return out;
-}
+/** The intro on load: when each key goes down, when the panel opens, when the keys come up. */
+const INTRO = { ctrl: 1100, shift: 1280, space: 1460, open: 1560, up: 1800 };
 
 export function HeroDemo() {
+  // Closed at first: the intro opens it (at once with Reduce Motion).
   const [open, setOpen] = useState<false | "key" | "click">(false);
-  const [draft, setDraft] = useState("");
+  // The parser generates task IDs. Keep it in event handlers so the sample can be prerendered.
+  const [draft, setText] = useState(TRIES[0]);
+  const [parsed, setParsed] = useState<Omit<ReturnType<typeof read>, "due" | "someday"> | null>({
+    text: "Call Anna", chips: ["calendar:Tomorrow", "bell:4:00 PM", "#home"],
+    facts: ["Tomorrow", "bell:4:00 PM", "#home"], today: false,
+  });
+  const setDraft = (text: string) => {
+    setText(text);
+    const now = Date.now();
+    setParsed(text.trim() && !text.startsWith("/") ? read(text, startOfDay(now), now) : null);
+  };
+  const [example, setExample] = useState(0);
   const [items, setItems] = useState<Item[]>(START);
   const [freshId, setFreshId] = useState<number | null>(null);
   const [cleared, setCleared] = useState(false); // the day was just cleared here, not on load
-  const [held, setHeld] = useState({ ctrl: false, shift: false, space: false });
+  const held = useHeld();
   const [flash, setFlash] = useState(false);
   const soundOn = useSyncExternalStore(siteSound.subscribe, siteSound.getSnapshot, siteSound.getServerSnapshot);
   const input = useRef<HTMLInputElement>(null);
@@ -54,10 +60,12 @@ export function HeroDemo() {
   const deskVisible = useRef(false);
   const nextId = useRef(10);
 
-  // The day is read only once someone types, never while the page is prerendered.
-  const parsed = useMemo(() => (draft.trim() ? { p: parseInput(draft, startOfDay()), today: startOfDay() } : null), [draft]);
-  const preview = parsed ? chips(parsed.p, parsed.today) : [];
+  const searching = draft.startsWith("/");
+  const found = searching ? items.filter((t) => t.text.toLowerCase().includes(draft.slice(1).trim().toLowerCase())) : items;
+  // Today first; of what was put off to another day, only the latest, so the panel keeps its size.
+  const listed = searching ? found.slice(0, 4) : [...items.filter((t) => t.today).slice(0, 4), ...items.filter((t) => !t.today).slice(0, 1)];
   const allDone = items.length === 0;
+  const left = items.filter((t) => t.today && !t.done).length;
 
   const toggle = useCallback((how: "key" | "click") => {
     setOpen((o) => {
@@ -75,12 +83,33 @@ export function HeroDemo() {
     return () => io.disconnect();
   }, []);
 
+  // The intro: ⌃, ⇧, Space go down one after another, Quick Entry pops up, the keys come up.
+  // It only plays with motion welcome (html.anim); if someone opens the panel first, it leaves it be.
+  useEffect(() => {
+    if (!document.documentElement.classList.contains("anim")) {
+      const t = setTimeout(() => setOpen((o) => o || "key"));
+      return () => clearTimeout(t);
+    }
+    const at = (ms: number, fn: () => void) => setTimeout(fn, ms);
+    const timers = [
+      at(INTRO.ctrl, () => heldKeys.set({ ctrl: true, shift: false, space: false })),
+      at(INTRO.shift, () => heldKeys.set({ ctrl: true, shift: true, space: false })),
+      at(INTRO.space, () => heldKeys.set({ ctrl: true, shift: true, space: true })),
+      at(INTRO.open, () => setOpen((o) => o || "click")),
+      at(INTRO.up, () => heldKeys.set(NONE)),
+    ];
+    return () => {
+      timers.forEach(clearTimeout);
+      heldKeys.set(NONE);
+    };
+  }, []);
+
   // ⌃⇧Space, as on the Mac. The keys light up while held.
   useEffect(() => {
     const set = (e: KeyboardEvent, down: boolean) => {
-      if (e.key === "Control") setHeld((h) => ({ ...h, ctrl: down }));
-      else if (e.key === "Shift") setHeld((h) => ({ ...h, shift: down }));
-      else if (e.code === "Space") setHeld((h) => ({ ...h, space: down && e.ctrlKey && e.shiftKey }));
+      if (e.key === "Control") heldKeys.set((h) => ({ ...h, ctrl: down }));
+      else if (e.key === "Shift") heldKeys.set((h) => ({ ...h, shift: down }));
+      else if (e.code === "Space") heldKeys.set((h) => ({ ...h, space: down && e.ctrlKey && e.shiftKey }));
     };
     const onDown = (e: KeyboardEvent) => {
       set(e, true);
@@ -90,7 +119,7 @@ export function HeroDemo() {
       }
     };
     const onUp = (e: KeyboardEvent) => set(e, false);
-    const onBlur = () => setHeld({ ctrl: false, shift: false, space: false });
+    const onBlur = () => heldKeys.set(NONE);
     window.addEventListener("keydown", onDown);
     window.addEventListener("keyup", onUp);
     window.addEventListener("blur", onBlur);
@@ -117,8 +146,7 @@ export function HeroDemo() {
   const add = () => {
     if (!parsed) return;
     const id = nextId.current++;
-    const meta = chips(parsed.p, parsed.today);
-    setItems((list) => [{ id, text: parsed.p.text, meta, done: false, leaving: false }, ...list]);
+    setItems((list) => [{ id, text: parsed.text, meta: parsed.facts, today: parsed.today, done: false, leaving: false }, ...list]);
     setFreshId(id);
     setCleared(false);
     setDraft("");
@@ -143,39 +171,6 @@ export function HeroDemo() {
   return (
     <div className="demo">
       <div ref={desk} className={`desk${open ? " is-open" : ""}`}>
-        <div className="editor" aria-hidden="true">
-          <div className="editor-bar">
-            <i /><i /><i />
-            <span>invoice.ts</span>
-          </div>
-          <div className="editor-code">
-            {[
-              ["p", 34], ["g", 52, 1], ["o", 28, 1], ["g", 40, 2], ["b", 22, 2], ["g", 46, 1],
-              ["", 0], ["p", 30], ["g", 58, 1], ["n", 24, 2], ["o", 36, 1], ["g", 20], ["", 0], ["p", 44], ["g", 50, 1],
-            ].map(([c, w, indent], i) => (
-              <div key={i} className="line">
-                <span className="ln">{i + 1}</span>
-                {c ? <span className={`bar bar-${c}`} style={{ width: `${w}%`, marginLeft: `${((indent as number) ?? 0) * 6}%` }} /> : null}
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <button
-          type="button"
-          className="sound-toggle"
-          aria-pressed={soundOn}
-          aria-label={soundOn ? "Sound on" : "Sound off"}
-          title={soundOn ? "Sound on" : "Sound off"}
-          onClick={() => {
-            siteSound.set(!soundOn);
-            if (!soundOn) cue(Headphones.icon, FULL, true); // let people hear what they just turned on
-          }}
-        >
-          <Headphones size={16} animate="click" />
-          <span>{soundOn ? "Sound on" : "Sound off"}</span>
-        </button>
-
         {open && (
           <div className={`panel${open === "click" ? " panel-pop" : ""}`} role="dialog" aria-label="Quick Entry">
             <form
@@ -185,29 +180,33 @@ export function HeroDemo() {
                 add();
               }}
             >
-              <span className="plus" aria-hidden="true">+</span>
+              <span className="plus" aria-hidden="true"><Glyph name={searching ? "search" : "plus"} size={18} width={1.6} /></span>
               <input
                 ref={input}
                 value={draft}
+                onFocus={(e) => { if (TRIES.includes(draft)) e.target.select(); }}
                 onChange={(e) => setDraft(e.target.value)}
                 onKeyDown={(e) => {
                   if (e.key === "Escape") setOpen(false);
                 }}
-                placeholder="What’s on your mind?"
+                placeholder="Add a task, or / to search"
                 aria-label="New task"
                 autoComplete="off"
                 spellCheck={false}
                 enterKeyHint="done"
               />
-              {preview.length > 0 && (
-                <span className="chips" aria-live="polite">
-                  {preview.map((c) => (
-                    <span key={c} className="chip">{c}</span>
-                  ))}
+              {!draft && (
+                <span className="panel-clock" aria-hidden="true">
+                  <Glyph name="sunrise" size={16} width={1.4} />
+                  8:58 AM
                 </span>
               )}
             </form>
+            {parsed && <ChipLine chips={parsed.chips} />}
 
+            {!allDone && !searching && (
+              <div className="panel-head"><b>Today</b> {left} left</div>
+            )}
             <ul className="panel-list">
               {allDone ? (
                 <li className={`panel-clear${cleared ? " clear-play" : ""}`} role="status">
@@ -218,83 +217,63 @@ export function HeroDemo() {
                   <span className="horizon" aria-hidden="true" />
                 </li>
               ) : (
-                items.slice(0, 4).map((t) => (
+                listed.map((t, i) => (
+                  <Fragment key={t.id}>
+                  {!searching && !t.today && listed[i - 1]?.today !== false && <li className="panel-sub">Coming up</li>}
                   <li
-                    key={t.id}
                     className={[t.done && "is-done", t.leaving && "is-leaving", t.id === freshId && "row-in"].filter(Boolean).join(" ")}
                   >
                     <div className="row-inner">
-                      <button
-                        type="button"
-                        className="tick"
-                        role="checkbox"
-                        aria-checked={t.done}
-                        aria-label={`Complete ${t.text}`}
-                        disabled={t.done}
-                        onClick={() => complete(t.id)}
-                      >
-                        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 8.4 6.8 11 12 5.4" /></svg>
-                      </button>
+                      <Tick done={t.done} label={`Complete ${t.text}`} onClick={() => complete(t.id)} />
                       <span className="row">
                         <span className="title">{t.text}</span>
-                        {t.meta.length > 0 && <span className="meta">{t.meta.join("   ")}</span>}
+                        <Facts facts={t.meta} />
                       </span>
                     </div>
                   </li>
+                  </Fragment>
                 ))
               )}
             </ul>
-
-            <div className="panel-foot" aria-hidden="true">
-              <span><kbd>↵</kbd> add</span>
-              <span><kbd>esc</kbd> close</span>
-              <span className="foot-note">{allDone ? "Type another, or come back tomorrow" : "Tick a circle to finish it"}</span>
-            </div>
           </div>
         )}
-
-        <button
-          type="button"
-          className="keys"
-          onClick={clickKeys}
-          aria-label={open ? "Close Quick Entry (Control Shift Space)" : "Open Quick Entry (Control Shift Space)"}
-          aria-expanded={!!open}
-        >
-          <span className={`key${pressed(held.ctrl)}`}>⌃</span>
-          <span className={`key${pressed(held.shift)}`}>⇧</span>
-          <span className={`key key-space${pressed(held.space)}`}>Space</span>
-        </button>
+        <div className="demo-tools">
+          <button
+            type="button"
+            className="keys"
+            onClick={clickKeys}
+            aria-label={open ? "Close Quick Entry (Control Shift Space)" : "Open Quick Entry (Control Shift Space)"}
+            aria-expanded={!!open}
+          >
+            {!open && <span>Open Quick Entry</span>}
+            <span className={`key${pressed(held.ctrl)}`}>⌃</span>
+            <span className={`key${pressed(held.shift)}`}>⇧</span>
+            <span className={`key key-space${pressed(held.space)}`}>Space</span>
+          </button>
+          {open && (
+            <button className="try" type="button" onClick={() => {
+              const next = (example + 1) % TRIES.length;
+              setExample(next);
+              setDraft(TRIES[next]);
+              input.current?.focus({ preventScroll: true });
+            }}>Try another example</button>
+          )}
+          <button
+            type="button"
+            className="sound-toggle"
+            aria-pressed={soundOn}
+            aria-label={soundOn ? "Sound on" : "Sound off"}
+            title={soundOn ? "Sound on" : "Sound off"}
+            onClick={() => {
+              siteSound.set(!soundOn);
+              if (!soundOn) cue(Headphones.icon, FULL, true); // let people hear what they just turned on
+            }}
+          >
+            <Headphones size={16} animate="click" />
+            <span>{soundOn ? "Sound on" : "Sound off"}</span>
+          </button>
+        </div>
       </div>
-
-      <p className="demo-hint">
-        {open ? (
-          <>
-            Try typing{" "}
-            {TRIES.map((t, i) => (
-              <span key={t}>
-                <button
-                  type="button"
-                  className="try"
-                  onClick={() => {
-                    setDraft(t);
-                    input.current?.focus({ preventScroll: true });
-                  }}
-                >
-                  {t}
-                </button>
-                {i < TRIES.length - 1 ? (i === TRIES.length - 2 ? " or " : ", ") : "."}
-              </span>
-            ))}
-          </>
-        ) : (
-          <>
-            <span className="hint-pointer">
-              Press <kbd>⌃</kbd><kbd>⇧</kbd><kbd>Space</kbd>, or click the keys. That’s how it opens from any app.
-            </span>
-            <span className="hint-touch">Tap the keys. On a Mac, that shortcut opens it from any app.</span>
-          </>
-        )}
-      </p>
     </div>
   );
 }

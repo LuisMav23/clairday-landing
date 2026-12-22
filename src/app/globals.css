@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* Clearday tokens. See DESIGN.md before adding anything. */
+/* Clairday tokens. See DESIGN.md before adding anything. */
 :root {
   color-scheme: light dark;
   --bg: oklch(0.985 0.004 70);

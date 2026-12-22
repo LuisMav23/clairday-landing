@@ -3,18 +3,21 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Bookmark, Calendar, Clock, ToggleLeft } from "jiggicons-react";
+import { Facts, Tick, spoken } from "./bits";
 import { cue } from "./sound";
 
 /**
  * The week board, live. Drag a card to another day (a mouse drag, or a long press on touch),
  * tick a circle to finish it, or focus a card and use ← → to move it a column and X to finish it.
+ * The Status view sorts today's work into To do, Doing and Done. The field at the top reads what
+ * you type with the app's parser, against the board's fixed Wednesday; "/" searches the cards.
  * Cards that move glide to their new place (FLIP); moves by keyboard are instant, as in the app.
  * Sounds are the app's: Today → calendar, Tomorrow → clock, a weekday → calendar, Later →
  * bookmark, done → toggle-left. Reordering within a day is quiet.
  */
 
-type Zone = "today" | "tomorrow" | "fri" | "sat" | "sun" | "mon" | "tue" | "later";
-type Card = { id: string; title: string; meta: string[]; zone: Zone; done: boolean; leaving: boolean };
+type Zone = "today" | "tomorrow" | "fri" | "sat" | "sun" | "mon" | "tue" | "later" | "todo" | "doing" | "done";
+type Card = { id: string; title: string; meta: string[]; zone: Zone; doing?: boolean; done: boolean; leaving: boolean };
 
 const WEEK: { zone: Zone; label: string }[] = [
   { zone: "fri", label: "Friday" },
@@ -23,27 +26,34 @@ const WEEK: { zone: Zone; label: string }[] = [
   { zone: "mon", label: "Monday" },
   { zone: "tue", label: "Tuesday" },
 ];
-const COLUMNS = [
+const DAYS = [
   { key: "today", title: "Today", zones: ["today"] as Zone[] },
   { key: "tomorrow", title: "Tomorrow", zones: ["tomorrow"] as Zone[] },
   { key: "week", title: "This week", zones: WEEK.map((w) => w.zone) },
   { key: "later", title: "Later", zones: ["later"] as Zone[] },
 ];
+const STATUS = [
+  { key: "todo", title: "To do", zones: ["todo"] as Zone[] },
+  { key: "doing", title: "Doing", zones: ["doing"] as Zone[] },
+  { key: "done", title: "Done", zones: ["done"] as Zone[] },
+];
 const NAME: Record<Zone, string> = {
-  today: "Today", tomorrow: "Tomorrow", fri: "Friday", sat: "Saturday", sun: "Sunday", mon: "Monday", tue: "Tuesday", later: "Later",
+  today: "Today", tomorrow: "Tomorrow", fri: "Friday", sat: "Saturday", sun: "Sunday", mon: "Monday", tue: "Tuesday", later: "Later", todo: "To do", doing: "Doing", done: "Done",
 };
 
 const START: Card[] = [
-  { id: "ship", title: "Ship v2", meta: ["due Fri", "#work"], zone: "today", done: false, leaving: false },
+  { id: "ship", title: "Ship v2", meta: ["due Fri", "pin:", "#work"], zone: "today", doing: true, done: false, leaving: false },
   { id: "mara", title: "Reply to Mara about the March invoice", meta: ["#acme"], zone: "today", done: false, leaving: false },
-  { id: "standup", title: "Stand-up notes", meta: ["Weekdays"], zone: "today", done: false, leaving: false },
-  { id: "anna", title: "Call Anna", meta: ["4:00 PM", "#home"], zone: "tomorrow", done: false, leaving: false },
+  { id: "standup", title: "Stand-up notes", meta: ["repeat:Weekdays"], zone: "today", done: false, leaving: false },
+  { id: "anna", title: "Call Anna", meta: ["bell:4:00 PM", "#home"], zone: "tomorrow", done: false, leaving: false },
   { id: "jun", title: "Review Jun’s pull request", meta: ["#api"], zone: "tomorrow", done: false, leaving: false },
   { id: "dentist", title: "Book dentist", meta: [], zone: "fri", done: false, leaving: false },
   { id: "passport", title: "Renew passport", meta: [], zone: "sun", done: false, leaving: false },
   { id: "q1", title: "Plan Q1", meta: ["#work"], zone: "later", done: false, leaving: false },
   { id: "contract", title: "Contract", meta: ["waiting on Legal"], zone: "later", done: false, leaving: false },
   { id: "rust", title: "Learn Rust", meta: [], zone: "later", done: false, leaving: false },
+  { id: "gym", title: "Book a gym class", meta: [], zone: "today", done: true, leaving: true },
+  { id: "bill", title: "Pay the electricity bill", meta: [], zone: "today", done: true, leaving: true },
 ];
 
 const LINGER_MS = 650;
@@ -55,7 +65,9 @@ function soundFor(zone: Zone) {
   if (zone === "tomorrow") return Clock.icon;
   return Calendar.icon;
 }
-const columnOf = (z: Zone) => COLUMNS.findIndex((c) => c.zones.includes(z));
+/** Which zone a card sits in for the view you're on. Finished cards leave Days; Status keeps today's. */
+const place = (c: Card, status: boolean): Zone | null =>
+  status ? (c.zone !== "today" ? null : c.done ? "done" : c.doing ? "doing" : "todo") : c.done && c.leaving ? null : c.zone;
 
 type Drag = {
   id: string;
@@ -82,7 +94,11 @@ export function Board() {
   const flipFrom = useRef<Map<string, DOMRect> | null>(null);
   const pending = useRef<{ id: string; x: number; y: number; pointer: string; timer?: ReturnType<typeof setTimeout> } | null>(null);
   const changed = cards !== START;
-
+  // The landing page shows only moving cards between days; the Status view is left out.
+  const status = false;
+  const columns = status ? STATUS : DAYS;
+  const zoneOf = useCallback((c: Card) => place(c, status), [status]);
+  const shown = cards.filter((c) => zoneOf(c));
   // FLIP: after a drop, every card that moved glides from where it was.
   useLayoutEffect(() => {
     const from = flipFrom.current;
@@ -113,10 +129,13 @@ export function Board() {
       const card = list.find((c) => c.id === id);
       if (!card) return list;
       const rest = list.filter((c) => c.id !== id);
-      const moved = { ...card, zone };
+      const moved: Card =
+        zone === "todo" || zone === "doing" || zone === "done"
+          ? { ...card, doing: zone === "doing", done: zone === "done", leaving: zone === "done" }
+          : { ...card, zone };
       let at = before ? rest.findIndex((c) => c.id === before) : -1;
       if (at < 0) {
-        const lastInZone = rest.map((c) => c.zone).lastIndexOf(zone);
+        const lastInZone = rest.map((c) => place(c, zone === "todo" || zone === "doing" || zone === "done")).lastIndexOf(zone);
         at = lastInZone < 0 ? rest.length : lastInZone + 1;
       }
       return [...rest.slice(0, at), moved, ...rest.slice(at)];
@@ -129,8 +148,7 @@ export function Board() {
     setCards((list) => list.map((c) => (c.id === id ? { ...c, done: true } : c)));
     cue(ToggleLeft.icon);
     setSaid(`Done: ${card.title}.`);
-    setTimeout(() => setCards((list) => list.map((c) => (c.id === id ? { ...c, leaving: true } : c))), LINGER_MS);
-    setTimeout(() => setCards((list) => list.filter((c) => c.id !== id)), LINGER_MS + FOLD_MS);
+    setTimeout(() => setCards((list) => list.map((c) => (c.id === id ? { ...c, leaving: true } : c))), LINGER_MS + FOLD_MS);
   };
 
   /** Where would a drop at (x, y) land? The zone under the pointer, before the first card below it. */
@@ -141,7 +159,7 @@ export function Board() {
       let zone = hit.dataset.zone as Zone | undefined;
       if (!zone) {
         // Over a column's header or padding: the nearest zone in that column by height.
-        const col = COLUMNS[Number(hit.dataset.column)];
+        const col = columns[Number(hit.dataset.column)];
         let best: Zone = col.zones[0], dist = Infinity;
         for (const z of col.zones) {
           const r = zones.current.get(z)?.getBoundingClientRect();
@@ -156,7 +174,7 @@ export function Board() {
       }
       let before: string | null = null;
       for (const c of cards) {
-        if (c.zone !== zone || c.id === id) continue;
+        if (zoneOf(c) !== zone || c.id === id) continue;
         const r = els.current.get(c.id)?.getBoundingClientRect();
         if (r && y < r.top + r.height / 2) {
           before = c.id;
@@ -165,7 +183,7 @@ export function Board() {
       }
       return { over: zone, before };
     },
-    [cards],
+    [cards, columns, zoneOf],
   );
 
   const begin = (id: string, x: number, y: number) => {
@@ -193,8 +211,8 @@ export function Board() {
       from.set(d.id, new DOMRect(d.x - d.offX, d.y - d.offY, d.width, 0));
       flipFrom.current = from;
       move(d.id, d.over, d.before);
-      if (d.over !== card.zone) {
-        cue(soundFor(d.over));
+      if (d.over !== zoneOf(card)) {
+        cue(d.over === "done" ? ToggleLeft.icon : soundFor(d.over));
         setSaid(`Moved ${card.title} to ${NAME[d.over]}.`);
       }
     };
@@ -252,9 +270,10 @@ export function Board() {
     }
     if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
     e.preventDefault();
-    const col = columnOf(card.zone) + (e.key === "ArrowRight" ? 1 : -1);
-    if (col < 0 || col >= COLUMNS.length) return;
-    const zone = COLUMNS[col].zones[0];
+    const here = zoneOf(card);
+    const col = columns.findIndex((c) => here && c.zones.includes(here)) + (e.key === "ArrowRight" ? 1 : -1);
+    if (col < 0 || col >= columns.length) return;
+    const zone = columns[col].zones[0];
     move(card.id, zone, null);
     setSaid(`Moved ${card.title} to ${NAME[zone]}.`);
     requestAnimationFrame(() => els.current.get(card.id)?.focus());
@@ -269,10 +288,10 @@ export function Board() {
         if (el) els.current.set(c.id, el);
         else els.current.delete(c.id);
       }}
-      className={["bcard", c.done && "is-done", c.leaving && "is-leaving", drag?.id === c.id && "is-placeholder"].filter(Boolean).join(" ")}
+      className={["bcard", c.done && "is-done", drag?.id === c.id && "is-placeholder"].filter(Boolean).join(" ")}
       tabIndex={0}
       aria-roledescription="draggable task"
-      aria-label={`${c.title}${c.meta.length ? `, ${c.meta.join(", ")}` : ""}. ${NAME[c.zone]}. Arrow keys move it; X finishes it.`}
+      aria-label={`${c.title}${c.meta.length ? `, ${spoken(c.meta)}` : ""}. ${NAME[zoneOf(c) ?? c.zone]}. Arrow keys move it; X finishes it.`}
       onPointerDown={(e) => onPointerDown(e, c.id)}
       onPointerMove={onPointerMove}
       onPointerUp={onPointerEnd}
@@ -281,28 +300,17 @@ export function Board() {
       onContextMenu={(e) => (e.nativeEvent as PointerEvent).pointerType === "touch" && e.preventDefault()}
     >
       <div className="bcard-inner">
-        <button
-          type="button"
-          className="tick bcard-tick"
-          role="checkbox"
-          aria-checked={c.done}
-          aria-label={`Complete ${c.title}`}
-          disabled={c.done}
-          tabIndex={-1}
-          onClick={() => complete(c.id)}
-        >
-          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 8.4 6.8 11 12 5.4" /></svg>
-        </button>
+        <Tick className="tick bcard-tick" done={c.done} label={`Complete ${c.title}`} tabIndex={-1} onClick={() => complete(c.id)} />
         <span className="bcard-text">
           <span className="bcard-title">{c.title}</span>
-          {c.meta.length > 0 && <span className="bcard-meta">{c.meta.join("   ")}</span>}
+          {!c.done && <Facts facts={c.meta} card className="bcard-meta" />}
         </span>
       </div>
     </div>
   );
 
   const zoneList = (zone: Zone, label?: string) => {
-    const list = cards.filter((c) => c.zone === zone);
+    const list = shown.filter((c) => zoneOf(c) === zone);
     const isOver = drag?.over === zone;
     return (
       <div
@@ -329,20 +337,20 @@ export function Board() {
   return (
     <div className={`board${drag ? " is-dragging" : ""}`}>
       <div className="board-bar">
-        <span>Drag a card to another day. Tick a circle to finish it.</span>
+        <span className="board-say">Drag a card to another day.</span>
         {changed && (
           <button type="button" className="board-reset" onClick={() => setCards(START)}>
             Put everything back
           </button>
         )}
       </div>
-      <div className="board-cols">
-        {COLUMNS.map((col, i) => {
-          const count = cards.filter((c) => col.zones.includes(c.zone) && !c.leaving).length;
+      <div className={`board-cols${status ? " is-status" : ""}`}>
+        {columns.map((col, i) => {
+          const count = shown.filter((c) => col.zones.includes(zoneOf(c)!) && (status || !c.done)).length;
           return (
             <section key={col.key} className="bcol" data-column={i} style={{ "--c": i } as React.CSSProperties} aria-label={`${col.title}, ${count} tasks`}>
               <h3 className="bcol-head">
-                {col.title} <span className="num">{count}</span>
+                {col.title} <span className="num">{col.key === "doing" ? `${count}/3` : count}</span>
               </h3>
               {col.key === "week" ? WEEK.map((w) => zoneList(w.zone, w.label)) : zoneList(col.zones[0])}
             </section>
@@ -365,7 +373,7 @@ export function Board() {
             <span className="tick" />
             <span className="bcard-text">
               <span className="bcard-title">{dragged.title}</span>
-              {dragged.meta.length > 0 && <span className="bcard-meta">{dragged.meta.join("   ")}</span>}
+              <Facts facts={dragged.meta} card className="bcard-meta" />
             </span>
           </div>
         </div>,

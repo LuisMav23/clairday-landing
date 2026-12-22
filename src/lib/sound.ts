@@ -5,13 +5,13 @@
  */
 import { playSound, type JiggiconData } from "jiggicons";
 
-const KEY = "clearday.sound";
+const KEY = "clairday.sound";
 const VOLUME = 0.5;
 const listeners = new Set<() => void>();
 
 function read(): boolean {
   try {
-    return localStorage.getItem(KEY) !== "off";
+    return (localStorage.getItem(KEY) ?? localStorage.getItem("clearday.sound")) !== "off";
   } catch {
     return true;
   }

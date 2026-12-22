@@ -1,5 +1,5 @@
 /**
- * Icons. Clearday uses Jiggicons (jiggicons-react) wherever the free set has the right glyph:
+ * Icons. Clairday uses Jiggicons (jiggicons-react) wherever the free set has the right glyph:
  * Clock, Calendar, Download, Upload, Bell. The glyphs below aren't in the free 80, so they are
  * drawn on the same 24px grid with the same 1.5 stroke and round caps, so the two sets match.
  */

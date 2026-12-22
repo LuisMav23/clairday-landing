@@ -258,7 +258,7 @@ export default function TodoApp() {
   function exportData() {
     const blob = new Blob([JSON.stringify(store.get(), null, 2)], { type: "application/json" });
     const url = URL.createObjectURL(blob);
-    const a = Object.assign(document.createElement("a"), { href: url, download: `clearday-${dayKey(today)}.json` });
+    const a = Object.assign(document.createElement("a"), { href: url, download: `clairday-${dayKey(today)}.json` });
     a.click();
     URL.revokeObjectURL(url);
   }
@@ -271,7 +271,7 @@ export default function TodoApp() {
       commit(() => next);
       showToast(`Imported ${next.tasks.length} ${next.tasks.length === 1 ? "task" : "tasks"}`, true);
     } catch {
-      setImportError("That file isn’t a Clearday export. Nothing was changed.");
+      setImportError("That file isn’t a Clairday export. Nothing was changed.");
     }
   }
 
@@ -740,7 +740,7 @@ function FirstRun({ onPick }: { onPick: (text: string) => void }) {
     <div className="mt-8">
       <p className="text-[17px] font-medium">Nothing here yet.</p>
       <p className="mt-1 text-[15px] text-ink-2">
-        Type a task and press Enter. Add a day (“fri”, “next week”), “every day”, or a #tag and Clearday files it for you.
+        Type a task and press Enter. Add a day (“fri”, “next week”), “every day”, or a #tag and Clairday files it for you.
       </p>
       <div className="mt-4 flex flex-wrap gap-2">
         {EXAMPLES.map((example) => (

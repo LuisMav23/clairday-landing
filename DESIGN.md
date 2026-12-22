@@ -1,4 +1,4 @@
-# DESIGN.md: Clearday
+# DESIGN.md: Clairday
 
 > Read this before changing any UI. Extend it; don't contradict it.
 > Last updated: 2026-12-01
@@ -69,7 +69,7 @@ Target: one keystroke after typing. Completing a task is one click or one tap.
   - Motion: icons play their spring on pointer hover, which previews an action and never delays it. Keyboard shortcuts never trigger motion or sound. The library already respects Reduce Motion.
   - Sound: plays only on a direct click of an icon control (Do tomorrow/today, Export, Import), at volume 0.5, never on hover.
   - Signature: when the day is just cleared, the WeatherMoon icon (accent colour) plays its motion and sound beside "Clear day.". It stays still and silent when the app opens on a day that's already clear.
-  - Setting: a "Sound on/off" toggle in the footer, on by default and saved on this device (`clearday.sound`). Motion has no toggle; Reduce Motion covers it.
+  - Setting: a "Sound on/off" toggle in the footer, on by default and saved on this device (`clairday.sound`). Motion has no toggle; Reduce Motion covers it.
   - Native: use `jiggicons-swift` with the same names.
   - Licence: free icons may be used in a paid app with no credit, but may not be redistributed as icons. Paid icons, if bought, stay out of any public repository.
 

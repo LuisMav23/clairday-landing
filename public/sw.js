@@ -1,7 +1,7 @@
-// Clearday service worker: makes the app open instantly and work with no connection.
+// Clairday service worker: makes the app open instantly and work with no connection.
 // Tasks live in localStorage, so only the app shell needs caching.
-const CACHE = "clearday-v3";
-const SHELL = ["/app", "/manifest.webmanifest", "/icon-192.png", "/icon-512.png"];
+const CACHE = "clairday-v5";
+const SHELL = ["/app", "/site/icon-sky.png", "/manifest.webmanifest", "/icon-192.png", "/icon-512.png"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(SHELL)));

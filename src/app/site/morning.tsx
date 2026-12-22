@@ -2,20 +2,21 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Flash, Leaf, ToggleLeft, type JiggiconHandle } from "jiggicons-react";
+import { Facts, Tick } from "./bits";
 import { FULL, cue } from "./sound";
 
 /**
  * The morning greeting, as on the Mac (App/Panel/MorningView.swift): the screen wakes, and the
- * panel says good morning with today's tasks and the days ahead. It plays once when it scrolls
+ * panel says good morning with today's tasks and the next meeting. It plays once when it scrolls
  * into view, silently; "Show it again" replays it with the leaf's sound, because that one was
  * asked for. The asleep pose applies only under html.anim, so without JavaScript or with Reduce
  * Motion the greeting is simply there.
  */
 
 const TODAY = [
-  { text: "Ship v2", meta: "due Fri   #work" },
-  { text: "Reply to Mara about the March invoice", meta: "#acme" },
-  { text: "Stand-up notes", meta: "every weekday" },
+  { text: "Ship v2", meta: ["due Fri", "pin:", "#work"] },
+  { text: "Reply to Mara about the March invoice", meta: ["#acme"] },
+  { text: "Stand-up notes", meta: ["repeat:Weekdays"] },
 ];
 const LINGER_MS = 650; // the check stays visible before the row folds away (as in the app)
 
@@ -103,7 +104,7 @@ function Greeting({ awake, replay, onStart }: { awake: boolean; replay: boolean;
         <Leaf ref={leaf} size={26} animate="none" className="greet-leaf" />
         <div>
           <h3>Good morning, Sam.</h3>
-          <p>Wednesday{left > 0 && ` · ${left} ${left === 1 ? "task" : "tasks"}`}</p>
+          <p>Wednesday, December 2{left > 0 && ` · ${left} ${left === 1 ? "task" : "tasks"}`}</p>
         </div>
       </div>
 
@@ -118,24 +119,18 @@ function Greeting({ awake, replay, onStart }: { awake: boolean; replay: boolean;
             style={{ "--i": i } as React.CSSProperties}
           >
             <div className="row-inner">
-              <button
-                type="button"
-                className="tick"
-                role="checkbox"
-                aria-checked={state[i] !== "open"}
-                aria-label={`Complete ${t.text}`}
-                disabled={state[i] !== "open"}
+              <Tick
+                done={state[i] !== "open"}
+                label={`Complete ${t.text}`}
                 onClick={() => {
                   mark(i, "done");
                   cue(ToggleLeft.icon);
                   setTimeout(() => mark(i, "gone"), LINGER_MS);
                 }}
-              >
-                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 8.4 6.8 11 12 5.4" /></svg>
-              </button>
+              />
               <span className="row">
                 <span className="title">{t.text}</span>
-                <span className="meta">{t.meta}</span>
+                <Facts facts={t.meta} />
               </span>
             </div>
           </li>
@@ -143,10 +138,9 @@ function Greeting({ awake, replay, onStart }: { awake: boolean; replay: boolean;
       </ul>
 
       <div className="greet-ahead">
-        <h4>Coming up</h4>
+        <h4>Next meeting</h4>
         <dl>
-          <div><dt>Tomorrow</dt><dd>Call Anna · Review Jun’s pull request</dd></div>
-          <div><dt>Fri</dt><dd>Book dentist</dd></div>
+          <div><dt>1:00 PM</dt><dd>Design review</dd></div>
         </dl>
       </div>
 
@@ -154,7 +148,6 @@ function Greeting({ awake, replay, onStart }: { awake: boolean; replay: boolean;
         <button ref={start} type="button" className="greet-start" onClick={onStart}>
           <kbd aria-hidden="true">↵</kbd> start the day
         </button>
-        {left > 0 && <span className="foot-note" aria-hidden="true">Tick a circle to finish it</span>}
       </div>
     </div>
   );

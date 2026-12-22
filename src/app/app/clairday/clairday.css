@@ -1,0 +1,2602 @@
+/* Clairday itself. Values come from the Mac app's Theme.swift and views, not from sight.
+   Every selector starts with .maybe: Next keeps a page's CSS loaded after navigation. */
+.maybe .cl {
+  --ink: #231e19;
+  --ink2: #5f5953;
+  --accent: #a63a05;
+  --on: #fff;
+  --line: rgb(0 0 0 / 0.07);
+  --fill: rgb(0 0 0 / 0.045);
+  --solid: #fff;
+  --card: rgb(255 255 255 / 0.86);
+  --raised: 0 0 0 1px var(--line), 0 1px 2px rgb(0 0 0 / 0.06), 0 2px 8px rgb(0 0 0 / 0.04);
+  --s1: #d2652b;
+  --s2: #e0875a;
+  --s3: #e9a47e;
+  --sky: linear-gradient(#fcfaf7, #fcfaf7);
+  --sky-bottom: #fcfaf7;
+  --ease: cubic-bezier(0.23, 1, 0.32, 1);
+  background: var(--sky);
+  color: var(--ink);
+  color-scheme: light;
+  font: 400 15px/1.28 -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  text-align: left;
+}
+.maybe .cl.dk {
+  --ink: #eeeae7;
+  --ink2: #a9a49e;
+  --accent: #f28c5c;
+  --on: #110f0d;
+  --line: rgb(255 255 255 / 0.08);
+  --fill: rgb(255 255 255 / 0.06);
+  --solid: #1c1916;
+  --card: #1c1916;
+  --raised: 0 0 0 1px var(--line);
+  --s1: #c9714a;
+  --s2: #a15a3b;
+  --s3: #7c462e;
+  --sky: linear-gradient(#110f0d, #110f0d);
+  --sky-bottom: #110f0d;
+  color-scheme: dark;
+}
+.maybe .cl.plum {
+  --solid: #3d3451;
+  --card: rgb(61 52 81 / 0.86);
+}
+.maybe .cl button {
+  text-align: left;
+}
+.maybe .cl svg {
+  flex: none;
+  display: block;
+}
+.maybe .cl small {
+  font-size: 13px;
+  color: var(--ink2);
+}
+.maybe .cl .card {
+  background: var(--card);
+  border-radius: 12px;
+  box-shadow: var(--raised);
+}
+.maybe .cl kbd {
+  font: 500 11px/1 -apple-system, system-ui, sans-serif;
+  padding: 4px 6px;
+  min-width: 20px;
+  border-radius: 5px;
+  background: var(--fill);
+  color: var(--ink2);
+  display: inline-block;
+  text-align: center;
+}
+.maybe .cl .lead {
+  color: var(--accent);
+  font-weight: 500;
+  font-size: 13px;
+}
+.maybe .cl .none {
+  color: var(--ink2);
+  padding: 16px 0;
+}
+.maybe .cl input,
+.maybe .cl textarea,
+.maybe .cl select {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  outline: none;
+  box-shadow: none;
+  min-width: 0;
+}
+.maybe .cl ::placeholder {
+  color: var(--ink2);
+  opacity: 1;
+}
+.maybe .cl .seg {
+  display: inline-flex;
+  padding: 2px;
+  border-radius: 20px;
+  background: var(--fill);
+  font-size: 13px;
+  color: var(--ink2);
+}
+.maybe .cl .seg button {
+  padding: 0 10px;
+  height: 22px;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+.maybe .cl .seg button[aria-pressed="true"] {
+  background: var(--solid);
+  color: var(--ink);
+  font-weight: 600;
+  box-shadow: 0 0 0 0.5px var(--line), 0 1px 2px rgb(0 0 0 / 0.1);
+}
+.maybe .cl.dk .seg button[aria-pressed="true"] {
+  background: rgb(255 255 255 / 0.14);
+}
+.maybe .cl .cta,
+.maybe .cl .soft {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 32px;
+  padding: 0 16px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.maybe .cl .cta {
+  background: var(--accent);
+  color: var(--on);
+}
+.maybe .cl .soft {
+  background: var(--fill);
+  color: var(--ink);
+}
+.maybe .cl :is(.cta, .soft):active {
+  opacity: 0.72;
+}
+.maybe .cl :disabled {
+  opacity: 0.45;
+}
+.maybe .cl .ib {
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  color: var(--ink2);
+}
+.maybe .cl .ib:hover {
+  background: var(--fill);
+  color: var(--ink);
+}
+
+/* Window, tabs, page */
+.maybe .win {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  container-type: inline-size;
+}
+.maybe .win:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 100%, var(--glow), transparent 75%);
+  opacity: var(--horizon);
+  transition: opacity 0.6s ease-out;
+  pointer-events: none;
+}
+.maybe .topbar {
+  position: absolute;
+  z-index: 3;
+  inset: 12px 0 auto;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+.maybe .tabs {
+  display: flex;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--sky-bottom) 72%, transparent);
+  box-shadow: inset 0 0 0 20px var(--fill), inset 0 0 0 0.5px var(--line);
+  backdrop-filter: blur(18px) saturate(1.5);
+  pointer-events: auto;
+}
+.maybe .tabs button {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  height: 24px;
+  padding: 0 10px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink2);
+}
+.maybe .tabs button[aria-current],
+.maybe .find[aria-pressed="true"] {
+  color: var(--ink);
+  background: color-mix(in srgb, var(--glow) 12%, var(--fill));
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.maybe .find {
+  position: absolute;
+  right: 32px;
+  top: 0;
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--ink2);
+  pointer-events: auto;
+}
+.maybe .find:hover {
+  background: var(--fill);
+}
+.maybe .page {
+  position: absolute;
+  inset: 0;
+  overflow: auto;
+  padding: 52px 32px 0;
+  scroll-padding: 60px 0 24px;
+  transition: right 0.3s var(--ease);
+  mask-image: linear-gradient(transparent 10px, #000 54px);
+}
+.maybe .sheet {
+  max-width: 896px;
+  margin: 0 auto;
+  padding-bottom: 72px;
+}
+.maybe .columns {
+  display: flex;
+  align-items: flex-start;
+  gap: 32px;
+}
+.maybe .columns .list {
+  flex: 1;
+  min-width: 0;
+}
+.maybe .header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  padding-top: 16px;
+  margin-bottom: 24px;
+}
+.maybe .header small {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 17px;
+  flex-wrap: wrap;
+}
+.maybe .header i {
+  font-style: normal;
+}
+.maybe .header h2 {
+  font-size: 28px;
+  line-height: 34px;
+  font-weight: 600;
+  letter-spacing: -0.012em;
+  margin: 3px 0;
+}
+.maybe .week {
+  display: flex;
+  gap: 6px;
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--ink2);
+  padding-bottom: 1px;
+}
+.maybe .week span {
+  display: grid;
+  justify-items: center;
+  gap: 5px;
+  width: 12px;
+}
+.maybe .week .this {
+  color: var(--ink);
+}
+.maybe .week i,
+.maybe .timeline u {
+  display: block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 1.25px solid color-mix(in srgb, var(--ink) 20%, transparent);
+}
+.maybe :is(.week, .timeline) .rest:is(i, u) {
+  border-style: dashed;
+  border-color: color-mix(in srgb, var(--ink) 34%, transparent);
+}
+.maybe :is(.week, .timeline) .clear:is(i, u) {
+  border: 0;
+  background: color-mix(in srgb, var(--ink) 55%, transparent);
+}
+.maybe :is(.week, .timeline) .clear.now:is(i, u) {
+  background: var(--accent);
+}
+
+/* Composer and chips */
+.maybe .cl .composer {
+  padding: 12px 16px;
+}
+.maybe .composer .line {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+.maybe .composer .line > :is(textarea, input) {
+  flex: 1;
+  font-size: 17px;
+  line-height: 24px;
+  padding: 0;
+  resize: none;
+}
+.maybe .cl .plus {
+  height: 24px;
+  display: grid;
+  place-items: center;
+  color: var(--ink2);
+  transition: rotate 0.24s var(--ease), color 0.15s;
+}
+.maybe .cl .plus.live {
+  color: var(--accent);
+}
+.maybe .chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 8px 0 0 29px;
+}
+.maybe .cl .chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 22px;
+  padding: 0 9px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 500;
+  background: var(--fill);
+  color: var(--ink2);
+}
+.maybe .chips .chip {
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+  color: var(--accent);
+}
+.maybe .filters {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 16px 0 24px;
+}
+.maybe .tagrow {
+  display: flex;
+  gap: 4px;
+  overflow: auto;
+  scrollbar-width: none;
+  padding: 1px;
+  margin: -1px;
+}
+.maybe .tagrow button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 12px;
+  border-radius: 14px;
+  font-size: 13px;
+  color: var(--ink2);
+  white-space: nowrap;
+}
+.maybe .tagrow button[aria-pressed="true"] {
+  background: var(--card);
+  box-shadow: 0 0 0 1px var(--line), 0 1px 2px rgb(0 0 0 / 0.05);
+  color: var(--ink);
+}
+.maybe .tagrow.ink button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--sky-bottom);
+  font-weight: 500;
+}
+.maybe .tagrow i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+.maybe .cl .one {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 28px;
+  padding: 0 12px;
+  border-radius: 14px;
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.maybe .one svg {
+  color: var(--accent);
+}
+
+/* Rows */
+.maybe .rows {
+  padding: 4px;
+  display: grid;
+  gap: 2px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.maybe .row {
+  position: relative;
+  border-radius: 8px;
+  min-width: 0;
+  transition: background 0.12s;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.maybe .row.sel {
+  background: var(--fill);
+}
+.maybe .row.doing {
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
+}
+.maybe .row.doing.sel {
+  background: color-mix(in srgb, var(--accent) 13%, var(--fill));
+}
+.maybe :is(.row, .taskcard).over:before {
+  content: "";
+  position: absolute;
+  inset: -2px 12px auto;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+.maybe .rowmain,
+.maybe .heromain {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 0 12px;
+}
+.maybe .cl .check {
+  width: 32px;
+  height: 32px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  position: relative;
+}
+.maybe .check svg {
+  overflow: visible;
+}
+.maybe .check .ring {
+  fill: none;
+  stroke: color-mix(in srgb, var(--ink) 30%, transparent);
+  stroke-width: 1.75;
+  transition: stroke 0.12s;
+}
+.maybe .check .disc {
+  fill: var(--accent);
+  opacity: 0;
+  scale: 0.3;
+  transform-origin: center;
+  transition: scale 0.24s cubic-bezier(0.3, 1.5, 0.6, 1), opacity 0.1s;
+}
+.maybe .check .tick {
+  fill: none;
+  stroke: var(--on);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1.05;
+  opacity: 0;
+}
+.maybe .check:is(:hover, .hot, .on) .ring {
+  stroke: var(--accent);
+}
+.maybe .check.on .disc {
+  opacity: 1;
+  scale: 1;
+}
+.maybe .check.on .tick {
+  opacity: 1;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 0.22s var(--ease) 0.06s;
+}
+.maybe .words {
+  flex: 1;
+  min-width: 0;
+  padding: 4px 0;
+}
+.maybe .cl .title {
+  display: block;
+  width: 100%;
+  line-height: 19px;
+  overflow-wrap: anywhere;
+  border-radius: 4px;
+}
+.maybe .strike {
+  background: linear-gradient(var(--ink2), var(--ink2)) 0 55% / 0 1.25px no-repeat;
+}
+.maybe .isdone .strike {
+  color: var(--ink2);
+}
+.maybe .strike.draw {
+  background-size: 100% 1.25px;
+  transition: background-size 0.24s var(--ease);
+}
+.maybe .strike.drawn {
+  background-size: 100% 1.25px;
+}
+.maybe .meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2px 8px;
+  font-size: 12px;
+  line-height: 17px;
+  color: var(--ink2);
+  margin-top: 1px;
+}
+.maybe .meta > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.maybe .meta .urgent {
+  color: var(--accent);
+}
+.maybe .cl .tag {
+  font-size: 12px;
+  line-height: 15px;
+  padding: 1px 6px;
+  border-radius: 9px;
+  color: var(--ink);
+}
+.maybe .marks {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--ink2);
+}
+.maybe .rowtools {
+  display: none;
+  gap: 2px;
+}
+.maybe .row.sel .rowtools {
+  display: flex;
+}
+.maybe .row.sel .marks {
+  display: none;
+}
+@media (hover: hover) {
+  .maybe .row:hover:not(.sel, .doing, .hero) {
+    background: color-mix(in srgb, var(--fill) 55%, transparent);
+  }
+  .maybe .row:hover .rowtools {
+    display: flex;
+  }
+  .maybe .row:hover:not(.isdone) .marks {
+    display: none;
+  }
+}
+.maybe .row.hero {
+  padding: 8px 12px 16px;
+  background: linear-gradient(to bottom right, color-mix(in srgb, var(--accent) 9%, transparent), transparent);
+}
+.maybe .row.hero.sel {
+  background: linear-gradient(to bottom right, color-mix(in srgb, var(--accent) 9%, transparent), transparent), var(--fill);
+}
+.maybe .herotop {
+  display: flex;
+  align-items: center;
+  height: 28px;
+}
+.maybe .herotop .lead {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-left: 5px;
+}
+.maybe .heromain {
+  gap: 8px;
+  padding: 0;
+  margin-top: 4px;
+  min-height: 46px;
+}
+.maybe .hero .words {
+  padding: 0;
+}
+.maybe .hero .title {
+  font-size: 20px;
+  line-height: 25px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+.maybe .cl .nextstep {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 6px 0 0 40px;
+  font-size: 13px;
+  color: var(--ink2);
+}
+.maybe .heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 12px 4px;
+  font-size: 13px;
+  color: var(--ink2);
+}
+.maybe .heading b {
+  font-weight: 500;
+  color: var(--ink);
+}
+.maybe .heading.quiet b {
+  color: inherit;
+}
+.maybe .heading.accent b {
+  color: var(--accent);
+}
+.maybe .heading i {
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+.maybe .heading.accent i {
+  visibility: hidden;
+}
+.maybe .cl .more {
+  font-size: 13px;
+  color: var(--ink2);
+  padding: 8px 12px;
+}
+.maybe .closeline {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0 0 12px;
+  font-size: 13px;
+  color: var(--ink2);
+}
+.maybe .closeline button {
+  color: var(--ink);
+  font-weight: 500;
+}
+.maybe .later {
+  margin-top: 32px;
+}
+.maybe .cl .fold {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 17px;
+  color: var(--ink2);
+  margin-bottom: 8px;
+}
+.maybe .fold b {
+  font-weight: 600;
+  color: var(--ink);
+}
+.maybe .fold svg {
+  transition: rotate 0.16s var(--ease);
+}
+.maybe .fold[aria-expanded="true"] svg {
+  rotate: 90deg;
+}
+.maybe .groups {
+  padding: 0 4px;
+}
+.maybe .group {
+  display: grid;
+  grid-template-columns: 136px minmax(0, 1fr);
+  gap: 8px;
+  padding: 4px 0;
+  position: relative;
+}
+.maybe .group + .group:before {
+  content: "";
+  position: absolute;
+  inset: 0 12px auto;
+  border-top: 1px solid var(--line);
+}
+.maybe .group > span {
+  display: flex;
+  align-items: center;
+  align-self: start;
+  gap: 9px;
+  padding: 12px 0 0 12px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink2);
+  white-space: nowrap;
+}
+
+/* Your day */
+.maybe .daycol {
+  width: 224px;
+  flex: none;
+  padding-top: 16px;
+}
+.maybe .daycol h3 {
+  font-size: 13px;
+  line-height: 17px;
+  font-weight: 500;
+  color: var(--ink2);
+  margin: 0 0 12px 4px;
+}
+.maybe .daycol .card {
+  margin-bottom: 24px;
+}
+.maybe .daycol .soon {
+  margin-bottom: 12px;
+}
+.maybe .hourscard p {
+  padding: 16px;
+  font-size: 13px;
+  line-height: 17px;
+  color: var(--ink2);
+}
+.maybe .hourscard strong {
+  display: block;
+  font-size: 15px;
+  line-height: 20px;
+  font-weight: 500;
+  color: var(--ink);
+}
+.maybe .hours {
+  position: relative;
+  margin: 0 12px 0 4px;
+  top: 12px;
+  margin-bottom: 20px;
+  font-size: 11px;
+}
+.maybe .hours + p {
+  border-top: 1px solid var(--line);
+  margin: 0 4px;
+  padding-inline: 12px;
+}
+.maybe .hours > span {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.maybe .hours em {
+  width: 42px;
+  text-align: right;
+  font-style: normal;
+  color: var(--ink2);
+  white-space: nowrap;
+}
+.maybe .hours span i {
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+.maybe .hours > b {
+  position: absolute;
+  left: 54px;
+  right: 0;
+  border-radius: 6px;
+  padding: 3px 6px;
+  font-weight: 500;
+  line-height: 13px;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--glow) 34%, transparent);
+}
+.maybe .hours > button {
+  position: absolute;
+  left: 54px;
+  right: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 16px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.maybe .hours > button i {
+  width: 7px;
+  height: 7px;
+  flex: none;
+  border-radius: 50%;
+  border: 1.25px solid var(--ink2);
+}
+.maybe .hours > u {
+  position: absolute;
+  left: 50px;
+  right: 0;
+  height: 1px;
+  background: var(--ink2);
+}
+.maybe .hours > u:before {
+  content: "";
+  position: absolute;
+  left: -3px;
+  top: -2.5px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--glow);
+}
+.maybe .soon {
+  padding: 4px;
+}
+.maybe .cl .soon button {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  height: 36px;
+  padding: 0 12px;
+  border-radius: 8px;
+}
+.maybe .soon button:hover {
+  background: var(--fill);
+}
+.maybe .soon span {
+  color: var(--ink2);
+}
+.maybe .months {
+  padding: 16px 17px;
+  display: grid;
+  gap: 16px;
+}
+.maybe .monthhead {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  color: var(--ink2);
+  margin-bottom: 8px;
+}
+.maybe .monthhead b {
+  font-weight: 500;
+}
+.maybe .cells {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 3px;
+}
+.maybe .cells em {
+  font: 500 10px/13px -apple-system, system-ui, sans-serif;
+  text-align: center;
+  color: var(--ink2);
+}
+.maybe .cells button,
+.maybe .year i {
+  aspect-ratio: 1;
+  border-radius: 3px;
+  background: var(--fill);
+}
+.maybe .l1:is(button, i) {
+  background: color-mix(in srgb, var(--ink) 16%, transparent);
+}
+.maybe .l2:is(button, i) {
+  background: color-mix(in srgb, var(--ink) 30%, transparent);
+}
+.maybe .l3:is(button, i) {
+  background: color-mix(in srgb, var(--ink) 48%, transparent);
+}
+.maybe .l4:is(button, i) {
+  background: color-mix(in srgb, var(--ink) 70%, transparent);
+}
+.maybe .cells .rest {
+  background: none;
+  border: 1px dashed color-mix(in srgb, var(--ink) 22%, transparent);
+}
+.maybe :is(.cells, .year) .ahead {
+  opacity: 0.5;
+}
+.maybe :is(.cells, .year) .now {
+  box-shadow: inset 0 0 0 1.5px var(--accent);
+}
+
+/* Board */
+.maybe .boardpage {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100% - 0px);
+  padding-bottom: 24px;
+}
+.maybe .switch {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin: 16px 0;
+}
+.maybe .board {
+  flex: 1;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(170px, 1fr);
+  gap: 12px;
+  min-height: 300px;
+  overflow-x: auto;
+}
+.maybe .board section {
+  background: var(--fill);
+  border-radius: 14px;
+  padding: 9px 9px 14px;
+  min-width: 0;
+}
+.maybe .board section.over {
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--accent) 60%, transparent);
+}
+.maybe .board h4 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  line-height: 17px;
+  font-weight: 600;
+  padding: 0 3px 8px;
+}
+.maybe .board h4 span {
+  font-weight: 400;
+  color: var(--ink2);
+}
+.maybe .board h4 i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.maybe .board p {
+  font-size: 13px;
+  color: var(--ink2);
+  padding: 6px;
+}
+.maybe .dayslot {
+  min-height: 30px;
+  padding-bottom: 6px;
+}
+.maybe .dayslot small {
+  display: block;
+  font-weight: 500;
+  padding: 2px 3px 6px;
+}
+.maybe .taskcard {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 3px;
+  padding: 3px 8px 3px 4px;
+  margin-bottom: 10px;
+  border-radius: 10px;
+  background: var(--card);
+  box-shadow: var(--raised);
+  -webkit-user-select: none;
+  user-select: none;
+}
+.maybe .taskcard.sel {
+  box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--accent) 65%, transparent);
+}
+.maybe .taskcard .words {
+  padding: 6px 0;
+}
+.maybe .taskcard .meta {
+  font-size: 11px;
+  margin-top: 5px;
+}
+.maybe .cl .cardopen {
+  display: none;
+}
+.maybe .taskcard.sel .cardopen {
+  display: grid;
+}
+
+/* Overview */
+.maybe .overview {
+  padding-top: 8px;
+}
+.maybe .stats {
+  display: flex;
+  font-size: 13px;
+  color: var(--ink2);
+}
+.maybe .stats > div {
+  flex: 1;
+}
+.maybe .stats strong {
+  display: block;
+  font-size: 28px;
+  line-height: 34px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.maybe .meter {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  font-size: 13px;
+  margin-top: 22px;
+}
+.maybe .meter span + span {
+  color: var(--ink2);
+}
+.maybe .meter > i {
+  flex: 0 0 100%;
+  height: 6px;
+  margin-top: 6px;
+  border-radius: 4px;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+}
+.maybe .meter b {
+  display: block;
+  height: 100%;
+  border-radius: 4px;
+  background: var(--accent);
+  transition: width 0.34s var(--ease);
+}
+.maybe .overview section {
+  border-top: 1px solid var(--line);
+  margin-top: 24px;
+  padding-top: 24px;
+}
+.maybe .caps {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink2);
+  margin-bottom: 8px;
+}
+.maybe .plaincaps {
+  letter-spacing: 0;
+  text-transform: none;
+}
+.maybe .timeline {
+  display: grid;
+  grid-template-columns: repeat(14, 1fr);
+  text-align: center;
+  font-size: 13px;
+  color: var(--ink2);
+  position: relative;
+}
+.maybe .timeline > div {
+  display: grid;
+  justify-items: center;
+  grid-template-rows: 94px 26px 18px;
+  align-items: center;
+  border-radius: 8px;
+}
+.maybe .timeline > .now {
+  background: var(--fill);
+}
+.maybe .timeline > .now > span:nth-child(2) {
+  color: var(--ink);
+  font-weight: 600;
+}
+.maybe .timeline .bar {
+  align-self: stretch;
+  justify-self: stretch;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 5px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--line);
+}
+.maybe .timeline em {
+  font-style: normal;
+  font-size: 11px;
+  font-weight: 500;
+}
+.maybe .timeline .now em {
+  color: var(--accent);
+}
+.maybe .timeline .bar i {
+  width: 14px;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--ink) 50%, transparent);
+}
+.maybe .timeline .now .bar i {
+  background: var(--accent);
+}
+.maybe .timeline .next .bar i {
+  background: var(--s1);
+}
+.maybe .timeline .bar .zero {
+  height: 3px;
+  background: var(--fill) !important;
+}
+.maybe .timeline .bar .rest {
+  height: 6px;
+  background: none;
+  border: 1px dashed color-mix(in srgb, var(--ink) 25%, transparent);
+}
+.maybe .legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin-top: 12px;
+  font-size: 13px;
+  color: var(--ink2);
+}
+.maybe .legend span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.maybe .legend .end {
+  margin-left: auto;
+}
+.maybe .legend i,
+.maybe .leftrow i {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--ink) 50%, transparent);
+}
+.maybe .legend .planned {
+  background: var(--s1);
+}
+.maybe .split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.maybe .split > div:first-child {
+  padding-right: 24px;
+  border-right: 1px solid var(--line);
+}
+.maybe .split > div + div {
+  padding-left: 24px;
+}
+.maybe .went {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  font-size: 13px;
+  line-height: 24px;
+}
+.maybe .went span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--ink2);
+}
+.maybe .went i {
+  height: 6px;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--ink) 50%, transparent);
+}
+.maybe .split p {
+  font-size: 13px;
+  color: var(--ink2);
+  margin-top: 8px;
+}
+.maybe .split p b {
+  font-weight: 400;
+  color: var(--ink);
+}
+.maybe .segments {
+  display: flex;
+  gap: 2px;
+  height: 10px;
+  margin-bottom: 9px;
+}
+.maybe .segments i {
+  border-radius: 3px;
+  flex-basis: 0;
+}
+.maybe .cl .s0 {
+  background: var(--accent);
+}
+.maybe .cl .s1 {
+  background: var(--s1);
+}
+.maybe .cl .s2 {
+  background: var(--s2);
+}
+.maybe .cl .s3 {
+  background: var(--s3);
+}
+.maybe .leftrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  line-height: 22px;
+}
+.maybe .leftrow span {
+  margin-left: auto;
+  color: var(--ink2);
+}
+.maybe .year {
+  display: grid;
+  gap: 1.5px;
+  margin-top: 12px;
+}
+.maybe .year em {
+  font: 500 11px/18px -apple-system, system-ui, sans-serif;
+  color: var(--ink2);
+  white-space: nowrap;
+}
+.maybe .year .weekday {
+  height: 0;
+  line-height: 12px;
+}
+.maybe .year i {
+  border-radius: 2px;
+}
+.maybe .clairday {
+  padding-top: 32px;
+}
+.maybe .clairday hr {
+  border: 0;
+  height: 1.5px;
+  background: var(--accent);
+  transform-origin: left;
+}
+.maybe .clairday h2 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 40px;
+  line-height: 48px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  margin: 28px 0 12px;
+}
+.maybe .clairday h2 :is(svg, span) {
+  color: var(--accent);
+}
+.maybe .clairday > small {
+  font-size: 15px;
+}
+.maybe .clairday .overview {
+  margin-top: 44px;
+}
+.maybe .clairday.compact {
+  padding: 4px 16px 14px;
+}
+.maybe .compact h2 {
+  font-size: 28px;
+  line-height: 34px;
+  margin: 16px 0 8px;
+}
+.maybe .compact > small {
+  font-size: 13px;
+}
+
+/* Done */
+.maybe .cl .copyweek {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+}
+.maybe .log {
+  margin-bottom: 20px;
+}
+.maybe .log > small {
+  display: block;
+  font-weight: 500;
+  padding: 0 12px 4px;
+}
+.maybe .searchfield {
+  margin: 16px 0;
+}
+.maybe .bulk {
+  position: absolute;
+  z-index: 4;
+  bottom: 24px;
+  left: 50%;
+  translate: -50% 0;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: 44px;
+  padding: 0 8px 0 16px;
+  border-radius: 22px;
+  background: var(--solid);
+  box-shadow: 0 0 0 1px var(--line), 0 8px 24px rgb(0 0 0 / 0.14);
+  font-size: 13px;
+  white-space: nowrap;
+}
+.maybe .bulk b {
+  font-weight: 600;
+}
+.maybe .bulk i {
+  width: 1px;
+  height: 20px;
+  background: var(--line);
+  margin: 0 4px 0 8px;
+}
+.maybe .bulk button {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  height: 30px;
+  padding: 0 9px;
+  border-radius: 16px;
+}
+.maybe .bulk button:hover {
+  background: var(--fill);
+}
+
+/* Details */
+.maybe .details.side {
+  position: absolute;
+  z-index: 4;
+  inset: 52px 12px 12px auto;
+  width: min(382px, calc(100% - 24px));
+  display: flex;
+  flex-direction: column;
+  border-radius: 14px;
+  background: var(--solid);
+  box-shadow: 0 0 0 1px var(--line), 0 8px 36px rgb(0 0 0 / 0.16);
+  overflow: hidden;
+}
+.maybe .dhead {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  flex: none;
+  padding: 0 10px 0 5px;
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+  color: var(--ink2);
+}
+.maybe .dhead > span {
+  flex: 1;
+}
+.maybe .dbody {
+  overflow: auto;
+  padding: 18px 16px 24px;
+}
+.maybe .cl .dtitle {
+  display: block;
+  width: 100%;
+  resize: none;
+  font-size: 20px;
+  line-height: 25px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  field-sizing: content;
+  margin-bottom: 20px;
+}
+.maybe .prop {
+  display: grid;
+  grid-template-columns: 118px minmax(0, 1fr);
+  align-items: center;
+  min-height: 33px;
+  font-size: 13px;
+}
+.maybe .prop > span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding-left: 7px;
+  color: var(--ink2);
+}
+.maybe .prop > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.maybe .picker {
+  position: relative;
+  padding: 4px 8px;
+  margin-left: -8px;
+  border-radius: 8px;
+}
+.maybe .picker:hover {
+  background: var(--fill);
+}
+.maybe .picker input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.maybe .cl .addtag {
+  width: 64px;
+  padding: 0 6px;
+}
+.maybe .cl .addprop {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  padding: 6px 9px;
+}
+.maybe .extra {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 4px 8px;
+}
+.maybe .details h5,
+.maybe .pillcard h5 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 13px;
+  font-weight: 600;
+  margin: 18px 0 6px;
+}
+.maybe h5 span {
+  font-weight: 400;
+  color: var(--ink2);
+}
+.maybe .details h5 i {
+  width: 56px;
+  height: 4px;
+  border-radius: 3px;
+  background: var(--fill);
+  overflow: hidden;
+}
+.maybe .details h5 b {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+  background: var(--accent);
+}
+.maybe .step {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 30px;
+  padding-left: 4px;
+  font-size: 14px;
+}
+.maybe .step > button:first-child {
+  width: 13px;
+  height: 13px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border: 1.25px solid var(--ink2);
+  border-radius: 2.5px;
+  color: var(--on);
+}
+.maybe .step.on > button:first-child {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.maybe .step input {
+  flex: 1;
+}
+.maybe .step.on input,
+.maybe .step.add {
+  color: var(--ink2);
+}
+.maybe .step .ib {
+  opacity: 0;
+  width: 24px;
+  height: 24px;
+}
+.maybe .step:is(:hover, :focus-within) .ib {
+  opacity: 1;
+}
+.maybe .cl .leavenote {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 16px;
+  font-size: 13px;
+  color: var(--accent);
+}
+.maybe .leftoff {
+  margin-top: 14px;
+  padding: 9px 12px;
+  border-radius: 8px;
+  background: var(--fill);
+  font-size: 13px;
+}
+.maybe .leftoff span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+  color: var(--ink2);
+  margin-bottom: 4px;
+}
+.maybe .leftoff input {
+  width: 100%;
+}
+.maybe .cl .desc {
+  width: 100%;
+  resize: none;
+  font-size: 14px;
+  line-height: 22px;
+  field-sizing: content;
+  min-height: 66px;
+}
+.maybe .details.inplace {
+  padding: 0 12px 12px 50px;
+  user-select: text;
+}
+
+/* Quick Entry, the morning greeting, peek */
+.maybe .panel,
+.maybe .peek,
+.maybe .modal {
+  border-radius: 18px;
+  box-shadow: 0 0 0 0.5px rgb(0 0 0 / 0.22), 0 24px 70px rgb(0 0 0 / 0.34), 0 4px 14px rgb(0 0 0 / 0.12);
+  overflow: hidden;
+}
+.maybe .panel {
+  width: min(640px, calc(100vw - 20px));
+  max-height: min(560px, calc(100dvh - 150px));
+  display: flex;
+  flex-direction: column;
+}
+.maybe .panel.wide {
+  width: min(960px, calc(100vw - 20px));
+}
+.maybe .pinput {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 15px 16px;
+  border-bottom: 1px solid var(--line);
+}
+.maybe .pinput textarea {
+  flex: 1;
+  font-size: 20px;
+  line-height: 24px;
+  padding: 0;
+  resize: none;
+}
+.maybe .pinput small {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 24px;
+  white-space: nowrap;
+}
+.maybe .panel > .chips {
+  padding: 8px 16px 8px 48px;
+  border-bottom: 1px solid var(--line);
+}
+.maybe .pbody {
+  overflow: auto;
+  padding: 8px 4px;
+  scroll-padding: 8px;
+}
+.maybe .wide .pbody {
+  padding: 0 8px 8px;
+}
+.maybe .wide .board {
+  min-height: 280px;
+}
+.maybe .pbody .row {
+  border-radius: 10px;
+}
+.maybe .pbody .heading {
+  padding-top: 8px;
+}
+.maybe .phead {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 34px;
+  padding: 0 8px;
+  font-size: 13px;
+  color: var(--ink2);
+}
+.maybe .phead b {
+  font-weight: 600;
+  color: var(--ink);
+}
+.maybe .phead.lead b,
+.maybe .phead.lead > svg {
+  color: var(--accent);
+}
+.maybe .phead span {
+  flex: 1;
+}
+.maybe .phead button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 9px;
+  border-radius: 8px;
+  color: var(--ink2);
+  font-weight: 500;
+}
+.maybe .phead button:hover,
+.maybe .pfoot button:hover {
+  color: var(--ink);
+}
+.maybe .pfoot {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex: none;
+  height: 38px;
+  padding: 0 16px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+  color: var(--ink2);
+  white-space: nowrap;
+  overflow: hidden;
+}
+.maybe .pfoot button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.maybe .pfoot .openapp {
+  margin-left: auto;
+}
+.maybe .cl .focuscard {
+  margin: 4px 12px 8px;
+  padding: 16px;
+}
+.maybe .focusrow {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.maybe .focuscard h2 {
+  font-size: 26px;
+  line-height: 32px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  margin: 4px 0;
+}
+.maybe .cl .thestep {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 500;
+}
+.maybe .thestep span {
+  font-weight: 400;
+  color: var(--ink2);
+}
+.maybe .dial {
+  position: relative;
+  width: 108px;
+  height: 108px;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+}
+.maybe .dial svg {
+  position: absolute;
+  inset: 0;
+  rotate: -90deg;
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+.maybe .dial circle + circle {
+  stroke: var(--accent);
+  transition: stroke-dasharray 1s linear;
+}
+.maybe .dial b {
+  font-size: 24px;
+  font-weight: 600;
+}
+.maybe .focusacts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  border-top: 1px solid var(--line);
+  margin-top: 16px;
+  padding-top: 14px;
+}
+.maybe .focusacts > span:not(.pair) {
+  flex: 1;
+}
+.maybe .pair {
+  display: flex;
+  gap: 1px;
+}
+.maybe .fastnote {
+  display: block;
+  padding: 0 14px 8px;
+}
+.maybe .morning {
+  width: min(600px, calc(100vw - 20px));
+}
+.maybe .morning .pbody {
+  padding: 22px 12px 14px;
+}
+.maybe .morning h2 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 26px;
+  line-height: 32px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  padding-left: 12px;
+}
+.maybe .morning h2 svg {
+  color: var(--accent);
+}
+.maybe .morning .pbody > p {
+  color: var(--ink2);
+  padding: 2px 0 8px 51px;
+}
+.maybe .morning h6 {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink2);
+  padding: 10px 12px 2px;
+}
+.maybe .soonline {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  line-height: 22px;
+  padding: 0 12px;
+  color: var(--ink2);
+}
+.maybe .soonline b {
+  width: 70px;
+  font-weight: 500;
+  color: var(--ink);
+}
+.maybe .soonline svg {
+  color: var(--accent);
+}
+.maybe .peek {
+  width: min(390px, calc(100vw - 20px));
+  padding: 18px 20px;
+  display: grid;
+  gap: 6px;
+}
+.maybe .peek h2 {
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+.maybe .peek p {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink2);
+}
+.maybe .peek p i {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  border: 1.25px solid color-mix(in srgb, var(--ink) 35%, transparent);
+}
+
+/* Sheets */
+.maybe .modal {
+  width: min(500px, calc(100vw - 20px));
+  max-height: calc(100dvh - 130px);
+  overflow: auto;
+  border-radius: 14px;
+  padding: 22px;
+}
+.maybe .modal.wide {
+  width: min(820px, calc(100vw - 20px));
+}
+.maybe .modal h3 {
+  font-size: 17px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+.maybe .modal .note {
+  font-size: 13px;
+  color: var(--ink2);
+  margin-bottom: 14px;
+}
+.maybe .closelist > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 42px;
+}
+.maybe .closelist > div > span {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.maybe .buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 16px;
+}
+.maybe .cl .paste {
+  display: block;
+  width: 100%;
+  resize: vertical;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--fill);
+}
+.maybe .modal:has(.palinput) {
+  padding: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.maybe .palinput {
+  display: flex;
+  gap: 10px;
+  padding: 15px 16px;
+  font-size: 17px;
+  color: var(--ink2);
+  border-bottom: 1px solid var(--line);
+}
+.maybe .palinput input {
+  flex: 1;
+  color: var(--ink);
+}
+.maybe .pallist {
+  height: 340px;
+  overflow: auto;
+  padding: 8px;
+}
+.maybe .cl .pallist button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 32px;
+  padding: 4px 11px;
+  border-radius: 8px;
+}
+.maybe .pallist .at {
+  background: var(--fill);
+}
+.maybe .pallist kbd {
+  margin-left: auto;
+}
+.maybe .palfoot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  font-size: 13px;
+  color: var(--ink2);
+  border-top: 1px solid var(--line);
+}
+.maybe .palfoot kbd:not(:first-child) {
+  margin-left: 10px;
+}
+.maybe .keys {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
+  gap: 24px;
+  margin-top: 12px;
+  font-size: 13px;
+}
+.maybe .keys h6,
+.maybe .settings h6 {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink2);
+  margin-bottom: 6px;
+}
+.maybe .keys section > div {
+  display: grid;
+  grid-template-columns: 76px 1fr;
+  gap: 10px;
+  align-items: center;
+  min-height: 30px;
+}
+.maybe .keys kbd {
+  justify-self: start;
+}
+.maybe .times {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.maybe .cl .tries button {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 10px 34px 10px 12px;
+  border-radius: 10px;
+  font-size: 13px;
+  color: var(--ink2);
+}
+.maybe .tries button:hover {
+  background: var(--fill);
+}
+.maybe .tries b {
+  display: block;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--ink);
+}
+.maybe .tries svg {
+  position: absolute;
+  right: 12px;
+  top: 20px;
+}
+.maybe .inveil {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  background: rgb(0 0 0 / 0.22);
+}
+.maybe .justone {
+  width: min(448px, calc(100% - 24px));
+  border-radius: 18px;
+  background: var(--solid);
+  box-shadow: 0 0 0 1px var(--line), 0 18px 50px rgb(0 0 0 / 0.22);
+  padding: 24px;
+}
+.maybe .onehead {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+}
+.maybe .onehead i {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 9%, transparent);
+}
+.maybe .cl .round {
+  margin-left: auto;
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--fill);
+}
+.maybe .justone h2 {
+  font-size: 28px;
+  line-height: 34px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  margin: 24px 0 8px;
+}
+.maybe .justone > p {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--ink2);
+}
+.maybe .onego {
+  display: flex;
+  gap: 8px;
+  margin-top: 18px;
+}
+.maybe .justone :is(.cta, .soft) {
+  height: 40px;
+}
+.maybe .justone .wide {
+  flex: 1;
+}
+.maybe .justone > .wide {
+  width: 100%;
+  margin-top: 18px;
+}
+.maybe .onefoot {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink2);
+}
+.maybe .onefoot button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* The notch */
+.maybe .notch {
+  --accent: #f28c5c;
+  --ink: #fff;
+  --ink2: #a5a3a1;
+  --on: #110f0d;
+  --ease: cubic-bezier(0.23, 1, 0.32, 1);
+  position: absolute;
+  z-index: 60;
+  top: 0;
+  left: 50%;
+  translate: -50% 0;
+  background: #000;
+  color: #fff;
+  font: 400 13px/1.3 -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  transition: width 0.34s var(--ease), height 0.34s var(--ease), border-radius 0.34s var(--ease);
+}
+.maybe .notch:before,
+.maybe .notch:after {
+  content: "";
+  position: absolute;
+  top: 0;
+  width: 7px;
+  height: 7px;
+  background: radial-gradient(circle at 0 100%, transparent 6.5px, #000 7px);
+  left: -7px;
+}
+.maybe .notch:after {
+  left: auto;
+  right: -7px;
+  scale: -1 1;
+}
+.maybe .notchhit {
+  position: absolute;
+  inset: 0;
+}
+.maybe .light {
+  position: absolute;
+  inset: 0;
+  fill: none;
+  stroke: var(--glow);
+  stroke-width: 2;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 4px var(--glow));
+  pointer-events: none;
+  animation: clair-in 0.3s 0.16s both;
+}
+.maybe .light path {
+  transition: stroke-dasharray 1s linear;
+}
+.maybe .notchopen,
+.maybe .notchnote {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  animation: clair-in 0.2s 0.1s both;
+}
+.maybe .notchnote {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 30px 16px 0;
+  color: var(--ink2);
+  font-size: 12px;
+  white-space: nowrap;
+}
+.maybe .notchnote b {
+  color: #fff;
+  font-weight: 600;
+}
+.maybe .notchnote > svg,
+.maybe .notchtop svg {
+  color: var(--glow);
+}
+.maybe .notchnote em {
+  width: 14px;
+  height: 14px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #000;
+}
+.maybe .notchnote s {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.maybe .notch .check {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  display: grid;
+  place-items: center;
+}
+.maybe .notch .check svg {
+  width: 17px;
+  height: 17px;
+}
+.maybe .notchopen {
+  width: 372px;
+  max-width: calc(100vw - 16px);
+  padding: 0 18px;
+}
+.maybe .notchtop {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 32px;
+  font-size: 11px;
+  color: var(--ink2);
+}
+.maybe .notchtop b {
+  color: #fff;
+}
+.maybe .notchtask,
+.maybe .notchacts {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 26px;
+}
+.maybe .notchtask > b {
+  flex: 1;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.maybe .notchopen button:not(.check, .bare, .notchstep) {
+  height: 22px;
+  padding: 0 10px;
+  border-radius: 12px;
+  background: #1f1f1f;
+  font-size: 12px;
+  font-weight: 500;
+}
+.maybe .notchopen button.go:not(.check) {
+  background: var(--accent);
+  color: #110f0d;
+}
+.maybe .lit .notchopen button.go:not(.check) {
+  background: var(--glow);
+}
+.maybe .notchopen .bare {
+  color: var(--ink2);
+}
+.maybe .notchopen > small {
+  display: block;
+  padding-left: 28px;
+  font-size: 11px;
+  color: var(--ink2);
+}
+.maybe .notchopen > small b {
+  color: var(--accent);
+}
+.maybe .lit .notchopen > small b,
+.maybe .lit .notchsays b {
+  color: var(--glow);
+}
+.maybe .notchstep {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 3px 0 0 29px;
+}
+.maybe .notchstep i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1.25px solid #8a8886;
+}
+.maybe .notchsays {
+  height: 26px;
+  line-height: 26px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.maybe .notchacts {
+  margin-top: 6px;
+}
+
+/* The Now pill */
+.maybe .pill {
+  position: absolute;
+  z-index: 40;
+  right: 0;
+  top: 44%;
+  background: none !important;
+  width: 34px;
+}
+.maybe .pillbar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 330px;
+  height: 34px;
+  padding: 0 8px 0 5px;
+  border-radius: 18px;
+  background: var(--sky);
+  box-shadow: 0 0 0 0.5px rgb(0 0 0 / 0.16), 0 4px 16px rgb(0 0 0 / 0.2);
+  transition: translate 0.34s var(--ease);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.maybe .pillbar:before {
+  content: "";
+  position: absolute;
+  left: -8px;
+  width: 4px;
+  height: 20px;
+  border-radius: 3px;
+  background: var(--accent);
+  transition: opacity 0.2s;
+}
+.maybe .pill.out .pillbar {
+  translate: -306px 0;
+}
+.maybe .pill.out {
+  width: 346px;
+}
+.maybe .pill.out .pillbar {
+  translate: 6px 0;
+}
+.maybe .pill.out .pillbar:before {
+  opacity: 0;
+}
+.maybe .pillbar > b {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent);
+}
+.maybe .pillbar > span {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.maybe .pillbar .check {
+  width: 24px;
+}
+.maybe .pillbar > div {
+  display: flex;
+}
+.maybe .pillbar .soft {
+  height: 24px;
+  padding: 0 12px;
+}
+.maybe .pillcard {
+  position: absolute;
+  right: 10px;
+  bottom: 42px;
+  width: 290px;
+  padding: 14px;
+  border-radius: 14px;
+  background: var(--sky);
+  box-shadow: 0 0 0 0.5px rgb(0 0 0 / 0.16), 0 10px 34px rgb(0 0 0 / 0.24);
+  animation: clair-in 0.16s var(--ease);
+}
+.maybe .pillcard h4 {
+  font-weight: 600;
+  margin: 2px 0 10px;
+}
+.maybe .pillcard p {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--ink2);
+}
+.maybe .pillcard .pnotes {
+  margin-top: 8px;
+  line-height: 17px;
+}
+.maybe .pillcard h5 {
+  margin: 12px 0 4px;
+}
+.maybe .cl .pstep {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  line-height: 22px;
+}
+.maybe .pstep i {
+  width: 12px;
+  height: 12px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1.25px solid var(--ink2);
+  color: var(--on);
+}
+.maybe .pstep.on {
+  color: var(--ink2);
+  text-decoration: line-through;
+}
+.maybe .pstep.on i {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.maybe .cl .plink {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 10px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--accent);
+}
+
+/* Settings */
+.maybe .settings {
+  height: 100%;
+  overflow: auto;
+  padding: 48px 20px 20px;
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+}
+.maybe .sside .card {
+  padding: 8px;
+  margin-bottom: 14px;
+}
+.maybe .cl .sside button {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  height: 32px;
+  padding: 0 6px;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 500;
+}
+.maybe .sside button[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--ink) 10%, transparent);
+}
+.maybe .settings :is(.sside, h3) i {
+  width: 20px;
+  height: 20px;
+  display: grid;
+  place-items: center;
+  border-radius: 5px;
+  color: #fff;
+  background-image: linear-gradient(rgb(255 255 255 / 0.2), transparent) !important;
+}
+.maybe .spane {
+  padding: 18px;
+  min-height: 380px;
+}
+.maybe .spane h3 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 14px;
+}
+.maybe .settings h6 {
+  margin: 18px 4px 8px;
+}
+.maybe .sgroup {
+  border-radius: 10px;
+  background: var(--fill);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.maybe .srow {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 12px;
+  font-size: 13px;
+  min-height: 44px;
+}
+.maybe .srow + .srow {
+  border-top: 1px solid var(--line);
+}
+.maybe .srow > div {
+  flex: 1;
+}
+.maybe .srow small {
+  display: block;
+  font-size: 11.5px;
+  line-height: 15px;
+  margin-top: 2px;
+}
+.maybe .srow .soft {
+  height: 24px;
+  padding: 0 10px;
+  border-radius: 7px;
+}
+.maybe .srow select {
+  background: var(--fill);
+  border-radius: 7px;
+  padding: 4px 6px;
+}
+.maybe .srow input {
+  appearance: none;
+  flex: none;
+  width: 38px;
+  height: 22px;
+  border-radius: 12px;
+  padding: 2px;
+  background: color-mix(in srgb, var(--ink) 18%, transparent);
+  transition: background 0.2s;
+}
+.maybe .srow input:before {
+  content: "";
+  display: block;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.25);
+  transition: translate 0.2s var(--ease);
+}
+.maybe .srow input:checked {
+  background: #34b565;
+}
+.maybe .srow input:checked:before {
+  translate: 16px 0;
+}
+
+/* Room: the window decides, not the screen */
+@container (max-width: 979px) {
+  .maybe .daycol {
+    display: none;
+  }
+}
+@container (min-width: 1000px) {
+  .maybe .withdetails .page {
+    right: 396px;
+  }
+}
+@container (max-width: 640px) {
+  .maybe .page {
+    padding-inline: 14px;
+  }
+  .maybe .topbar {
+    inset-inline: 72px 8px;
+    place-items: center start;
+  }
+  .maybe .tabs svg {
+    display: none;
+  }
+  .maybe .tabs button {
+    padding: 0 7px;
+    font-size: 11.5px;
+  }
+  .maybe .header {
+    position: relative;
+  }
+  .maybe .header small {
+    flex-wrap: nowrap;
+    white-space: nowrap;
+  }
+  .maybe .week {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    gap: 4px;
+  }
+  .maybe .find {
+    right: 4px;
+  }
+  .maybe .group {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  .maybe .group > span {
+    padding-top: 8px;
+  }
+  .maybe .switch small,
+  .maybe .bulk span {
+    display: none;
+  }
+  .maybe .split {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .maybe .split > div + div {
+    padding: 0;
+  }
+  .maybe .split > div:first-child {
+    border: 0;
+    padding: 0;
+  }
+  .maybe .year {
+    overflow: hidden;
+    gap: 1px;
+  }
+  .maybe .year em:nth-child(even) {
+    visibility: hidden;
+  }
+  .maybe .year .weekday {
+    visibility: visible !important;
+  }
+  .maybe .row.hero.sel .rowtools .ib {
+    width: 26px;
+  }
+}
+@media (max-width: 640px) {
+  .maybe .pfoot button:nth-child(n + 4):not(.openapp) {
+    display: none;
+  }
+  .maybe .settings {
+    align-content: start;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .maybe .sside {
+    display: flex;
+    gap: 8px;
+    overflow: auto;
+    padding: 1px;
+  }
+  .maybe .sside .card {
+    display: flex;
+    margin: 0;
+  }
+  .maybe .cl .sside button {
+    white-space: nowrap;
+    padding-right: 10px;
+  }
+  .maybe .onego {
+    flex-direction: column;
+  }
+  .maybe .justone .wide {
+    flex: none;
+  }
+}
+@keyframes clair-in {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .maybe .page {
+    animation: clair-page 0.2s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  .maybe .details.side {
+    animation: clair-side 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  .maybe :is(.row, .taskcard).fresh {
+    animation: clair-row 0.3s cubic-bezier(0.23, 1, 0.32, 1), clair-glow 1.4s ease-out;
+  }
+  .maybe .clairday.play hr {
+    animation: clair-line 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  .maybe .clairday.play :is(h2, small) {
+    animation: clair-row 0.3s 0.18s both;
+  }
+  .maybe .clairday.play .overview {
+    animation: clair-in 0.5s 0.9s both;
+  }
+  @keyframes clair-page {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+  }
+  @keyframes clair-side {
+    from {
+      opacity: 0;
+      transform: translateX(24px);
+    }
+  }
+  @keyframes clair-row {
+    from {
+      opacity: 0;
+      transform: translateY(-6px) scale(0.97);
+    }
+  }
+  @keyframes clair-glow {
+    0%,
+    20% {
+      background-color: color-mix(in srgb, var(--accent) 14%, transparent);
+    }
+  }
+  @keyframes clair-line {
+    from {
+      transform: scaleX(0);
+    }
+  }
+}

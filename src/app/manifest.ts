@@ -2,9 +2,9 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Clearday",
-    short_name: "Clearday",
-    description: "Get it out of your head in one keystroke.",
+    name: "Clairday Playground",
+    short_name: "Clairday Playground",
+    description: "Experience Clairday on MaybeOS.",
     start_url: "/app",
     scope: "/app",
     display: "standalone",

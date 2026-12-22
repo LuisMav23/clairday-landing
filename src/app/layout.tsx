@@ -9,9 +9,9 @@ const hanken = Hanken_Grotesk({
 });
 
 export const metadata: Metadata = {
-  title: "Clearday",
+  title: "Clairday",
   description: "Get it out of your head in one keystroke.",
-  appleWebApp: { capable: true, title: "Clearday", statusBarStyle: "default" },
+  appleWebApp: { capable: true, title: "Clairday", statusBarStyle: "default" },
   icons: { apple: "/apple-icon.png" },
 };
 

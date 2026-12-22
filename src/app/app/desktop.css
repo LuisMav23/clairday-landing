@@ -1,0 +1,946 @@
+/* MaybeOS: the pretend Mac around Clairday. Clairday's own styles are in clairday/clairday.css.
+   Every selector starts with .maybe, because Next keeps this loaded after leaving the page. */
+.maybe {
+  --paper: #fdfcfb;
+  --sidebar: #f0eeec;
+  --ink: #26231f;
+  --ink2: #6b665f;
+  --line: rgb(0 0 0 / 0.1);
+  --fill: rgb(0 0 0 / 0.055);
+  --accent: #a63a05;
+  --chrome: rgb(255 255 255 / 0.46);
+  --w1: #cfe0ec;
+  --w2: #f8ead9;
+  --h1: #c5d3d6;
+  --h2: #a3bab8;
+  --h3: #7f9d98;
+  --sun: #fff6df;
+  --suny: 24%;
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  color: var(--ink);
+  color-scheme: light;
+  font: 400 13px/1.4 -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+  isolation: isolate;
+  background: linear-gradient(var(--w1), var(--w2));
+  -webkit-font-smoothing: antialiased;
+}
+.maybe.dawn {
+  --w1: #d8cbe2;
+  --w2: #fbdcc6;
+  --h1: #dcbdc4;
+  --h2: #b799b0;
+  --h3: #8c7896;
+  --sun: #fff0dc;
+  --suny: 52%;
+}
+.maybe.afternoon {
+  --w1: #a9cbe4;
+  --w2: #e4eff3;
+  --h1: #b5cfd3;
+  --h2: #8fb3b0;
+  --h3: #6b938d;
+  --sun: #fffaea;
+  --suny: 14%;
+}
+.maybe.sunset {
+  --w1: #eeb28f;
+  --w2: #fde0b4;
+  --h1: #d99a80;
+  --h2: #a76f70;
+  --h3: #75505f;
+  --sun: #fff0cf;
+  --suny: 50%;
+}
+.maybe.evening {
+  --w1: #17142a;
+  --w2: #4b3b61;
+  --h1: #3a2f52;
+  --h2: #2a2240;
+  --h3: #1b162c;
+  --sun: #efe8f5;
+  --suny: 17%;
+}
+.maybe.night {
+  --paper: #26232a;
+  --sidebar: #302c35;
+  --ink: #f1eeec;
+  --ink2: #aca6ae;
+  --line: rgb(255 255 255 / 0.1);
+  --fill: rgb(255 255 255 / 0.08);
+  --accent: #f28c5c;
+  --chrome: rgb(28 24 38 / 0.5);
+  color-scheme: dark;
+}
+.maybe [hidden] {
+  display: none !important;
+}
+.maybe button,
+.maybe select {
+  cursor: default;
+}
+.maybe :focus-visible {
+  box-shadow: 0 0 0 2px var(--accent);
+}
+.maybe :is(input, textarea):focus-visible {
+  box-shadow: none;
+}
+.maybe .wallpaper,
+.maybe .wallpaper svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+}
+.maybe .wallpaper > i {
+  position: absolute;
+  left: 76%;
+  top: var(--suny);
+  width: 112px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--sun);
+  box-shadow: 0 0 120px 30px color-mix(in srgb, var(--sun) 46%, transparent);
+  transition: top 1s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.maybe.evening .wallpaper > i {
+  width: 64px;
+}
+.maybe .h1 {
+  fill: var(--h1);
+}
+.maybe .h2 {
+  fill: var(--h2);
+}
+.maybe .h3 {
+  fill: var(--h3);
+}
+
+/* Menu bar */
+.maybe header {
+  position: absolute;
+  z-index: 50;
+  inset: 0 0 auto;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  padding: 0 10px;
+  background: var(--chrome);
+  backdrop-filter: blur(30px) saturate(1.6);
+  white-space: nowrap;
+}
+.maybe header > div {
+  position: relative;
+}
+.maybe header > button,
+.maybe header > div > button,
+.maybe header > a,
+.maybe .mb-wifi {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 24px;
+  padding: 0 10px;
+  border-radius: 5px;
+}
+.maybe header [aria-expanded="true"],
+.maybe header > button:active {
+  background: rgb(127 127 127 / 0.26);
+}
+.maybe header b {
+  font-weight: 650;
+}
+.maybe header .back {
+  color: inherit;
+  opacity: 0.72;
+}
+.maybe header .back:hover {
+  opacity: 1;
+  text-decoration: underline;
+}
+.maybe .gap {
+  flex: 1;
+}
+.maybe .mb-clock {
+  font-variant-numeric: tabular-nums;
+}
+.maybe .mb-clock span {
+  margin-right: 4px;
+}
+.maybe .menu {
+  position: absolute;
+  z-index: 70;
+  top: 28px;
+  left: 0;
+  min-width: 212px;
+  padding: 5px;
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--paper) 84%, transparent);
+  backdrop-filter: blur(40px) saturate(1.6);
+  box-shadow: 0 0 0 0.5px rgb(0 0 0 / 0.24), 0 10px 34px rgb(0 0 0 / 0.24);
+}
+.maybe .mb-controls .menu {
+  left: auto;
+  right: 0;
+}
+.maybe .menu button {
+  display: flex;
+  justify-content: space-between;
+  gap: 28px;
+  width: 100%;
+  padding: 3px 9px;
+  border-radius: 5px;
+  text-align: left;
+}
+.maybe .menu button span {
+  color: var(--ink2);
+}
+.maybe .menu button:is(:hover, :focus-visible) {
+  background: var(--accent);
+  color: #fff;
+  box-shadow: none;
+}
+.maybe.night .menu button:is(:hover, :focus-visible) {
+  color: #1a1512;
+}
+.maybe .menu button:is(:hover, :focus-visible) span {
+  color: inherit;
+}
+.maybe .menu hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 5px 9px;
+}
+.maybe .context {
+  position: absolute;
+  z-index: 80;
+}
+.maybe .context .menu {
+  top: 0;
+}
+
+/* Windows */
+.maybe .frame {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  width: min(690px, calc(100vw - 16px));
+  height: min(470px, calc(100dvh - 150px));
+  min-width: 340px;
+  min-height: 240px;
+  max-height: calc(100dvh - 40px);
+  resize: both;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--paper);
+  box-shadow: 0 0 0 0.5px rgb(0 0 0 / 0.26), 0 8px 24px rgb(0 0 0 / 0.14);
+}
+.maybe .frame.active {
+  box-shadow: 0 0 0 0.5px rgb(0 0 0 / 0.3), 0 24px 70px rgb(0 0 0 / 0.32), 0 4px 14px rgb(0 0 0 / 0.1);
+}
+.maybe .frame.clair {
+  width: min(1060px, 97vw);
+  height: min(800px, calc(100dvh - 136px));
+}
+.maybe .frame.prefs {
+  width: min(720px, calc(100vw - 16px));
+  height: min(530px, calc(100dvh - 150px));
+}
+.maybe .frame.big {
+  left: 0 !important;
+  top: 32px !important;
+  width: 100%;
+  height: calc(100dvh - 112px);
+  border-radius: 0;
+}
+.maybe .titlebar {
+  flex: none;
+  position: relative;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+  background: var(--sidebar);
+  border-bottom: 1px solid var(--line);
+}
+.maybe .titlebar > span {
+  font-weight: 600;
+  pointer-events: none;
+}
+.maybe .frame:not(.active) .titlebar > span {
+  opacity: 0.5;
+}
+.maybe :is(.clair, .prefs) > .titlebar {
+  position: absolute;
+  z-index: 4;
+  inset: 0 0 auto;
+  height: 52px;
+  background: none;
+  border: 0;
+}
+.maybe .clair > .titlebar {
+  right: auto;
+  width: 100%;
+  pointer-events: auto;
+  z-index: 2;
+}
+.maybe .prefs > .titlebar > span {
+  display: none;
+}
+.maybe .lights {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  translate: 0 -50%;
+  display: flex;
+  gap: 8px;
+}
+.maybe .lights button {
+  width: 12px;
+  height: 12px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #ff5f57;
+  color: transparent;
+  box-shadow: inset 0 0 0 0.5px rgb(0 0 0 / 0.16);
+}
+.maybe .lights button + button {
+  background: #febc2e;
+}
+.maybe .lights button + button + button {
+  background: #28c840;
+}
+.maybe .lights:hover button {
+  color: rgb(0 0 0 / 0.55);
+}
+.maybe .frame:not(.active) .lights:not(:hover) button {
+  background: color-mix(in srgb, var(--ink) 18%, transparent);
+}
+.maybe .frame > main {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+}
+.maybe .clair > main {
+  overflow: hidden;
+}
+.maybe .clair .topbar {
+  z-index: 5;
+}
+
+/* Dock, hint, toast */
+.maybe .dock {
+  position: absolute;
+  z-index: 45;
+  bottom: 6px;
+  left: 50%;
+  translate: -50% 0;
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  padding: 7px 8px 9px;
+  border-radius: 21px;
+  background: var(--chrome);
+  backdrop-filter: blur(30px) saturate(1.6);
+  box-shadow: 0 0 0 0.5px rgb(0 0 0 / 0.14), inset 0 0 0 0.5px rgb(255 255 255 / 0.4), 0 8px 26px rgb(0 0 0 / 0.14);
+}
+.maybe.night .dock {
+  box-shadow: 0 0 0 0.5px rgb(0 0 0 / 0.5), inset 0 0 0 0.5px rgb(255 255 255 / 0.16);
+}
+.maybe .dock button {
+  position: relative;
+  width: 50px;
+  height: 50px;
+  border-radius: 12px;
+  transition: transform 0.16s cubic-bezier(0.23, 1, 0.32, 1);
+  transform-origin: bottom;
+}
+.maybe .appicon {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 23%;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.22);
+}
+.maybe .clairicon {
+  background: url(/site/icon-sky.png) center / 112%;
+}
+.maybe .dock button > span:last-child:not(.appicon) {
+  position: absolute;
+  bottom: calc(100% + 12px);
+  left: 50%;
+  translate: -50% 0;
+  padding: 3px 10px;
+  border-radius: 7px;
+  background: color-mix(in srgb, var(--paper) 90%, transparent);
+  box-shadow: 0 0 0 0.5px rgb(0 0 0 / 0.2), 0 3px 10px rgb(0 0 0 / 0.16);
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+}
+.maybe .dock button:focus-visible > span:last-child {
+  opacity: 1;
+}
+@media (hover: hover) {
+  .maybe .dock button:hover {
+    transform: scale(1.14);
+  }
+  .maybe .dock button:hover > span:last-child {
+    opacity: 1;
+  }
+}
+.maybe .dock .running:after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -6px;
+  width: 4px;
+  height: 4px;
+  margin-left: -2px;
+  border-radius: 50%;
+  background: var(--ink);
+  opacity: 0.7;
+}
+.maybe .tip {
+  position: absolute;
+  z-index: 44;
+  bottom: 84px;
+  left: 50%;
+  translate: -50% 0;
+  display: flex;
+  align-items: center;
+  padding: 4px 5px 4px 13px;
+  border-radius: 18px;
+  white-space: nowrap;
+  background: #231e19;
+  color: #fff;
+  box-shadow: 0 6px 22px rgb(0 0 0 / 0.26);
+}
+.maybe .tip kbd {
+  display: inline-block;
+  min-width: 20px;
+  padding: 3px 6px;
+  border-radius: 5px;
+  font: inherit;
+  font-size: 12px;
+  text-align: center;
+  background: rgb(255 255 255 / 0.18);
+  color: #fff;
+  margin: 0 1px;
+}
+.maybe .tip button + button {
+  padding: 8px;
+  opacity: 0.7;
+}
+.maybe .withtouch {
+  display: none;
+  padding: 5px 0;
+}
+.maybe .toast {
+  position: absolute;
+  z-index: 90;
+  bottom: 92px;
+  left: 50%;
+  translate: -50% 0;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  height: 38px;
+  padding: 0 18px;
+  border-radius: 20px;
+  background: #231e19;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  box-shadow: 0 8px 26px rgb(0 0 0 / 0.28);
+}
+.maybe.night .toast {
+  background: #eeeae7;
+  color: #231e19;
+}
+.maybe .toast button {
+  color: #f7a57e;
+  font-weight: 600;
+}
+.maybe.night .toast button {
+  color: #a63a05;
+}
+.maybe .veil {
+  position: absolute;
+  z-index: 55;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding-bottom: 60px;
+  background: rgb(0 0 0 / 0.2);
+}
+.maybe .veil.clear {
+  background: none;
+  align-items: start;
+  padding-top: min(17vh, 150px);
+}
+
+/* The other apps */
+.maybe main :is(.appside, .pane, .web, .noted, .cal) input,
+.maybe main .cal select,
+.maybe .noted textarea {
+  font: inherit;
+  color: inherit;
+  background: var(--fill);
+  border: 0;
+  outline: none;
+  border-radius: 7px;
+  padding: 6px 9px;
+  min-width: 0;
+}
+.maybe .acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.maybe :is(.acts, .compose, .cal) button {
+  height: 28px;
+  padding: 0 12px;
+  border-radius: 7px;
+  background: var(--fill);
+  font-weight: 500;
+  white-space: nowrap;
+}
+.maybe :is(.acts, .cal) .main {
+  background: var(--accent);
+  color: #fff;
+}
+.maybe.night :is(.acts, .cal) .main {
+  color: #1a1512;
+}
+.maybe main button:disabled {
+  opacity: 0.45;
+}
+.maybe .shelf {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  height: 100%;
+}
+.maybe .appside {
+  background: var(--sidebar);
+  border-right: 1px solid var(--line);
+  padding: 10px;
+  overflow: auto;
+}
+.maybe .appside > small {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink2);
+  padding: 2px 8px 6px;
+}
+.maybe .shelf .appside button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 6px 8px;
+  border-radius: 7px;
+  text-align: left;
+}
+.maybe .appside button svg {
+  flex: none;
+  color: var(--ink2);
+}
+.maybe .appside button span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.maybe .appside b {
+  font-weight: 600;
+}
+.maybe .appside em {
+  display: block;
+  font-style: normal;
+  color: var(--ink2);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.maybe .appside button[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--ink) 11%, transparent);
+}
+.maybe .appside p {
+  color: var(--ink2);
+  padding: 4px 8px;
+}
+.maybe .pane {
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+  overflow: auto;
+}
+.maybe .pane h2 {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.maybe .pane > p {
+  font-size: 14px;
+  line-height: 1.55;
+  max-width: 46ch;
+  margin: 10px 0 18px;
+}
+.maybe .pane > .pickone {
+  margin: auto;
+  color: var(--ink2);
+}
+.maybe .compose {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 18px;
+}
+.maybe .compose input {
+  flex: 1 1 150px;
+}
+.maybe .web {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+.maybe .toolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  background: var(--sidebar);
+}
+.maybe .tb {
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border-radius: 7px;
+}
+.maybe .tb:hover {
+  background: var(--fill);
+}
+.maybe .tb.on svg {
+  fill: var(--accent);
+  color: var(--accent);
+}
+.maybe .address {
+  flex: 1;
+  max-width: 360px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  padding-left: 10px;
+  border-radius: 8px;
+  background: var(--fill);
+}
+.maybe .web .address input {
+  flex: 1;
+  background: none;
+}
+.maybe .webtabs {
+  display: flex;
+  gap: 2px;
+  padding: 0 10px 6px;
+  background: var(--sidebar);
+  border-bottom: 1px solid var(--line);
+}
+.maybe .webtabs button {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 26px;
+  border-radius: 7px;
+  color: var(--ink2);
+  white-space: nowrap;
+}
+.maybe .webtabs button[aria-pressed="true"] {
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 0 0 0.5px var(--line);
+}
+.maybe .peach {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  padding: 34px 38px;
+  background: #ffdfb5;
+  color: #5d2a22;
+}
+.maybe .peach svg {
+  position: absolute;
+  z-index: -1;
+  width: 290px;
+  right: -44px;
+  bottom: -58px;
+  rotate: -10deg;
+}
+.maybe .peach h1 {
+  font: italic 56px/0.95 Georgia, serif;
+  letter-spacing: -0.05em;
+  max-width: 320px;
+  margin: 14px 0;
+}
+.maybe .peach p {
+  font-size: 15px;
+  max-width: 280px;
+}
+.maybe .peach button {
+  margin-top: 18px;
+  height: 34px;
+  padding: 0 16px;
+  border-radius: 18px;
+  font-weight: 500;
+  color: #fff;
+  background: #5d2a22;
+}
+.maybe .noted {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 20px 24px;
+  gap: 12px;
+}
+.maybe .noted textarea {
+  flex: 1;
+  resize: none;
+  background: none;
+  padding: 0;
+  font-size: 15px;
+  line-height: 1.6;
+}
+.maybe .noted textarea::first-line {
+  font-size: 20px;
+  font-weight: 600;
+}
+.maybe .cal {
+  display: grid;
+  grid-template-columns: 190px minmax(0, 1fr);
+  height: 100%;
+}
+.maybe .cal .appside {
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+}
+.maybe .cal big {
+  font-size: 46px;
+  line-height: 1;
+  font-weight: 300;
+}
+.maybe .cal label {
+  color: var(--ink2);
+  font-size: 12px;
+  margin-top: 14px;
+}
+.maybe .cal label > * {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+  font-size: 13px !important;
+  color: var(--ink) !important;
+}
+.maybe .cal .main {
+  margin: 14px 0 6px;
+}
+.maybe .cal .appside p {
+  padding: 4px 0;
+}
+.maybe .hoursgrid {
+  position: relative;
+  overflow: auto;
+  margin: 12px 0;
+}
+.maybe .hoursgrid > div {
+  height: 44px;
+  margin-left: 58px;
+  border-top: 1px solid var(--line);
+}
+.maybe .hoursgrid em {
+  position: absolute;
+  left: 0;
+  width: 50px;
+  margin-top: -1px;
+  text-align: right;
+  font-style: normal;
+  font-size: 11px;
+  color: var(--ink2);
+}
+.maybe .event {
+  position: absolute;
+  left: 62px;
+  right: 14px;
+  height: 41px;
+  padding: 4px 9px;
+  border-radius: 6px;
+  font-weight: 500;
+  background: #7d6bb0;
+  color: #fff;
+}
+.maybe .event.task {
+  height: 22px;
+  padding-block: 2px;
+  background: #f5d9cb;
+  color: #7a2c05;
+}
+.maybe .hoursgrid > i {
+  position: absolute;
+  left: 54px;
+  right: 0;
+  height: 1px;
+  background: #e5484d;
+}
+.maybe .frame.dark {
+  background: #1b1920;
+  color: #ece8ee;
+}
+.maybe .frame.dark .titlebar {
+  background: #2b2832;
+  border-color: #000;
+}
+.maybe .term {
+  height: 100%;
+  overflow: auto;
+  padding: 12px 14px;
+  font: 13px/1.6 ui-monospace, "SF Mono", Menlo, monospace;
+}
+.maybe .term pre {
+  font: inherit;
+  white-space: pre-wrap;
+}
+.maybe .term label {
+  display: flex;
+  gap: 8px;
+}
+.maybe .term input {
+  flex: 1;
+  background: none;
+  outline: none;
+  font: inherit;
+}
+.maybe .term ::placeholder {
+  color: #7d7785;
+}
+
+/* Small screens: one window between the menu bar and the dock */
+@media (max-width: 800px) {
+  .maybe .frame,
+  .maybe .frame.big {
+    left: 6px !important;
+    top: 40px !important;
+    width: calc(100% - 12px) !important;
+    height: calc(100dvh - 116px) !important;
+    max-height: none;
+    min-width: 0;
+    resize: none;
+    border-radius: 14px;
+  }
+  .maybe .mb-app,
+  .maybe .mb-file,
+  .maybe .mb-edit,
+  .maybe .mb-view,
+  .maybe .mb-help,
+  .maybe .mb-controls,
+  .maybe .mb-wifi,
+  .maybe .mb-clock span,
+  .maybe .cl.pill {
+    display: none !important;
+  }
+  .maybe header {
+    padding: 0 2px;
+    font-size: 12px;
+  }
+  .maybe header > button,
+  .maybe header > div > button,
+  .maybe header > a {
+    padding: 0 7px;
+  }
+  .maybe .notch.rest {
+    width: 110px !important;
+  }
+  .maybe .notch.rest .light {
+    display: none;
+  }
+  .maybe .dock {
+    max-width: calc(100vw - 12px);
+    gap: 5px;
+    padding: 6px 7px 9px;
+    border-radius: 18px;
+  }
+  .maybe .dock button {
+    width: clamp(30px, calc((100vw - 70px) / 9), 46px);
+    height: auto;
+    aspect-ratio: 1;
+  }
+  .maybe .tip {
+    bottom: 76px;
+  }
+  .maybe .veil.clear {
+    padding-top: 48px;
+  }
+  .maybe .peach {
+    padding: 24px;
+  }
+  .maybe .peach h1 {
+    font-size: 44px;
+  }
+}
+@media (max-width: 800px), (hover: none) {
+  .maybe .withkeys {
+    display: none;
+  }
+  .maybe .withtouch {
+    display: block;
+  }
+}
+@media (max-width: 560px) {
+  .maybe .shelf {
+    grid-template-columns: 130px minmax(0, 1fr);
+  }
+  .maybe .pane {
+    padding: 16px;
+  }
+  .maybe .cal {
+    grid-template-columns: 130px minmax(0, 1fr);
+  }
+}
+@media (pointer: coarse) {
+  .maybe :is(input, textarea, select) {
+    font-size: 16px !important; /* below 16 px iOS zooms into the field */
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .maybe *,
+  .maybe *:before,
+  .maybe *:after {
+    transition: none !important;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .maybe .frame:not([hidden]) {
+    animation: maybe-open 0.2s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  .maybe .toast {
+    animation: maybe-open 0.24s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  @keyframes maybe-open {
+    from {
+      opacity: 0;
+      transform: translateY(8px) scale(0.98);
+    }
+  }
+}

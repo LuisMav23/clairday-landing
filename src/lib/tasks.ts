@@ -16,8 +16,8 @@ export type Task = {
 
 export type State = { tasks: Task[]; clearDays: string[] };
 
-const KEY = "clearday.v2";
-const V1_KEY = "clearday.v1";
+const KEY = "clairday.v2";
+const EARLIER_KEYS = ["clearday.v2", "clearday.v1"];
 const KEEP_DONE_DAYS = 14;
 const KEEP_CLEAR_DAYS = 60;
 const EMPTY: State = { tasks: [], clearDays: [] };
@@ -82,7 +82,7 @@ const listeners = new Set<() => void>();
 
 function load(): State {
   try {
-    const raw = window.localStorage.getItem(KEY) ?? window.localStorage.getItem(V1_KEY);
+    const raw = window.localStorage.getItem(KEY) ?? window.localStorage.getItem(EARLIER_KEYS[0]) ?? window.localStorage.getItem(EARLIER_KEYS[1]);
     return raw ? prune(parseState(JSON.parse(raw)) ?? EMPTY) : EMPTY;
   } catch {
     return EMPTY;

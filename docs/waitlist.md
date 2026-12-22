@@ -2,11 +2,23 @@
 
 The words for the Clairday waitlist, kept in Buttondown with double opt-in. The form on the site promises:
 
-> One email when Clairday is on the Mac App Store, while the $19.99 launch offer is on. Nothing else.
+> One email when Clairday is on the Mac App Store, while the $17.99 launch offer is on. Nothing else.
 >
 > Kept by Buttondown. Unsubscribe in one click.
 
-Everything below keeps that promise: one confirmation, one “you’re confirmed”, one launch email.
+Everything below keeps that promise: one confirmation, one welcome (“you’re on the list, here’s what to expect”), one launch email.
+
+## HTML versions (designed)
+
+`docs/emails/confirmation.html`, `welcome.html` and `launch.html` are the same three emails in Clairday’s look: the warm off-white background, a white card, Hanken Grotesk (falling back to the system font), the persimmon button, and dark mode where the mail app supports it. They’re built from one layout by `docs/emails/build.py`; change the words there and run `python3 docs/emails/build.py`, rather than editing the HTML by hand.
+
+- They use tables and inline styles, because email apps ignore most modern CSS. No web fonts or images, so nothing loads from elsewhere and nothing shows up broken.
+- Buttondown says “All HTML is technically valid Markdown”, so the whole file can be pasted into Settings → Subscribing → Confirmation / Welcome (https://docs.buttondown.com/designing-your-email). Keep `{{ confirmation_url }}` and `{{ unsubscribe_url }}` as written.
+- Buttondown adds its own header to transactional emails. To hide it, add `.transactional-email-header { display: none; }` under Settings → Email design → CSS (custom CSS is a paid Buttondown feature). The files also carry that rule in their own `<style>`, in case Buttondown keeps it.
+- In `launch.html`, replace `APP_STORE_URL` with the Mac App Store link before sending.
+- Before relying on them, send yourself a test from Buttondown and check it in Apple Mail and Gmail (Gmail drops the dark-mode styles and shows the light version, which is expected).
+
+The plain-text versions below say the same thing, for the free plan or if HTML gives trouble.
 
 ## 1. Confirmation email
 
@@ -19,7 +31,7 @@ Sent by Buttondown as soon as someone joins. The link goes in with `{{ confirmat
 ```
 Hi,
 
-Click below to confirm your email. We’ll write once, when Clairday is on the Mac App Store, while the $19.99 launch offer is on.
+Click below to confirm your email. We’ll write once, when Clairday is on the Mac App Store, while the $17.99 launch offer is on.
 
 [Confirm my email]({{ confirmation_url }})
 
@@ -28,18 +40,33 @@ If you didn’t sign up, you can ignore this email.
 — Clairday
 ```
 
-## 2. “You’re confirmed” message
+## 2. Welcome email: “you’re on the list, here’s what to expect”
 
-Use it in Buttondown’s welcome email, which goes out right after someone clicks the confirm link (Settings → Subscribing → Welcome).
+Buttondown sends it right after someone clicks the confirm link (Settings → Subscribing → Welcome, with the “Welcome email” toggle on). It’s the only email between signing up and launch day, so it says everything they need to know now: that they’re in, what they’ll get and when, the planned price, and how to leave. `{{ unsubscribe_url }}` is Buttondown’s own variable for the one-click unsubscribe link (from https://docs.buttondown.com/transactional-emails-welcome).
 
 **Subject:** You’re on the Clairday waitlist
 
 **Body:**
 
 ```
-You’re on the list. We’ll write once, on launch day, with the Mac App Store link and the $19.99 offer. Until then, you can try Clairday in your browser: [web version link]
+Hi,
+
+You’re confirmed. Thanks for joining the Clairday waitlist.
+
+Here’s what to expect:
+
+- **One email, on launch day.** When Clairday is on the Mac App Store, we’ll send you the link. That’s the only email this list sends.
+- **The early-adopter offer.** For the first 30 days after launch, the plan is $17.99 one time. After that, $24.99 one time. These are planned U.S. prices.
+- **Try it before you buy.** Every feature is free for 14 days, and you decide when the trial ends.
+- **What you’ll need.** A Mac on macOS 14 Sonoma or later.
+
+Can’t wait? The web version runs in your browser today: [clairday.vercel.app/app](https://clairday.vercel.app/app)
+
+Talk soon, on launch day.
 
 — Clairday
+
+Changed your mind? [Unsubscribe]({{ unsubscribe_url }}) in one click.
 ```
 
 ## 3. Launch-day email
@@ -57,7 +84,7 @@ Clairday is here: the to-do list that’s one keystroke away. Press one shortcut
 
 [Mac App Store link]
 
-For the first 30 days, it’s $19.99 one time. After that, it’s $29.99 one time, or $2.99 per month. Try every feature free for 14 days, and decide when the trial ends. It runs on macOS 14 Sonoma or later.
+For the first 30 days, it’s $17.99 one time. After that, it’s $24.99 one time. Try every feature free for 14 days, and decide when the trial ends. It runs on macOS 14 Sonoma or later.
 
 If you’d like, it also works with AI apps like Claude, Cursor and Codex.
 

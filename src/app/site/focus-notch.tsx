@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { Glyph, Mark } from "../app/clairday/glyph";
 
 /**
  * The Focus notch, behaving as it does on the Mac (App/Panel/Notch.swift), at the app's sizes in
@@ -19,11 +20,11 @@ const SCREEN = { w: 520, h: 230 };
 const DEMO_MS = 20000; // a whole focus, sped up
 const LENGTHS = [15, 25, 45, 60];
 
-const target = (phase: Phase, line: boolean): Shape => {
+const target = (phase: Phase, line: boolean, step: boolean): Shape => {
   switch (phase) {
     case "task":
     case "peek":
-      return { w: CUT.w + 230, h: CUT.h + 58, s: 8, c: 22, inset: 3 };
+      return { w: CUT.w + 230, h: CUT.h + (step ? 78 : 58), s: 8, c: 22, inset: 3 };
     case "choose":
     case "over":
       return { w: CUT.w + 230, h: CUT.h + 78, s: 8, c: 22, inset: 3 };
@@ -86,13 +87,14 @@ function useShape(goal: Shape, still: boolean) {
 }
 
 const clock = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
-const timeOfDay = (min: number) => `${Math.floor(min / 60) > 12 ? Math.floor(min / 60) - 12 : Math.floor(min / 60)}:${String(min % 60).padStart(2, "0")} AM`;
+const timeOfDay = (min: number) => `${Math.floor(min / 60) % 12 || 12}:${String(min % 60).padStart(2, "0")} PM`;
+const NOW = 14 * 60 + 42; // an afternoon, so the light is the afternoon sky's blue
 
-const Mark = ({ size = 15 }: { size?: number }) => (
-  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" className="fn-mark">
-    <path d="M2 18.5H22M7 18.5a5 5 0 0 1 10 0M12 6.5V9.5M4.4 10.6l2 2M19.6 10.6l-2 2" />
-  </svg>
-);
+const JOBS = [
+  { title: "Ship v2", now: true, due: "due Fri", steps: ["Bump the version", "Tag the build"] },
+  { title: "Reply to Mara about the March invoice", now: false, due: "", steps: [] as string[] },
+  { title: "Stand-up notes", now: false, due: "", steps: [] as string[] },
+];
 
 export function FocusNotch() {
   const scene = useRef<HTMLDivElement>(null);
@@ -103,12 +105,16 @@ export function FocusNotch() {
   const [k, setK] = useState(1);
   const [still, setStill] = useState(false);
   const [said, setSaid] = useState<string | null>(null);
+  const [at, setAt] = useState(0);
+  const [ticked, setTicked] = useState(0);
   const leave = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const running = run !== null;
+  const job = JOBS[at];
+  const step = job.steps[ticked];
   const progress = run ? Math.min(1, (now - run.start) / run.ms) : 0;
   const elapsed = progress * minutes * 60;
-  const shape = useShape(target(phase, running), still);
+  const shape = useShape(target(phase, running, !!step), still);
 
   // Fit the screen to the column.
   useEffect(() => {
@@ -174,11 +180,16 @@ export function FocusNotch() {
       setPhase("rest");
     }, 1400);
   };
+  const next = () => {
+    setAt((n) => (n + 1) % JOBS.length);
+    setTicked(0);
+  };
   const answer = (done: boolean) => {
     if (done) {
       setRun(null);
       setPhase("rest");
-      setSaid("Done. Ship v2 is ticked off.");
+      setSaid(`Done. ${job.title} is ticked off.`);
+      next();
       return;
     }
     // Five more: the same focus, 5 minutes longer.
@@ -193,7 +204,7 @@ export function FocusNotch() {
   const W = shape.w + 2 * shape.s;
   const lineLeft = phase === "over" ? 1 : Math.max(0.004, 1 - progress);
   const showLine = running && (phase === "rest" || phase === "peek" || phase === "over");
-  const minute = 10 * 60 + 42 + (running ? Math.floor(elapsed / 60) : 0);
+  const minute = NOW + (running ? Math.floor(elapsed / 60) : 0);
   const hint =
     said ??
     (phase === "rest" && !running ? "Point at the notch" :
@@ -217,7 +228,7 @@ export function FocusNotch() {
           <span>File</span>
           <span>Edit</span>
           <span className="fn-right">
-            <Mark size={13} />
+            <Mark size={14} />
             {running && <span className="num">{clock(elapsed)}</span>}
           </span>
           <span className="num">Wed {timeOfDay(minute)}</span>
@@ -244,11 +255,11 @@ export function FocusNotch() {
               </g>
             )}
           </svg>
-          <div className="fn-inside" style={{ left: shape.s, width: shape.w, height: shape.h, borderRadius: `0 0 ${shape.c}px ${shape.c}px` }}>
+          <div className={`fn-inside${running ? " is-lit" : ""}`} style={{ left: shape.s, width: shape.w, height: shape.h, borderRadius: `0 0 ${shape.c}px ${shape.c}px` }}>
             {phase !== "rest" && phase !== "message" && (
               <div className="fn-wings" key={`w-${phase}`}>
-                <Mark />
-                {phase === "task" && <span className="fn-small">3 left</span>}
+                <Mark size={16} />
+                {phase === "task" && <span className="fn-small">{JOBS.length} left</span>}
                 {phase === "peek" && <span className="fn-small num"><b>{clock(elapsed)}</b> of {minutes} min</span>}
               </div>
             )}
@@ -257,25 +268,37 @@ export function FocusNotch() {
                 <span className="fn-circle" />
                 <span className="fn-task-body">
                   <span className="fn-title-row">
-                    <span className="fn-title">Ship v2</span>
+                    <span className="fn-title">{job.title}</span>
                     {phase === "task" ? (
-                      <button type="button" className="fn-cap is-prominent" onClick={() => setPhase("choose")}>Focus</button>
+                      <>
+                        <button type="button" className="fn-cap is-prominent" onClick={() => setPhase("choose")}>Focus</button>
+                        <button type="button" className="fn-act" title="Not now" aria-label="Not now" onClick={next}><Glyph name="skip" size={14} /></button>
+                        <button type="button" className="fn-act" title="Do tomorrow" aria-label="Do tomorrow" onClick={next}><Glyph name="clock" size={14} /></button>
+                        <span className="fn-act" aria-hidden="true"><Glyph name="dots" size={14} /></span>
+                      </>
                     ) : (
                       <>
                         <button type="button" className="fn-cap" onClick={() => answer(false)}>+5</button>
                         <button type="button" className="fn-cap" onClick={() => { setRun(null); setPhase("rest"); setSaid("Stopped. The task stays in Doing."); }}>Stop</button>
+                        <span className="fn-act" aria-hidden="true"><Glyph name="dots" size={14} /></span>
                       </>
                     )}
                   </span>
                   <span className="fn-meta num">
-                    <b>{phase === "task" ? "Now" : `Until ${timeOfDay(10 * 60 + 42 + minutes)}`}</b> · due Fri
+                    <b>{phase === "task" ? (job.now ? "Now" : "Up next") : `Until ${timeOfDay(NOW + minutes)}`}</b>
+                    {[job.due, job.steps.length > 0 && `${Math.min(3, 1 + ticked)} of 3 steps`].filter(Boolean).map((x) => ` · ${x}`)}
                   </span>
+                  {step && (
+                    <button type="button" className="fn-step" aria-label={`Complete the step ${step}`} onClick={() => setTicked(ticked + 1)}>
+                      <i />{step}
+                    </button>
+                  )}
                 </span>
               </div>
             )}
             {phase === "choose" && (
               <div className="fn-ask" key="choose">
-                <div className="fn-ask-title"><span>Focus on </span>Ship v2</div>
+                <div className="fn-ask-title"><span>Focus on </span>{job.title}</div>
                 <div className="fn-caps">
                   {LENGTHS.map((m) => (
                     <button type="button" key={m} className={`fn-cap${m === 25 ? " is-prominent" : ""}`} onClick={() => choose(m)}>{m} min</button>
@@ -286,12 +309,12 @@ export function FocusNotch() {
             )}
             {phase === "message" && (
               <div className="fn-message" key="message">
-                <Mark /><b>Focus</b><span className="num">until {timeOfDay(10 * 60 + 42 + minutes)}</span>
+                <Mark size={15} /><b>Focus</b><span className="num">until {timeOfDay(NOW + minutes)}</span>
               </div>
             )}
             {phase === "over" && (
               <div className="fn-ask" key="over">
-                <div className="fn-ask-title num"><em>{minutes} min</em> on Ship v2</div>
+                <div className="fn-ask-title num"><em>{minutes} min</em> on {job.title}</div>
                 <div className="fn-caps">
                   <button type="button" className="fn-cap is-prominent" onClick={() => answer(true)}>Done</button>
                   <button type="button" className="fn-cap" onClick={() => answer(false)}>5 more</button>

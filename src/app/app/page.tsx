@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import TodoApp from "../todo-app";
+import TodoApp from "./desktop";
 
 export const metadata: Metadata = {
-  title: "Clairday in your browser",
+  title: "Clairday Playground · MaybeOS",
 };
 
 export default function AppPage() {
