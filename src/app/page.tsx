@@ -102,14 +102,14 @@ export default function Home({ searchParams }: PageProps<"/">) {
             controls
             playsInline
             preload="none"
-            poster="/site/trailer-sky-poster.jpg"
+            poster="/site/trailer-intelligence-poster.jpg"
             width={1920}
             height={1080}
-            aria-label="Clairday trailer, 45 seconds"
+            aria-label="Clairday trailer, one minute"
           >
-            <source src="/site/trailer-sky.mp4" type="video/mp4" />
+            <source src="/site/trailer-intelligence.mp4" type="video/mp4" />
           </video>
-          <p className="caption">The whole idea in 45 seconds.</p>
+          <p className="caption">The whole idea in a minute.</p>
         </section>
 
         <section id="features" className="feature feature-flip sky sky-wake">
