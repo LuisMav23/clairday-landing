@@ -1116,6 +1116,14 @@
   letter-spacing: -0.045em;
   font-variant-numeric: tabular-nums;
 }
+.site .price-was {
+  color: var(--ink-2);
+  font-size: clamp(24px, 3.4vw, 34px);
+  font-weight: 560;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  text-decoration-thickness: 2px;
+}
 .site .price-figures { display: inline-flex; }
 .site .price-figures > span { display: block; }
 .site .price-options {
@@ -1156,6 +1164,112 @@
 }
 .site .foot a { text-decoration: none; }
 .site .foot a:hover { color: var(--ink); }
+.site .foot-links { display: flex; gap: 24px; }
+
+/* ---------- Reading pages (/support, /privacy) ----------
+   The landing page's day beside a column of text. --lane is the empty sky right of the column;
+   the sun lives there, so it never meets the words. */
+
+.site.reading {
+  --column: 40rem;
+  --content: calc(min(var(--wide), 100vw) - 2 * var(--gutter));
+  --lane: calc(var(--content) - var(--column));
+}
+.site.reading main > section, .site .rp-day { max-width: var(--wide); margin: 0 auto; padding: 0 var(--gutter); }
+.site .rp-text { max-width: var(--column); }
+.site.reading .nav { max-width: var(--wide); }
+
+.site.reading .rp-intro { padding-top: clamp(36px, 9vh, 104px); padding-bottom: 210px; }
+.site .rp-intro h1 { font-size: clamp(46px, 6.4vw, 80px); max-width: 11ch; }
+.site .rp-lede { margin-top: 26px; font-size: clamp(19px, 1.7vw, 23px); font-weight: 500; line-height: 1.4; color: var(--ink-2); text-wrap: pretty; }
+.site .rp-date { margin-top: 24px; font-size: 15px; color: var(--ink-2); }
+.site .rp-jump { flex-wrap: wrap; gap: 10px; margin-top: 30px; }
+.site .rp-jump a:nth-child(n) { display: inline-flex; padding: 8px 17px; border: 1.3px solid; border-radius: 99px; font-size: 16px; text-decoration: none; transition: background 180ms ease; }
+.site .rp-jump a:hover { background: var(--fill); }
+
+/* One day, whatever the page's length. By way of cream again before gold. */
+.site .rp-day { display: flow-root; padding-bottom: clamp(72px, 11vw, 140px); }
+.site .rp-day::before {
+  background: linear-gradient(#fff4e6, #ffe3ae 9%, #e3edea 26%, #a9d3ee 46%, #8cc3e8 62%, #a6d2ee 75%, #ddeff5 85%, #fff1d6 94%, #ffdc9c);
+}
+.site .rp-day h2 { max-width: none; margin-top: 60px; font-size: 28px; letter-spacing: -0.025em; line-height: 1.15; }
+.site .rp-part { padding-top: clamp(72px, 9vw, 112px); }
+.site .rp-part:first-child { padding-top: 24px; }
+.site .rp-part h2 { margin: 0; font-size: clamp(34px, 4.2vw, 50px); letter-spacing: -0.035em; line-height: 1.1; }
+.site .rp-day > .rp-text > h2:first-child { margin-top: 24px; }
+.site .rp-day h3 { margin: 38px 0 0; font-size: 20px; font-weight: 640; letter-spacing: -0.015em; line-height: 1.3; }
+.site .rp-day :is(p, ul) { margin: 12px 0 0; text-wrap: pretty; }
+.site .rp-day h3 + :is(p, ul) { margin-top: 6px; }
+.site .rp-day ul { padding-left: 1.2em; list-style: disc; }
+.site .rp-day li + li { margin-top: 8px; }
+.site .rp-day strong { font-weight: 640; }
+.site :is(.rp-day, .rp-end, .rp-date) a { text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+.site .combo { white-space: nowrap; }
+
+/* What you type, on the app's own paper. */
+.site .rp-examples { margin: 18px 0 20px; padding: 6px 22px; border-radius: 18px; background: linear-gradient(#fcf8f3, #eff5f8); box-shadow: 0 1px 1px #231e1912, 0 14px 36px -14px #5a2a1a40; font-family: var(--system); font-size: 16px; }
+.site .rp-examples div { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 24px; padding: 13px 0; }
+.site .rp-examples div + div { border-top: 1px solid rgb(0 0 0 / 0.07); }
+.site .rp-examples dd { margin: 0; color: #5f5953; }
+@media (max-width: 600px) { .site .rp-examples div { grid-template-columns: 1fr; } }
+
+/* Night is taller than the sun is high, so the sun always finishes setting. */
+.site.reading .rp-end { align-items: flex-start; justify-content: center; text-align: left; min-height: 74vh; padding-block: 96px 64px; }
+.site.reading .rp-end::after { top: 0; }
+.site.reading .rp-end .crescent { margin-bottom: 36px; }
+
+/* Still suns: half risen at the foot of the dawn, half set at the foot of the dusk. */
+.site .rp-dawn { position: absolute; z-index: -2; bottom: 0; right: calc(var(--gutter) * 1.6); width: 220px; height: 110px; overflow: hidden; }
+.site .rp-intro::after { content: ""; position: absolute; bottom: 0; left: 50%; width: 100vw; margin-left: -50vw; height: 1px; background: #5a2a1a38; }
+.site .rp-dawn i { display: block; height: 220px; border-radius: 50%; background: linear-gradient(#ffc993, #f59a5f 50%, #ef8a52); animation: sun-rise 1600ms var(--ease-out) 250ms both; }
+.site.reading .sunset { height: clamp(360px, 68vh, 720px); }
+.site.reading .sunset .sun .rp-rise { position: relative; height: 100%; border-radius: 50%; background: #fff4df; }
+.site.reading .sunset .sun i { position: absolute; inset: 0; height: auto; }
+.site.reading .sunset .sun .rp-warm { opacity: 0; background: linear-gradient(#ffc993, #f59a5f 70%, #ef8a52); }
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* Narrow: the sun sets inside its own strip of sky, clear of the text above. */
+    .site.reading .sunset .sun {
+      position: absolute;
+      bottom: 0;
+      background: none;
+      animation: rp-set-strip linear both;
+      animation-timeline: --sunset;
+      animation-range: entry 35% exit 20%;
+    }
+    .site.reading .sunset .sun .rp-warm { animation: none; opacity: 1; }
+    .site.reading .sunset .sun .rp-low { animation: rp-low linear both; animation-timeline: --sunset; animation-range: entry 35% exit 0%; }
+
+    /* Wide: one sun for the whole page, held in the lane. It climbs over the first screen and a
+       half, pales by day, then sinks and deepens until the night passes in front of it. */
+    @media (min-width: 1000px) {
+      .site .rp-dawn, .site .rp-intro::after { display: none; }
+      .site.reading .rp-intro { padding-bottom: clamp(80px, 14vh, 150px); }
+      .site.reading .sunset .sun {
+        --size: min(calc(var(--lane) * 0.62), 270px, 40vh);
+        position: fixed;
+        left: calc(50vw + var(--content) / 2 - var(--lane) / 2);
+        bottom: 60vh;
+        animation: rp-set ease-in both;
+        animation-timeline: --sunset;
+        animation-range: entry 0% entry 100%;
+      }
+      .site.reading .sunset .sun .rp-rise {
+        animation: rp-rise ease-out both;
+        animation-timeline: scroll(root);
+        animation-range: 0 130vh;
+      }
+      .site.reading .sunset .sun .rp-warm { animation: rp-pale linear both; animation-timeline: scroll(root); animation-range: 20vh 130vh; }
+      .site.reading .sunset .sun .rp-low { animation-range: entry 0% entry 60%; }
+    }
+  }
+}
+@keyframes rp-set-strip { from { transform: translate(24vw, -230px); } to { transform: none; } }
+@keyframes rp-low { from { opacity: 0; } to { opacity: 1; } }
+@keyframes rp-pale { from { opacity: 1; } to { opacity: 0; } }
+@keyframes rp-rise { from { transform: translateY(60vh); } to { transform: none; } }
+@keyframes rp-set { from { transform: none; } to { transform: translateY(26vh); } }
 
 .site :focus-visible { outline: none; box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent); border-radius: 6px; }
 .site .panel-field input:focus-visible { box-shadow: none; }

@@ -2,7 +2,7 @@
 
 The words for the Clairday waitlist, kept in Buttondown with double opt-in. The form on the site promises:
 
-> One email when Clairday is on the Mac App Store, while the $17.99 launch offer is on. Nothing else.
+> One email when Clairday is on the Mac App Store, while the $9.99 launch offer is on. Nothing else.
 >
 > Kept by Buttondown. Unsubscribe in one click.
 
@@ -31,7 +31,7 @@ Sent by Buttondown as soon as someone joins. The link goes in with `{{ confirmat
 ```
 Hi,
 
-Click below to confirm your email. We’ll write once, when Clairday is on the Mac App Store, while the $17.99 launch offer is on.
+Click below to confirm your email. We’ll write once, when Clairday is on the Mac App Store, while the $9.99 launch offer is on.
 
 [Confirm my email]({{ confirmation_url }})
 
@@ -56,7 +56,7 @@ You’re confirmed. Thanks for joining the Clairday waitlist.
 Here’s what to expect:
 
 - **One email, on launch day.** When Clairday is on the Mac App Store, we’ll send you the link. That’s the only email this list sends.
-- **The early-adopter offer.** For the first 30 days after launch, the plan is $17.99 one time. After that, $24.99 one time. These are planned U.S. prices.
+- **The early-adopter offer.** For the first 30 days after launch, Clairday is $9.99 one time, $8 off the regular $17.99. These are planned U.S. prices.
 - **Try it before you buy.** Every feature is free for 14 days, and you decide when the trial ends.
 - **What you’ll need.** A Mac on macOS 14 Sonoma or later.
 
@@ -84,9 +84,7 @@ Clairday is here: the to-do list that’s one keystroke away. Press one shortcut
 
 [Mac App Store link]
 
-For the first 30 days, it’s $17.99 one time. After that, it’s $24.99 one time. Try every feature free for 14 days, and decide when the trial ends. It runs on macOS 14 Sonoma or later.
-
-If you’d like, it also works with AI apps like Claude, Cursor and Codex.
+For the first 30 days, it’s $9.99 one time, $8 off the regular $17.99. Try every feature free for 14 days, and decide when the trial ends. It runs on macOS 14 Sonoma or later.
 
 Thanks for waiting. This is the one email we promised.
 

@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useId, useRef, useState, type FormEvent } from "react";
 import { WAITLIST_RESULTS, type WaitlistResult } from "@/lib/waitlist";
 
@@ -80,7 +81,7 @@ export function Waitlist({ initial }: { initial: WaitlistResult | null }) {
       <p ref={message} className="wl-msg" role="status" aria-live="polite" tabIndex={-1}>
         {result && <span key={result}>{MESSAGES[result]}</span>}
       </p>
-      <p className="wl-note">Kept by Buttondown. Unsubscribe in one click.</p>
+      <p className="wl-note">Kept by Buttondown. Unsubscribe in one click. <Link href="/privacy" className="wl-link">Privacy</Link></p>
     </div>
   );
 }

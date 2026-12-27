@@ -7,9 +7,9 @@ import { Glyph } from "../app/clairday/glyph";
 /**
  * The two Apple Intelligence features the page shows, each on its own: the screen box (drag over
  * an email and the task is drafted) and the brain dump (paste a paragraph, get the tasks). The
- * page can't run the model, so the drafts are fixed lines in the shape the app's drafter writes
- * (check them against the real model before launch), and the parser reads them as in the app. A description typed into
- * "Not right?" becomes the task, which is what the app does without Apple Intelligence.
+ * page can't run the model, so the drafts are the lines the app wrote for these same words
+ * (macOS 26.7, 2026-12-27; run it again if the samples change), and the parser reads them as in
+ * the app. A description typed into "Not right?" becomes the task, which is what the app does without Apple Intelligence.
  * Lines are parsed in event handlers only: the parser makes ids, which can't run in a prerender.
  */
 
@@ -46,7 +46,7 @@ export function ScreenBox() {
     setPhase("reading");
     setSaid("Reading the screenshot.");
     setTimeout(() => {
-      const d = draftOf("Send the signed contract to Ana by fri", "Ana asked for it in her email about the board pack.");
+      const d = draftOf("Send contract to Ana by Friday", "Ana Lima");
       setDraft(d);
       setPhase("ready");
       setSaid(`Drafted: ${d.text}, due Friday.`);
@@ -193,9 +193,9 @@ export function BrainDump() {
     setSaid("Reading what you pasted.");
     setTimeout(() => {
       setDrafts([
-        draftOf("Send the signed contract to Ana by fri", "Asked for in the email."),
-        draftOf("Give the venue a head count by mon", "So they can order food."),
-        draftOf("Book the caterer next week"),
+        draftOf("Send contract by Friday"),
+        draftOf("Final head count before Monday"),
+        draftOf("Book caterer next week"),
       ]);
       setPhase("ready");
       setSaid("Three tasks drafted.");

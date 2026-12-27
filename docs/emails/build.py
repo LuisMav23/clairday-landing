@@ -114,7 +114,7 @@ EMAILS = {
         "One tap and you’re on the list.",
         "\n".join([
             h1("Confirm your email"),
-            p("Tap below and you’re on the Clairday waitlist. We’ll write once, when Clairday is on the Mac App Store, while the $17.99 launch offer is on."),
+            p("Tap below and you’re on the Clairday waitlist. We’ll write once, when Clairday is on the Mac App Store, while the $9.99 launch offer is on."),
             button("Confirm my email", "{{ confirmation_url }}"),
             small("If you didn’t sign up, you can ignore this email. You won’t hear from us again."),
         ]),
@@ -128,7 +128,7 @@ EMAILS = {
             p("Thanks for joining the Clairday waitlist. Here’s what to expect.", 8),
             rows([
                 ("One email, on launch day", "When Clairday is on the Mac App Store, we’ll send you the link. That’s the only email this list sends."),
-                ("The early-adopter offer", "For the first 30 days after launch, the plan is $17.99 one time. After that, $24.99 one time. Planned U.S. prices."),
+                ("The early-adopter offer", "For the first 30 days after launch, Clairday is $9.99 one time, $8 off the regular $17.99. Planned U.S. prices."),
                 ("Try it before you buy", "Every feature is free for 14 days. You decide when the trial ends."),
                 ("What you’ll need", "A Mac on macOS 14 Sonoma or later."),
             ]),
@@ -146,9 +146,9 @@ EMAILS = {
             p("The to-do list that’s one keystroke away. Press one shortcut from any app, type a task the way you’d say it, and get back to work."),
             button("Get it on the Mac App Store", "APP_STORE_URL"),
             rows([
-                ("$17.99 one time, for 30 days", "The early-adopter offer. After that, $24.99 one time."),
+                ("$9.99 one time, for 30 days", "The early-adopter offer: $8 off the regular $17.99."),
                 ("Free for 14 days", "Try every feature, and decide when the trial ends."),
-                ("macOS 14 Sonoma or later", "It also works with AI apps like Claude, Cursor and Codex, if you’d like."),
+                ("What you’ll need", "A Mac on macOS 14 Sonoma or later."),
             ]),
             horizon(),
             p("Thanks for waiting. This is the one email we promised.", 0),

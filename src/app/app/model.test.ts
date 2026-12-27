@@ -12,6 +12,12 @@ test("Capture schedule, deadline, time, tags and assignee separately", () => {
   assert.equal(t.owner, "Mia");
   assert.equal(t.text, "Send artwork");
 });
+test("\"before Monday\" is a deadline, as in the Mac app", () => {
+  const t = parse("Final head count before Monday", day);
+  assert.equal(t.deadline, "2026-12-07");
+  assert.equal(t.text, "Final head count");
+  assert.equal(parse("Tidy up before the guests arrive", day).text, "Tidy up before the guests arrive");
+});
 test("Calendar context and 24-hour time", () => {
   assert.equal(parse("Call after standup", day, 11).time, "12:00");
   assert.equal(parse("Call 17:32", day).time, "17:32");

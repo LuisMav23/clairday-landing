@@ -216,23 +216,24 @@ export default function Home({ searchParams }: PageProps<"/">) {
               <h3>Launch price</h3>
               <p className="price-amount">
                 <strong className="price-digits">
-                  <span className="sr-only">$17.99</span>
+                  <span className="sr-only">$9.99</span>
                   <span className="price-figures" aria-hidden="true">
-                    {Array.from("$17.99", (figure, index) => (
+                    {Array.from("$9.99", (figure, index) => (
                       <span key={index} style={{ "--figure": index } as React.CSSProperties}>{figure}</span>
                     ))}
                   </span>
                 </strong>
+                <s className="price-was"><span className="sr-only">Regular price </span>$17.99</s>
                 <span>one time</span>
               </p>
-              <p className="price-detail">For the first 30 days after launch.</p>
+              <p className="price-detail">$8 off for the first 30 days after launch.</p>
               <p className="price-detail"><a href="#waitlist" className="wl-link">Join the waitlist</a> to hear when it starts.</p>
             </div>
 
             <dl className="price-options">
               <div data-anim="pricing-option">
                 <dt>Regular price</dt>
-                <dd><strong>$24.99</strong> one time</dd>
+                <dd><strong>$17.99</strong> one time</dd>
                 <dd className="price-detail">After the launch offer ends.</dd>
               </div>
             </dl>
@@ -247,7 +248,7 @@ export default function Home({ searchParams }: PageProps<"/">) {
           <span className="crescent" aria-hidden="true" />
           <Image src="/site/logo-white.svg" alt="Clairday" width={205} height={48} />
           <h2>Get the launch email.</h2>
-          <p>We’ll email you once when Clairday hits the Mac App Store for $17.99.</p>
+          <p>We’ll email you once when Clairday hits the Mac App Store for $9.99.</p>
           <Suspense fallback={<Waitlist initial={null} />}>
             <WaitlistFromUrl searchParams={searchParams} />
           </Suspense>
@@ -259,7 +260,11 @@ export default function Home({ searchParams }: PageProps<"/">) {
 
       <footer className="foot sky night sky-last">
         <span>© 2026 Clairday</span>
-        <Link href="/app">Mac playground</Link>
+        <span className="foot-links">
+          <Link href="/support">Support</Link>
+          <Link href="/privacy">Privacy</Link>
+          <Link href="/app">Mac playground</Link>
+        </span>
       </footer>
     </div>
   );

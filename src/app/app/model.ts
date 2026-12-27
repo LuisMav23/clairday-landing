@@ -26,7 +26,7 @@ export function parse(
     .replace(/(^|\s)!(?=\s|$)/g, "$1")
     .replace(/\b([ap])\.m\./gi, "$1m")
     .replace(
-      /\bby (today|tomorrow|(?:mon|tue|wed|thu|fri|sat|sun)(?:day|sday|nesday|rsday|urday)?)(?: (1[0-2]|0?[1-9])(?::([0-5]\d))? *(am|pm))?\b/i,
+      /\b(?:by|before) (today|tomorrow|(?:mon|tue|wed|thu|fri|sat|sun)(?:day|sday|nesday|rsday|urday)?)(?: (1[0-2]|0?[1-9])(?::([0-5]\d))? *(am|pm))?\b/i,
       (_, s, h, m, p) => {
         deadline = dayKey(parseInput(s, day).due ?? day);
         if (h) deadlineTime = formatTime(h, m, p);
