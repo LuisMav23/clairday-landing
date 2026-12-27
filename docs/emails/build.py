@@ -106,7 +106,7 @@ def link(text: str, href: str, cls: str = "cd-accent") -> str:
     return f'<a class="{cls}" href="{href}" style="color:{color};text-decoration:underline;">{text}</a>'
 
 
-WHY = "You’re getting this because this address joined the Clairday waitlist at clairday.vercel.app."
+WHY = "You’re getting this because this address joined the Clairday waitlist at clairday.app."
 
 EMAILS = {
     "confirmation": layout(
@@ -134,7 +134,7 @@ EMAILS = {
             ]),
             horizon(),
             p("Can’t wait? The web version runs in your browser today.", 8),
-            p(link("Open Clairday on the web", "https://clairday.vercel.app/app"), 0),
+            p(link("Open Clairday on the web", "https://clairday.app/app"), 0),
         ]),
         WHY + "<br>Changed your mind? " + link("Unsubscribe", "{{ unsubscribe_url }}", "cd-ink2") + " in one click.",
     ),

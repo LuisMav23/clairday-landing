@@ -60,7 +60,7 @@ Here’s what to expect:
 - **Try it before you buy.** Every feature is free for 14 days, and you decide when the trial ends.
 - **What you’ll need.** A Mac on macOS 14 Sonoma or later.
 
-Can’t wait? The web version runs in your browser today: [clairday.vercel.app/app](https://clairday.vercel.app/app)
+Can’t wait? The web version runs in your browser today: [clairday.app/app](https://clairday.app/app)
 
 Talk soon, on launch day.
 

@@ -1,12 +1,13 @@
 import type { Metadata, Viewport } from "next";
+import { SITE_URL } from "@/lib/contact";
 import { Contact, ReadingPage } from "../site/reading-page";
 
 // Every line here describes what the Mac app and this site really do. When one of them changes
 // (a new permission, a new service, a new kind of data), change this page and its date with it.
-const UPDATED = { iso: "2026-12-24", text: "December 24, 2026" };
+const UPDATED = { iso: "2026-12-27", text: "December 27, 2026" };
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://clairday.vercel.app"),
+  metadataBase: new URL(SITE_URL),
   title: "Privacy · Clairday",
   description: "What Clairday keeps, where it keeps it, and what we can and can’t see.",
   alternates: { canonical: "/privacy" },
@@ -35,7 +36,8 @@ export default function Privacy() {
           <h2>Your choices.</h2>
           <p>
             You can export or delete your tasks in Clairday at any time. To see, correct or delete the email address we
-            hold, or to ask anything about this page, write to <Contact />. We use what you send only to help you.
+            hold, or to ask anything about this page, write to <Contact />. We use what you send only to help you. Hostinger runs
+            our inbox, under <a href="https://www.hostinger.com/legal/privacy-policy">its privacy policy</a>.
           </p>
         </>
       }

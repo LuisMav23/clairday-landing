@@ -1,12 +1,13 @@
 import type { Metadata, Viewport } from "next";
 import Link from "next/link";
+import { SITE_URL } from "@/lib/contact";
 import { Contact, ReadingPage } from "../site/reading-page";
 
 // Menu names, keys and examples match the Mac app (App/MainMenu.swift, SettingsAndOnboarding.swift,
 // Sheets.swift and the parser's tests). When one changes there, change it here.
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://clairday.vercel.app"),
+  metadataBase: new URL(SITE_URL),
   title: "Support · Clairday",
   description: "How to use Clairday, fix common problems, restore a purchase and get in touch.",
   alternates: { canonical: "/support" },

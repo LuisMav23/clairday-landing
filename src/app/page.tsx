@@ -17,6 +17,7 @@ import { BrainDump, ScreenBox } from "./site/screen-box";
 import { SmoothScroll } from "./site/smooth-scroll";
 import { Waitlist } from "./site/waitlist";
 import "./site/site.css";
+import { SITE_URL } from "@/lib/contact";
 
 const SHARE = {
   url: "/site/share.jpg",
@@ -26,10 +27,11 @@ const SHARE = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://clairday.vercel.app"),
+  metadataBase: new URL(SITE_URL),
   title: "Clairday: the to-do list that’s one keystroke away",
   description:
     "A to-do list for the Mac that opens from any app with one shortcut. Type a task the way you’d say it, get back to work, and focus on one thing with a timer in the notch.",
+  alternates: { canonical: "/" },
   openGraph: {
     title: "Clairday",
     description: "The to-do list that’s one keystroke away.",
