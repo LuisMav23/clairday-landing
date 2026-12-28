@@ -229,6 +229,7 @@ export default function Home({ searchParams }: PageProps<"/">) {
                 <span>one time</span>
               </p>
               <p className="price-detail">$8 off for the first 30 days after launch.</p>
+              <p className="price-detail">It ends then, even if your trial is still running.</p>
               <p className="price-detail"><a href="#waitlist" className="wl-link">Join the waitlist</a> to hear when it starts.</p>
             </div>
 
