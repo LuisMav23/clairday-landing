@@ -129,7 +129,7 @@ EMAILS = {
             rows([
                 ("One email, on launch day", "When Clairday is on the Mac App Store, we’ll send you the link. That’s the only email this list sends."),
                 ("The early-adopter offer", "For the first 30 days after launch, Clairday is $9.99 one time, $8 off the regular $17.99. Planned U.S. prices."),
-                ("Try it before you buy", "Every feature is free for 14 days. You decide when the trial ends."),
+                ("Try it before you buy", "Every feature is free for 7 days. You decide when the trial ends."),
                 ("What you’ll need", "A Mac on macOS 14 Sonoma or later."),
             ]),
             horizon(),
@@ -147,7 +147,7 @@ EMAILS = {
             button("Get it on the Mac App Store", "APP_STORE_URL"),
             rows([
                 ("$9.99 one time, for 30 days", "The early-adopter offer: $8 off the regular $17.99."),
-                ("Free for 14 days", "Try every feature, and decide when the trial ends."),
+                ("Free for 7 days", "Try every feature, and decide when the trial ends."),
                 ("What you’ll need", "A Mac on macOS 14 Sonoma or later."),
             ]),
             horizon(),

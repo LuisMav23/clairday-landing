@@ -209,7 +209,7 @@ export default function Home({ searchParams }: PageProps<"/">) {
 
         <section id="pricing" className="price sky night sky-night" aria-labelledby="pricing-title">
           <div data-anim="pricing-intro">
-            <h2 id="pricing-title">Try it free for 14 days.</h2>
+            <h2 id="pricing-title">Try it free for 7 days.</h2>
             <p className="price-intro">Use every feature. Pay once if you’d like to keep it.</p>
           </div>
 

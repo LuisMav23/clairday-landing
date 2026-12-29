@@ -57,7 +57,7 @@ Here’s what to expect:
 
 - **One email, on launch day.** When Clairday is on the Mac App Store, we’ll send you the link. That’s the only email this list sends.
 - **The early-adopter offer.** For the first 30 days after launch, Clairday is $9.99 one time, $8 off the regular $17.99. These are planned U.S. prices.
-- **Try it before you buy.** Every feature is free for 14 days, and you decide when the trial ends.
+- **Try it before you buy.** Every feature is free for 7 days, and you decide when the trial ends.
 - **What you’ll need.** A Mac on macOS 14 Sonoma or later.
 
 Can’t wait? The web version runs in your browser today: [clairday.app/app](https://clairday.app/app)
@@ -84,7 +84,7 @@ Clairday is here: the to-do list that’s one keystroke away. Press one shortcut
 
 [Mac App Store link]
 
-For the first 30 days, it’s $9.99 one time, $8 off the regular $17.99. Try every feature free for 14 days, and decide when the trial ends. It runs on macOS 14 Sonoma or later.
+For the first 30 days, it’s $9.99 one time, $8 off the regular $17.99. Try every feature free for 7 days, and decide when the trial ends. It runs on macOS 14 Sonoma or later.
 
 Thanks for waiting. This is the one email we promised.
 
