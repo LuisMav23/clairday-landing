@@ -1,10 +1,10 @@
 "use client";
 
 import { Fragment, useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { Headphones, Send, ToggleLeft, WeatherMoon, type JiggiconHandle } from "jiggicons-react";
+import { Headphones, Send, ToggleLeft, WeatherMoon } from "jiggicons-react";
 import { startOfDay } from "@/lib/dates";
 import { Glyph } from "../app/clairday/glyph";
-import { ChipLine, Facts, Tick, read } from "./bits";
+import { AppSky, ChipLine, Facts, Tick, read, sunRise } from "./bits";
 import { NONE, heldKeys, useHeld } from "./hero-keys";
 import { FULL, cue, siteSound } from "./sound";
 
@@ -17,7 +17,7 @@ import { FULL, cue, siteSound } from "./sound";
  * "Press ⌃⇧Space") and Quick Entry pops up, so the page shows what the shortcut does.
  * Motion follows the app's rules: opening by keyboard is instant (the hotkey stays a reflex),
  * a click gets a short scale-in; new rows slide in, finished rows linger then fold away, and
- * "Clear day." is the one moment with the moon's motion, the horizon line and its sound.
+ * "Clear day." is the one moment with its own motion and sound: the sky opens and the sun comes up.
  */
 
 type Item = { id: number; text: string; meta: string[]; today: boolean; done: boolean; leaving: boolean };
@@ -56,7 +56,7 @@ export function HeroDemo() {
   const soundOn = useSyncExternalStore(siteSound.subscribe, siteSound.getSnapshot, siteSound.getServerSnapshot);
   const input = useRef<HTMLInputElement>(null);
   const desk = useRef<HTMLDivElement>(null);
-  const moon = useRef<JiggiconHandle>(null);
+  const [doneCount, setDoneCount] = useState(0);
   const deskVisible = useRef(false);
   const nextId = useRef(10);
 
@@ -65,6 +65,7 @@ export function HeroDemo() {
   // Today first; of what was put off to another day, only the latest, so the panel keeps its size.
   const listed = searching ? found.slice(0, 4) : [...items.filter((t) => t.today).slice(0, 4), ...items.filter((t) => !t.today).slice(0, 1)];
   const allDone = items.length === 0;
+  const clear = allDone && !searching;
   const left = items.filter((t) => t.today && !t.done).length;
 
   const toggle = useCallback((how: "key" | "click") => {
@@ -133,7 +134,6 @@ export function HeroDemo() {
   // The signature moment: motion and sound together, only when the last task was just ticked.
   useEffect(() => {
     if (!cleared) return;
-    moon.current?.play();
     cue(WeatherMoon.icon, FULL);
   }, [cleared]);
 
@@ -154,6 +154,7 @@ export function HeroDemo() {
   };
 
   const complete = (id: number) => {
+    setDoneCount((n) => n + 1);
     setItems((list) => list.map((t) => (t.id === id ? { ...t, done: true } : t)));
     cue(ToggleLeft.icon);
     setTimeout(() => setItems((list) => list.map((t) => (t.id === id ? { ...t, leaving: true } : t))), LINGER_MS);
@@ -172,7 +173,11 @@ export function HeroDemo() {
     <div className="demo">
       <div ref={desk} className={`desk${open ? " is-open" : ""}`}>
         {open && (
-          <div className={`panel${open === "click" ? " panel-pop" : ""}`} role="dialog" aria-label="Quick Entry">
+          <div className={`panel${clear ? " is-clear" : ""}${open === "click" ? " panel-pop" : ""}`} role="dialog" aria-label="Quick Entry">
+            <AppSky
+              className={`panel-sky${draft && !clear ? " is-typing" : ""}${cleared && clear ? " clear-play" : ""}`}
+              rise={clear ? 1 : sunRise(doneCount, left)}
+            >
             <form
               className="panel-field"
               onSubmit={(e) => {
@@ -195,28 +200,24 @@ export function HeroDemo() {
                 spellCheck={false}
                 enterKeyHint="done"
               />
-              {!draft && (
-                <span className="panel-clock" aria-hidden="true">
-                  <Glyph name="sunrise" size={16} width={1.4} />
-                  8:58 AM
-                </span>
-              )}
+              <span className="panel-clock" aria-hidden="true">
+                {draft ? <>Add <kbd>↵</kbd></> : "8:58 AM"}
+              </span>
             </form>
+            {clear && (
+              <div className="panel-clear" role="status">
+                <b className="clear-line">Clear day.</b>
+                <span>{doneCount} {doneCount === 1 ? "task" : "tasks"} done · finished at 8:58 AM</span>
+              </div>
+            )}
+            </AppSky>
             {parsed && <ChipLine chips={parsed.chips} />}
 
             {!allDone && !searching && (
               <div className="panel-head"><b>Today</b> {left} left</div>
             )}
-            <ul className="panel-list">
-              {allDone ? (
-                <li className={`panel-clear${cleared ? " clear-play" : ""}`} role="status">
-                  <span className="clear-line">
-                    <WeatherMoon ref={moon} size={30} animate="none" className="clear-moon" />
-                    Clear day.
-                  </span>
-                  <span className="horizon" aria-hidden="true" />
-                </li>
-              ) : (
+            {!clear && <ul className="panel-list">
+              {
                 listed.map((t, i) => (
                   <Fragment key={t.id}>
                   {!searching && !t.today && listed[i - 1]?.today !== false && <li className="panel-sub">Coming up</li>}
@@ -233,8 +234,8 @@ export function HeroDemo() {
                   </li>
                   </Fragment>
                 ))
-              )}
-            </ul>
+              }
+            </ul>}
           </div>
         )}
         <div className="demo-tools">

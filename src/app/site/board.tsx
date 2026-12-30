@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Bookmark, Calendar, Clock, ToggleLeft } from "jiggicons-react";
-import { Facts, Tick, spoken } from "./bits";
+import { AppSky, Facts, Tick, spoken, sunRise } from "./bits";
 import { cue } from "./sound";
 
 /**
@@ -99,6 +99,8 @@ export function Board() {
   const columns = status ? STATUS : DAYS;
   const zoneOf = useCallback((c: Card) => place(c, status), [status]);
   const shown = cards.filter((c) => zoneOf(c));
+  const today = cards.filter((c) => c.zone === "today" && !(START.find((s) => s.id === c.id)?.done));
+  const open = today.filter((c) => !c.done).length, finished = today.length - open;
   // FLIP: after a drop, every card that moved glides from where it was.
   useLayoutEffect(() => {
     const from = flipFrom.current;
@@ -336,6 +338,11 @@ export function Board() {
 
   return (
     <div className={`board${drag ? " is-dragging" : ""}`}>
+      <AppSky className="board-head" rise={sunRise(finished, open)}>
+        <p>Wednesday, December 2</p>
+        <b>Days ahead</b>
+        <p>{open} left today</p>
+      </AppSky>
       <div className="board-bar">
         <span className="board-say">Drag a card to another day.</span>
         {changed && (

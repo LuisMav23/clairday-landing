@@ -1,14 +1,14 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Flash, Leaf, ToggleLeft, type JiggiconHandle } from "jiggicons-react";
-import { Facts, Tick } from "./bits";
+import { Flash, Leaf, ToggleLeft } from "jiggicons-react";
+import { AppSky, Facts, Tick, sunRise } from "./bits";
 import { FULL, cue } from "./sound";
 
 /**
  * The morning greeting, as on the Mac (App/Panel/MorningView.swift): the screen wakes, and the
  * panel says good morning with today's tasks and the next meeting. It plays once when it scrolls
- * into view, silently; "Show it again" replays it with the leaf's sound, because that one was
+ * into view, silently; "Show it again" replays it with its sound, because that one was
  * asked for. The asleep pose applies only under html.anim, so without JavaScript or with Reduce
  * Motion the greeting is simply there.
  */
@@ -82,15 +82,8 @@ export function Morning() {
 
 function Greeting({ awake, replay, onStart }: { awake: boolean; replay: boolean; onStart: () => void }) {
   const [state, setState] = useState<("open" | "done" | "gone")[]>(TODAY.map(() => "open"));
-  const leaf = useRef<JiggiconHandle>(null);
   const start = useRef<HTMLButtonElement>(null);
   const left = state.filter((s) => s === "open").length;
-
-  useEffect(() => {
-    if (!awake || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const t = setTimeout(() => leaf.current?.play(), replay ? 150 : 900);
-    return () => clearTimeout(t);
-  }, [awake, replay]);
 
   useEffect(() => {
     if (replay) start.current?.focus({ preventScroll: true });
@@ -100,13 +93,10 @@ function Greeting({ awake, replay, onStart }: { awake: boolean; replay: boolean;
 
   return (
     <div className={`greet${replay ? " is-replay" : ""}`} role="group" aria-label="Morning greeting">
-      <div className="greet-head">
-        <Leaf ref={leaf} size={26} animate="none" className="greet-leaf" />
-        <div>
-          <h3>Good morning, Sam.</h3>
-          <p>Wednesday, December 2{left > 0 && ` · ${left} ${left === 1 ? "task" : "tasks"}`}</p>
-        </div>
-      </div>
+      <AppSky className="greet-head" rise={awake ? sunRise(TODAY.length - left, left) : 0}>
+        <h3>Good morning, Sam.</h3>
+        <p>Wednesday, December 2{left > 0 && ` · ${left} ${left === 1 ? "task" : "tasks"}`}</p>
+      </AppSky>
 
       <h4>Today</h4>
       {state.every((s) => s === "gone") && <p className="greet-none" role="status">Nothing on Today.</p>}

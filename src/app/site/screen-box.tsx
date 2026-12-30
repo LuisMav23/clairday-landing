@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { ChipLine, read } from "./bits";
+import { AppSky, ChipLine, read } from "./bits";
 import { Glyph } from "../app/clairday/glyph";
 
 /**
@@ -132,6 +132,7 @@ export function ScreenBox() {
         </button>
       ) : (
         <div className="sb-panel panel-pop">
+          <PanelTop />
           {phase === "reading" && (
             <p className="sb-reading"><span className="sb-spin" aria-hidden="true" />Reading the screenshot…</p>
           )}
@@ -179,6 +180,18 @@ export function ScreenBox() {
   );
 }
 
+/** The panel's own top, as in the app: the input lies on the sky, with the sun beside the time. */
+function PanelTop({ children }: { children?: React.ReactNode }) {
+  return (
+    <AppSky className={`panel-sky${children ? " is-typing" : ""}`}>
+      <div className="panel-field" aria-hidden={children ? undefined : true}>
+        <span className="plus" aria-hidden="true"><Glyph name="plus" size={18} width={1.6} /></span>
+        {children ?? <><span className="panel-idle">Add a task, or / to search</span><span className="panel-clock">10:42 AM</span></>}
+      </div>
+    </AppSky>
+  );
+}
+
 const PASTED =
   "Thanks for the call today. Could you send the signed contract by Friday? The venue also needs a final head count before Monday so they can order food. And let’s book the caterer next week.";
 
@@ -209,14 +222,7 @@ export function BrainDump() {
 
   return (
     <div className="bd" role="group" aria-label="Pasting a paragraph into Clairday">
-      <div className="bd-field">
-        <span className="plus" aria-hidden="true"><Glyph name="plus" size={18} width={1.6} /></span>
-        {phase === "idle" ? (
-          <span className="bd-placeholder">What’s on your mind?</span>
-        ) : (
-          <span className="bd-pasted">{PASTED}</span>
-        )}
-      </div>
+      <PanelTop>{phase === "idle" || phase === "added" ? undefined : <span className="bd-pasted">{PASTED}</span>}</PanelTop>
 
       {phase === "idle" && (
         <div className="bd-start">

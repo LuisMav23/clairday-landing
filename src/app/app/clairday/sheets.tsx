@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { Glyph } from "./glyph";
+import { Sky } from "./horizon";
 import { Key, Seg } from "./parts";
 import { HOUR, skyStyle, surface, useClair, type World } from "./world";
 
@@ -17,8 +18,12 @@ function Frame({ title, note, wide, children }: { title?: string; note?: string;
   const w = useClair();
   return (
     <div className={surface(w, "modal" + (wide ? " wide" : ""))} style={skyStyle(w)} role="dialog" aria-label={title || "Commands"}>
-      {title && <h3>{title}</h3>}
-      {note && <p className="note">{note}</p>}
+      {title && (
+        <Sky className="msky">
+          <h3>{title}</h3>
+          {note && <p className="note">{note}</p>}
+        </Sky>
+      )}
       {children}
     </div>
   );
@@ -99,6 +104,7 @@ function Palette({ apps }: { apps: string[] }) {
   };
   return (
     <Frame>
+      <Sky className="palsky">
       <div className="palinput">
         <span>⌘</span>
         <input
@@ -121,6 +127,7 @@ function Palette({ apps }: { apps: string[] }) {
           }}
         />
       </div>
+      </Sky>
       <div className="pallist">
         {all.map((c, i) => (
           <button key={c[0] + c[1] + i} id={"cmd" + i} className={i === at ? "at" : ""} onPointerMove={() => i !== at && setAt(i)} onClick={() => run(c)}>

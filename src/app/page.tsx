@@ -20,7 +20,7 @@ import "./site/site.css";
 import { SITE_URL } from "@/lib/contact";
 
 const SHARE = {
-  url: "/site/share.jpg",
+  url: "/site/share-horizon.jpg",
   width: 2400,
   height: 1260,
   alt: "Clairday, the to-do list for your Mac that’s one keystroke away, over a dawn sky.",
@@ -104,12 +104,12 @@ export default function Home({ searchParams }: PageProps<"/">) {
             controls
             playsInline
             preload="none"
-            poster="/site/trailer-intelligence-poster.jpg"
+            poster="/site/trailer-horizon-poster.jpg"
             width={1920}
             height={1080}
             aria-label="Clairday trailer, one minute"
           >
-            <source src="/site/trailer-intelligence.mp4" type="video/mp4" />
+            <source src="/site/trailer-horizon.mp4" type="video/mp4" />
           </video>
           <p className="caption">The whole idea in a minute.</p>
         </section>

@@ -3,12 +3,12 @@
 import { useState } from "react";
 import { ToggleLeft, WeatherMoon } from "jiggicons-react";
 import { Glyph } from "../app/clairday/glyph";
-import { Facts, Tick } from "./bits";
+import { AppSky, Facts, Tick, sunRise } from "./bits";
 import { FULL, cue } from "./sound";
 
 /**
  * Today's queue, and nothing else from the window: what's next at the top, the rest below.
- * Ticking the top task moves the next one up.
+ * Ticking the top task moves the next one up, and the sun with it; the last one opens the sky.
  */
 
 type Job = { id: number; text: string; facts: string[]; step?: string; done: boolean; leaving: boolean };
@@ -44,7 +44,7 @@ export function Today() {
     <li key={j.id} className={[i === 0 && "tw-next", j.done && "is-done", j.leaving && "is-leaving"].filter(Boolean).join(" ") || undefined}>
       <div className="tw-fold">
         {i === 0 && (
-          <div className="tw-lead"><Glyph name={focusing ? "timer" : "sunrise"} size={16} />{focusing ? "In focus" : "Up next"}</div>
+          <div className="tw-lead">{focusing ? "In focus" : "Up next"}</div>
         )}
         <div className="tw-row">
           <Tick done={j.done} label={`Complete ${j.text}`} onClick={() => complete(j, i === 0)} />
@@ -66,16 +66,17 @@ export function Today() {
 
   return (
     <div className="tw" role="group" aria-label="Today’s tasks in Clairday">
+      <AppSky className={`tw-head${jobs.length ? "" : " is-clear clear-play"}`} rise={sunRise(START.length - open, open)}>
+        <p className="tw-date">Wednesday, December 2</p>
+        <h3 key={jobs.length ? "on" : "clear"} className="clear-line">{jobs.length ? "Today" : "Clear day."}</h3>
+        <p className="tw-count">{jobs.length ? [open > 0 && `${open} left`, done > 0 && `${done} done`].filter(Boolean).join(" · ") : "Finished at 10:42 AM"}</p>
+      </AppSky>
       <div className="tw-page">
         <div className="tw-main">
-          <h3>Today</h3>
-          <p className="tw-count">{[open > 0 && `${open} left`, done > 0 && `${done} done`].filter(Boolean).join(" · ")}</p>
           {jobs.length > 0 ? (
-            <ul className="tw-card tw-list">{jobs.map(row)}</ul>
+            <ul className="tw-list">{jobs.map(row)}</ul>
           ) : (
-            <div className="tw-clear clear-play">
-              <span className="clear-line"><WeatherMoon size={28} animate="none" className="clear-moon" />Clear day.</span>
-              <span className="horizon" aria-hidden="true" />
+            <div className="tw-clear">
               <button type="button" className="tw-again" onClick={() => setJobs(START)}>Put everything back</button>
             </div>
           )}

@@ -10,13 +10,18 @@
   --solid: #fff;
   --card: rgb(255 255 255 / 0.86);
   --raised: 0 0 0 1px var(--line), 0 1px 2px rgb(0 0 0 / 0.06), 0 2px 8px rgb(0 0 0 / 0.04);
-  --s1: #d2652b;
-  --s2: #e0875a;
-  --s3: #e9a47e;
-  --sky: linear-gradient(#fcfaf7, #fcfaf7);
-  --sky-bottom: #fcfaf7;
+  --tint: color-mix(in srgb, var(--ink) 50%, transparent);
+  --s1: var(--tint);
+  --s2: color-mix(in srgb, var(--tint) 55%, var(--page));
+  --s3: color-mix(in srgb, var(--tint) 30%, var(--page));
+  --page: #fcfaf7;
+  --hero: color-mix(in srgb, var(--accent) 8%, var(--page));
+  --on-sky: var(--ink);
+  --on-sky2: var(--ink2);
+  --sky-fill: var(--fill);
+  --sky-on: color-mix(in srgb, var(--glow) 12%, var(--fill));
   --ease: cubic-bezier(0.23, 1, 0.32, 1);
-  background: var(--sky);
+  background: var(--page);
   color: var(--ink);
   color-scheme: light;
   font: 400 15px/1.28 -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
@@ -33,16 +38,49 @@
   --solid: #1c1916;
   --card: #1c1916;
   --raised: 0 0 0 1px var(--line);
-  --s1: #c9714a;
-  --s2: #a15a3b;
-  --s3: #7c462e;
-  --sky: linear-gradient(#110f0d, #110f0d);
-  --sky-bottom: #110f0d;
+  --page: #110f0d;
   color-scheme: dark;
+}
+/* With the sky on: the hour's sky and its sun over the horizon, a clear page below. Words up there are
+   ink, or white in the evening, and never persimmon. */
+.maybe .cl.lit {
+  --solid: #fffefc;
+  --card: #fffefc;
+  --on-sky: #231e19;
+  --on-sky2: rgb(35 30 25 / 0.8);
+  --sky-fill: rgb(255 255 255 / 0.3);
+  --sky-on: rgb(255 255 255 / 0.72);
 }
 .maybe .cl.plum {
   --solid: #3d3451;
-  --card: rgb(61 52 81 / 0.86);
+  --card: #3d3451;
+  --on-sky: #fffefc;
+  --on-sky2: rgb(255 254 252 / 0.88);
+  --sky-fill: rgb(255 255 255 / 0.1);
+  --sky-on: rgb(255 255 255 / 0.2);
+}
+.maybe .cl .skytop {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  flex: none;
+  --ink: var(--on-sky);
+  --ink2: var(--on-sky2);
+  --fill: var(--sky-fill);
+  color: var(--ink);
+  background: var(--tile, none);
+}
+.maybe .skytop .sun {
+  position: absolute;
+  z-index: -1;
+  left: var(--sun-x, 88.5%);
+  bottom: 0;
+  width: calc(var(--sun-r, 32px) * 2);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--sun, none);
+  translate: -50% calc(100% - var(--sun-r, 32px) * var(--rise));
+  transition: translate 0.7s var(--ease), width 0.7s var(--ease), opacity 0.16s;
 }
 .maybe .cl button {
   text-align: left;
@@ -164,14 +202,26 @@
   overflow: hidden;
   container-type: inline-size;
 }
-.maybe .win:before {
-  content: "";
+/* It lies behind the header and scrolls away with it. Clear day opens it 60 points more. */
+.maybe .cl .winsky {
   position: absolute;
-  inset: 0;
-  background: radial-gradient(circle at 50% 100%, var(--glow), transparent 75%);
-  opacity: var(--horizon);
-  transition: opacity 0.6s ease-out;
-  pointer-events: none;
+  inset: 0 0 auto;
+  height: 196px;
+  --sun-x: 61.8%;
+  --sun-r: min(80px, 10cqi);
+  transition: height 0.7s var(--ease);
+}
+.maybe .cl .winsky.open {
+  height: 256px;
+  --sun-r: min(104px, 13cqi);
+}
+/* Search has no header, so its field lies across a lower horizon. */
+.maybe .cl .winsky.low {
+  height: 92px;
+  --sun-r: 40px;
+}
+.maybe .cl.lit .winsky + .sheet {
+  position: relative;
 }
 .maybe .topbar {
   position: absolute;
@@ -181,14 +231,25 @@
   place-items: center;
   pointer-events: none;
 }
+.maybe .topbar:before {
+  content: "";
+  position: absolute;
+  inset: -12px 0 auto;
+  height: 52px;
+  background: var(--tile, var(--page));
+  opacity: 0;
+  transition: opacity 0.16s;
+}
+.maybe .scrolled .topbar:before {
+  opacity: 1;
+}
 .maybe .tabs {
+  position: relative;
   display: flex;
   gap: 2px;
   padding: 2px;
   border-radius: 16px;
-  background: color-mix(in srgb, var(--sky-bottom) 72%, transparent);
-  box-shadow: inset 0 0 0 20px var(--fill), inset 0 0 0 0.5px var(--line);
-  backdrop-filter: blur(18px) saturate(1.5);
+  background: var(--sky-fill);
   pointer-events: auto;
 }
 .maybe .tabs button {
@@ -200,13 +261,12 @@
   border-radius: 12px;
   font-size: 12px;
   font-weight: 500;
-  color: var(--ink2);
+  color: var(--on-sky2);
 }
 .maybe .tabs button[aria-current],
 .maybe .find[aria-pressed="true"] {
-  color: var(--ink);
-  background: color-mix(in srgb, var(--glow) 12%, var(--fill));
-  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--on-sky);
+  background: var(--sky-on);
 }
 .maybe .find {
   position: absolute;
@@ -217,11 +277,11 @@
   display: grid;
   place-items: center;
   border-radius: 50%;
-  color: var(--ink2);
+  color: var(--on-sky);
   pointer-events: auto;
 }
 .maybe .find:hover {
-  background: var(--fill);
+  background: var(--sky-fill);
 }
 .maybe .page {
   position: absolute;
@@ -229,8 +289,7 @@
   overflow: auto;
   padding: 52px 32px 0;
   scroll-padding: 60px 0 24px;
-  transition: right 0.3s var(--ease);
-  mask-image: linear-gradient(transparent 10px, #000 54px);
+  transition: padding-right 0.3s var(--ease);
 }
 .maybe .sheet {
   max-width: 896px;
@@ -249,10 +308,27 @@
 .maybe .header {
   display: flex;
   justify-content: space-between;
-  align-items: flex-end;
+  align-items: flex-start;
   gap: 16px;
-  padding-top: 16px;
-  margin-bottom: 24px;
+  padding-top: 8px;
+  height: 120px; /* the field lies across the horizon, at 196 */
+  --ink: var(--on-sky);
+  --ink2: var(--on-sky2);
+  color: var(--ink);
+}
+.maybe .header:not(:has(+ .composer)) {
+  margin-bottom: 52px;
+}
+.maybe .header.clear {
+  transition: height 0.7s var(--ease);
+}
+.maybe .header.clear:has(+ .composer) {
+  height: 180px;
+}
+.maybe .header.clear h2 {
+  font-size: 40px;
+  line-height: 48px;
+  letter-spacing: -0.02em;
 }
 .maybe .header small {
   display: flex;
@@ -267,8 +343,8 @@
 .maybe .header h2 {
   font-size: 28px;
   line-height: 34px;
-  font-weight: 600;
-  letter-spacing: -0.012em;
+  font-weight: 700;
+  letter-spacing: -0.02em;
   margin: 3px 0;
 }
 .maybe .week {
@@ -294,7 +370,7 @@
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  border: 1.25px solid color-mix(in srgb, var(--ink) 20%, transparent);
+  border: 1.25px solid color-mix(in srgb, var(--ink) 40%, transparent);
 }
 .maybe :is(.week, .timeline) .rest:is(i, u) {
   border-style: dashed;
@@ -304,12 +380,16 @@
   border: 0;
   background: color-mix(in srgb, var(--ink) 55%, transparent);
 }
-.maybe :is(.week, .timeline) .clear.now:is(i, u) {
+.maybe .week .clear.now {
+  background: var(--ink);
+}
+.maybe .timeline .clear.now {
   background: var(--accent);
 }
 
 /* Composer and chips */
 .maybe .cl .composer {
+  position: relative;
   padding: 12px 16px;
 }
 .maybe .composer .line {
@@ -383,13 +463,13 @@
   white-space: nowrap;
 }
 .maybe .tagrow button[aria-pressed="true"] {
-  background: var(--card);
-  box-shadow: 0 0 0 1px var(--line), 0 1px 2px rgb(0 0 0 / 0.05);
+  background: var(--fill);
   color: var(--ink);
+  font-weight: 500;
 }
 .maybe .tagrow.ink button[aria-pressed="true"] {
-  background: var(--ink);
-  color: var(--sky-bottom);
+  background: var(--fill);
+  color: var(--ink);
   font-weight: 500;
 }
 .maybe .tagrow i {
@@ -408,11 +488,19 @@
   font-weight: 500;
   white-space: nowrap;
 }
+.maybe .cl .one.card {
+  background: var(--fill);
+  box-shadow: none;
+}
 .maybe .one svg {
   color: var(--accent);
 }
 
-/* Rows */
+/* Rows. They lie straight on the page, as the app's do. */
+.maybe .win :is(.rows, .groups, .hourscard, .soon, .months).card {
+  background: none;
+  box-shadow: none;
+}
 .maybe .rows {
   padding: 4px;
   display: grid;
@@ -431,7 +519,7 @@
   background: var(--fill);
 }
 .maybe .row.doing {
-  background: color-mix(in srgb, var(--accent) 8%, transparent);
+  background: var(--hero);
 }
 .maybe .row.doing.sel {
   background: color-mix(in srgb, var(--accent) 13%, var(--fill));
@@ -578,10 +666,11 @@
 }
 .maybe .row.hero {
   padding: 8px 12px 16px;
-  background: linear-gradient(to bottom right, color-mix(in srgb, var(--accent) 9%, transparent), transparent);
+  border-radius: 12px;
+  background: var(--hero);
 }
 .maybe .row.hero.sel {
-  background: linear-gradient(to bottom right, color-mix(in srgb, var(--accent) 9%, transparent), transparent), var(--fill);
+  background: linear-gradient(var(--fill), var(--fill)), var(--hero);
 }
 .maybe .herotop {
   display: flex;
@@ -719,8 +808,8 @@
 .maybe .daycol h3 {
   font-size: 13px;
   line-height: 17px;
-  font-weight: 500;
-  color: var(--ink2);
+  font-weight: 600;
+  color: var(--ink);
   margin: 0 0 12px 4px;
 }
 .maybe .daycol .card {
@@ -750,9 +839,8 @@
   font-size: 11px;
 }
 .maybe .hours + p {
-  border-top: 1px solid var(--line);
   margin: 0 4px;
-  padding-inline: 12px;
+  padding-inline: 0;
 }
 .maybe .hours > span {
   position: absolute;
@@ -783,7 +871,7 @@
   font-weight: 500;
   line-height: 13px;
   overflow: hidden;
-  background: color-mix(in srgb, var(--glow) 34%, transparent);
+  background: color-mix(in srgb, var(--tint) 22%, transparent);
 }
 .maybe .hours > button {
   position: absolute;
@@ -809,7 +897,7 @@
   left: 50px;
   right: 0;
   height: 1px;
-  background: var(--ink2);
+  background: var(--accent);
 }
 .maybe .hours > u:before {
   content: "";
@@ -819,7 +907,7 @@
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: var(--glow);
+  background: var(--accent);
 }
 .maybe .soon {
   padding: 4px;
@@ -830,8 +918,10 @@
   align-items: center;
   width: 100%;
   height: 36px;
-  padding: 0 12px;
-  border-radius: 8px;
+  padding: 0;
+}
+.maybe .soon button + button {
+  border-top: 1px solid var(--line);
 }
 .maybe .soon button:hover {
   background: var(--fill);
@@ -840,7 +930,7 @@
   color: var(--ink2);
 }
 .maybe .months {
-  padding: 16px 17px;
+  padding: 0 4px;
   display: grid;
   gap: 16px;
 }
@@ -871,16 +961,16 @@
   background: var(--fill);
 }
 .maybe .l1:is(button, i) {
-  background: color-mix(in srgb, var(--ink) 16%, transparent);
+  background: color-mix(in srgb, var(--tint) 30%, transparent);
 }
 .maybe .l2:is(button, i) {
-  background: color-mix(in srgb, var(--ink) 30%, transparent);
+  background: color-mix(in srgb, var(--tint) 50%, transparent);
 }
 .maybe .l3:is(button, i) {
-  background: color-mix(in srgb, var(--ink) 48%, transparent);
+  background: color-mix(in srgb, var(--tint) 72%, transparent);
 }
 .maybe .l4:is(button, i) {
-  background: color-mix(in srgb, var(--ink) 70%, transparent);
+  background: var(--tint);
 }
 .maybe .cells .rest {
   background: none;
@@ -1040,16 +1130,14 @@
 .maybe .caps {
   display: flex;
   justify-content: space-between;
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--ink2);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
   margin-bottom: 8px;
 }
 .maybe .plaincaps {
-  letter-spacing: 0;
-  text-transform: none;
+  font-weight: 400;
+  color: var(--ink2);
 }
 .maybe .timeline {
   display: grid;
@@ -1095,13 +1183,13 @@
 .maybe .timeline .bar i {
   width: 14px;
   border-radius: 3px;
-  background: color-mix(in srgb, var(--ink) 50%, transparent);
+  background: var(--tint);
 }
 .maybe .timeline .now .bar i {
   background: var(--accent);
 }
 .maybe .timeline .next .bar i {
-  background: var(--s1);
+  background: var(--s2);
 }
 .maybe .timeline .bar .zero {
   height: 3px;
@@ -1133,10 +1221,10 @@
   width: 8px;
   height: 8px;
   border-radius: 2px;
-  background: color-mix(in srgb, var(--ink) 50%, transparent);
+  background: var(--tint);
 }
 .maybe .legend .planned {
-  background: var(--s1);
+  background: var(--s2);
 }
 .maybe .split {
   display: grid;
@@ -1164,7 +1252,7 @@
 .maybe .went i {
   height: 6px;
   border-radius: 4px;
-  background: color-mix(in srgb, var(--ink) 50%, transparent);
+  background: var(--tint);
 }
 .maybe .split p {
   font-size: 13px;
@@ -1225,44 +1313,16 @@
 .maybe .year i {
   border-radius: 2px;
 }
+/* Clear day, on the panel's open sky. */
 .maybe .clairday {
-  padding-top: 32px;
-}
-.maybe .clairday hr {
-  border: 0;
-  height: 1.5px;
-  background: var(--accent);
-  transform-origin: left;
+  padding: 14px 16px 24px;
 }
 .maybe .clairday h2 {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  font-size: 40px;
-  line-height: 48px;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  margin: 28px 0 12px;
-}
-.maybe .clairday h2 :is(svg, span) {
-  color: var(--accent);
-}
-.maybe .clairday > small {
-  font-size: 15px;
-}
-.maybe .clairday .overview {
-  margin-top: 44px;
-}
-.maybe .clairday.compact {
-  padding: 4px 16px 14px;
-}
-.maybe .compact h2 {
   font-size: 28px;
   line-height: 34px;
-  margin: 16px 0 8px;
-}
-.maybe .compact > small {
-  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 4px;
 }
 
 /* Done */
@@ -1543,8 +1603,21 @@
   display: flex;
   align-items: flex-start;
   gap: 14px;
-  padding: 15px 16px;
-  border-bottom: 1px solid var(--line);
+  padding: 20px 16px;
+}
+.maybe .cl .psky {
+  --sun-x: calc(100% - 112px);
+  --sun-r: 24px;
+}
+.maybe .cl .psky.open {
+  --sun-x: calc(100% - 92px);
+  --sun-r: 38px;
+}
+.maybe .psky.typing:not(.open) .sun {
+  opacity: 0;
+}
+.maybe .cl .skytop .plus {
+  color: var(--ink);
 }
 .maybe .pinput textarea {
   flex: 1;
@@ -1594,8 +1667,7 @@
   font-weight: 600;
   color: var(--ink);
 }
-.maybe .phead.lead b,
-.maybe .phead.lead > svg {
+.maybe .phead.lead b {
   color: var(--accent);
 }
 .maybe .phead span {
@@ -1636,6 +1708,8 @@
   margin-left: auto;
 }
 .maybe .cl .focuscard {
+  background: none;
+  box-shadow: none;
   margin: 4px 12px 8px;
   padding: 16px;
 }
@@ -1711,24 +1785,21 @@
   width: min(600px, calc(100vw - 20px));
 }
 .maybe .morning .pbody {
-  padding: 22px 12px 14px;
+  padding: 8px 12px 14px;
 }
-.maybe .morning h2 {
-  display: flex;
-  align-items: center;
-  gap: 12px;
+.maybe .cl .msky {
+  padding: 30px 24px 22px;
+  --sun-r: 34px;
+}
+.maybe .msky :is(h2, h3) {
   font-size: 26px;
   line-height: 32px;
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: -0.02em;
-  padding-left: 12px;
+  margin: 0;
 }
-.maybe .morning h2 svg {
-  color: var(--accent);
-}
-.maybe .morning .pbody > p {
+.maybe .msky p {
   color: var(--ink2);
-  padding: 2px 0 8px 51px;
 }
 .maybe .morning h6 {
   font-size: 13px;
@@ -1755,9 +1826,16 @@
 }
 .maybe .peek {
   width: min(390px, calc(100vw - 20px));
-  padding: 18px 20px;
+  padding: 0 20px 18px;
   display: grid;
   gap: 6px;
+}
+.maybe .cl .cardsky {
+  display: grid;
+  gap: 2px;
+  margin: 0 -20px 8px;
+  padding: 18px 20px 16px;
+  --sun-r: 24px;
 }
 .maybe .peek h2 {
   font-size: 22px;
@@ -1783,20 +1861,20 @@
   max-height: calc(100dvh - 130px);
   overflow: auto;
   border-radius: 14px;
-  padding: 22px;
+  padding: 0 22px 22px;
+}
+.maybe .cl .modal > .msky,
+.maybe .modal > .msky {
+  margin: 0 -22px 16px;
+  padding: 24px 22px 18px;
 }
 .maybe .modal.wide {
   width: min(820px, calc(100vw - 20px));
 }
-.maybe .modal h3 {
-  font-size: 17px;
-  font-weight: 600;
-  margin-bottom: 4px;
-}
 .maybe .modal .note {
+  max-width: 80%;
   font-size: 13px;
   color: var(--ink2);
-  margin-bottom: 14px;
 }
 .maybe .closelist > div {
   display: flex;
@@ -1835,10 +1913,13 @@
 .maybe .palinput {
   display: flex;
   gap: 10px;
-  padding: 15px 16px;
+  padding: 20px 16px;
   font-size: 17px;
   color: var(--ink2);
-  border-bottom: 1px solid var(--line);
+}
+.maybe .cl .palsky {
+  --sun-r: 20px;
+  --sun-x: calc(100% - 44px);
 }
 .maybe .palinput input {
   flex: 1;
@@ -1941,22 +2022,19 @@
   border-radius: 18px;
   background: var(--solid);
   box-shadow: 0 0 0 1px var(--line), 0 18px 50px rgb(0 0 0 / 0.22);
-  padding: 24px;
+  padding: 0 24px 24px;
+  overflow: hidden;
+}
+.maybe .cl .onesky {
+  margin: 0 -24px 20px;
+  padding: 18px 24px 22px;
+  --sun-r: 38px;
 }
 .maybe .onehead {
   display: flex;
   align-items: center;
   gap: 8px;
   font-weight: 500;
-}
-.maybe .onehead i {
-  width: 32px;
-  height: 32px;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  color: var(--accent);
-  background: color-mix(in srgb, var(--accent) 9%, transparent);
 }
 .maybe .cl .round {
   margin-left: auto;
@@ -1972,9 +2050,9 @@
   line-height: 34px;
   font-weight: 600;
   letter-spacing: -0.015em;
-  margin: 24px 0 8px;
+  margin: 20px 0 8px;
 }
-.maybe .justone > p {
+.maybe .onesky p {
   display: flex;
   align-items: center;
   gap: 8px;
@@ -2213,7 +2291,7 @@
   height: 34px;
   padding: 0 8px 0 5px;
   border-radius: 18px;
-  background: var(--sky);
+  background: var(--hero);
   box-shadow: 0 0 0 0.5px rgb(0 0 0 / 0.16), 0 4px 16px rgb(0 0 0 / 0.2);
   transition: translate 0.34s var(--ease);
   white-space: nowrap;
@@ -2266,15 +2344,21 @@
   right: 10px;
   bottom: 42px;
   width: 290px;
-  padding: 14px;
+  padding: 0 14px 14px;
   border-radius: 14px;
-  background: var(--sky);
+  overflow: hidden;
+  background: var(--page);
   box-shadow: 0 0 0 0.5px rgb(0 0 0 / 0.16), 0 10px 34px rgb(0 0 0 / 0.24);
   animation: clair-in 0.16s var(--ease);
 }
+.maybe .cl .pillcard .cardsky {
+  margin: 0 -14px 12px;
+  padding: 14px;
+  --sun-r: 20px;
+}
 .maybe .pillcard h4 {
-  font-weight: 600;
-  margin: 2px 0 10px;
+  font-size: 17px;
+  font-weight: 700;
 }
 .maybe .pillcard p {
   display: flex;
@@ -2329,11 +2413,28 @@
 .maybe .settings {
   height: 100%;
   overflow: auto;
-  padding: 48px 20px 20px;
+  padding: 0 20px 20px;
   display: grid;
   grid-template-columns: 180px minmax(0, 1fr);
   gap: 14px;
   align-items: start;
+}
+.maybe .cl.settings > .setsky,
+.maybe .settings > .setsky {
+  grid-column: 1 / -1;
+  margin: 0 -20px 4px;
+  padding: 40px 20px 18px 214px;
+  --sun-r: 32px;
+}
+.maybe .setsky h3 {
+  font-size: 24px;
+  line-height: 30px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.maybe .settings .card {
+  background: none;
+  box-shadow: none;
 }
 .maybe .sside .card {
   padding: 8px;
@@ -2353,7 +2454,7 @@
 .maybe .sside button[aria-pressed="true"] {
   background: color-mix(in srgb, var(--ink) 10%, transparent);
 }
-.maybe .settings :is(.sside, h3) i {
+.maybe .settings .sside i {
   width: 20px;
   height: 20px;
   display: grid;
@@ -2365,14 +2466,6 @@
 .maybe .spane {
   padding: 18px;
   min-height: 380px;
-}
-.maybe .spane h3 {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  font-size: 16px;
-  font-weight: 600;
-  margin-bottom: 14px;
 }
 .maybe .settings h6 {
   margin: 18px 4px 8px;
@@ -2446,8 +2539,12 @@
   }
 }
 @container (min-width: 1000px) {
+  /* The list makes room; the sky stays the window's full width, behind the details. */
   .maybe .withdetails .page {
-    right: 396px;
+    padding-right: 428px;
+  }
+  .maybe .cl.withdetails .winsky {
+    --sun-x: calc(61.8% - 245px);
   }
 }
 @container (max-width: 640px) {
@@ -2473,9 +2570,6 @@
     white-space: nowrap;
   }
   .maybe .week {
-    position: absolute;
-    right: 0;
-    bottom: 0;
     gap: 4px;
   }
   .maybe .find {
@@ -2525,6 +2619,9 @@
     align-content: start;
     grid-template-columns: minmax(0, 1fr);
   }
+  .maybe .settings > .setsky {
+    padding-left: 20px;
+  }
   .maybe .sside {
     display: flex;
     gap: 8px;
@@ -2561,14 +2658,9 @@
   .maybe :is(.row, .taskcard).fresh {
     animation: clair-row 0.3s cubic-bezier(0.23, 1, 0.32, 1), clair-glow 1.4s ease-out;
   }
-  .maybe .clairday.play hr {
-    animation: clair-line 0.3s cubic-bezier(0.23, 1, 0.32, 1);
-  }
-  .maybe .clairday.play :is(h2, small) {
-    animation: clair-row 0.3s 0.18s both;
-  }
-  .maybe .clairday.play .overview {
-    animation: clair-in 0.5s 0.9s both;
+  .maybe .clairday.play,
+  .maybe .header.play h2 {
+    animation: clair-row 0.42s cubic-bezier(0.23, 1, 0.32, 1) both;
   }
   @keyframes clair-page {
     from {
@@ -2594,9 +2686,11 @@
       background-color: color-mix(in srgb, var(--accent) 14%, transparent);
     }
   }
-  @keyframes clair-line {
-    from {
-      transform: scaleX(0);
-    }
+}
+@media (prefers-reduced-motion: reduce) {
+  .maybe .skytop .sun,
+  .maybe .cl .winsky,
+  .maybe .header.clear {
+    transition: none;
   }
 }

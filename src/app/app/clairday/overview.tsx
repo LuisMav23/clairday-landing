@@ -1,33 +1,21 @@
 "use client";
-import { useEffect, useRef } from "react";
-import { WeatherMoon, type JiggiconHandle } from "jiggicons-react";
 import { addDays, dayKey, startOfDay } from "../../../lib/dates";
 import { shades } from "./day-column";
 import { Glyph } from "./glyph";
 import { clock, longDate } from "./theme";
 import { useClair } from "./world";
 
-/** The end of the list: a line draws across, the moon plays, then the look back fades in. */
-export function ClearDay({ compact = false }: { compact?: boolean }) {
+/** The end of the list, in the panel: under the input, on the open sky. The window says it in its header. */
+export function ClearDay() {
   const w = useClair();
-  const moon = useRef<JiggiconHandle>(null);
-  const play = w.clearedNow;
-  useEffect(() => {
-    if (play) moon.current?.play();
-  }, [play]);
   const at = w.done[0]?.done;
   return (
-    <div className={"clairday" + (compact ? " compact" : "") + (play ? " play" : "")}>
-      <hr />
-      <h2>
-        <WeatherMoon ref={moon} size={compact ? 26 : 36} animate="none" />
-        Clear day.
-      </h2>
+    <div className={"clairday" + (w.clearedNow ? " play" : "")}>
+      <h2>Clear day.</h2>
       <small>
-        {compact && `${w.done.length} ${w.done.length === 1 ? "task" : "tasks"} done`}
-        {at ? (compact ? " · finished at " : "Finished at ") + clock(at) : compact ? "" : "Nothing left for today."}
+        {w.done.length} {w.done.length === 1 ? "task" : "tasks"} done
+        {at ? " · finished at " + clock(at) : ""}
       </small>
-      {!compact && <Overview />}
     </div>
   );
 }
@@ -110,7 +98,7 @@ export function Overview() {
         </div>
         <div className="legend">
           <span>
-            <i className="done" /> done
+            <i className="was" /> done
           </span>
           <span>
             <i className="planned" /> planned

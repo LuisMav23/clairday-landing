@@ -1,7 +1,7 @@
 # DESIGN.md: Clairday
 
 > Read this before changing any UI. Extend it; don't contradict it.
-> Last updated: 2026-12-01
+> Last updated: 2026-12-30
 
 ## Job
 When something pops into my head in the middle of the day, I want to get it out in one keystroke, so I can stop holding it and get back to what I was doing.
@@ -113,3 +113,4 @@ Plain, calm, a little warm. Button: "Undo". Empty: "Nothing here yet." Error: "C
   - the Dock icon shows only while the main window is open;
   - the menu bar switches to a moon icon after the end of the workday instead of showing text.
 - 2026-12-01: completing a task keeps it in place for ~650ms with a strike-through before it moves to Done, so the click is confirmed where it happened.
+- 2026-12-30: the landing page's previews and the demo at `/app` follow the Mac app's redesign: a strip of the hour's sky with the sun on its horizon tops every window, a plain page lies under it, and the boxes round the list and Your Day are gone. The sun climbs as you finish tasks and stands whole on a clear day. Colours and positions are copies of the Mac app's `Horizon.swift` and `Theme.swift`: change them there first. In the code: `Sky` in `src/app/app/clairday/horizon.tsx`, `AppSky` and `PanelTop` in `src/app/site/`.

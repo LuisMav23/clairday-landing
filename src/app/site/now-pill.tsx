@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ToggleLeft } from "jiggicons-react";
 import { Glyph, type GlyphName } from "../app/clairday/glyph";
-import { Tick } from "./bits";
+import { AppSky, Tick } from "./bits";
 import { cue } from "./sound";
 
 /**
@@ -114,8 +114,10 @@ export function NowPill() {
       >
         {card && (
           <div className="pill-card">
-            <b className="pill-lead">{at === 0 ? "Doing" : "Up next"}</b>
-            <span className="pill-name">{job.title}</span>
+            <AppSky className="pill-sky">
+              <span className="pill-lead">{at === 0 ? "Doing" : "Up next"}</span>
+              <span className="pill-name">{job.title}</span>
+            </AppSky>
             {job.due && <span className="pill-fact"><Glyph name="flag" size={15} />Due {job.due}</span>}
             {job.tag && <span className="pill-fact"><Glyph name="hash" size={15} />{job.tag}</span>}
             {job.steps.length > 0 && <span className="pill-steps">Steps <i>{job.steps.length - left} of {job.steps.length}</i></span>}

@@ -3,6 +3,7 @@ import { useState } from "react";
 import { cue } from "../../site/sound";
 import { WeatherMoon } from "jiggicons-react";
 import type { Session } from "../model";
+import { Sky } from "./horizon";
 import { Glyph, type GlyphName } from "./glyph";
 import { skyStyle, surface, useClair } from "./world";
 
@@ -39,20 +40,17 @@ export function SettingsWindow() {
       {name}
     </button>
   );
-  const [, icon, color] = PANES.find(([x]) => x === pane) || ["About", "info", "#2994EB"];
   return (
     <div className={surface(w, "settings")} style={skyStyle(w)}>
+      <Sky className="setsky">
+        <small>Settings</small>
+        <h3>{pane}</h3>
+      </Sky>
       <div className="sside">
         <div className="card">{PANES.map((p) => side(...p))}</div>
         <div className="card">{side("About", "info", "#2994EB")}</div>
       </div>
       <div className="card spane" key={pane}>
-        <h3>
-          <i style={{ background: color }}>
-            <Glyph name={icon as GlyphName} size={15} width={2} />
-          </i>
-          {pane}
-        </h3>
         {pane === "General" && (
           <>
             <div className="sgroup">

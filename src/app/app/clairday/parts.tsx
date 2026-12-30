@@ -169,7 +169,6 @@ export function Row({ t, hero = false, showDay = true, inline }: { t: Task; hero
         <>
           <div className="herotop">
             <span className="lead">
-              <Glyph name={focusing ? "timer" : t.doing ? "play" : "sunrise"} size={16} />
               {focusing ? "In focus" : t.doing ? "In progress" : "Up next"}
             </span>
             {marks}

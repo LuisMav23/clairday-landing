@@ -6,11 +6,12 @@ import { Board } from "./board";
 import { Details } from "./details";
 import { Glyph, type GlyphName } from "./glyph";
 import { JustOne } from "./just-one";
-import { ClearDay, Overview } from "./overview";
+import { Sky } from "./horizon";
+import { Overview } from "./overview";
 import { Composer, Row } from "./parts";
 import { DayColumn } from "./day-column";
-import { dayName, longDate, tagTint } from "./theme";
-import { skyStyle, surface, useClair, type View } from "./world";
+import { clock, dayName, longDate, tagTint } from "./theme";
+import { skyStyle, surface, useClair, type View, type World } from "./world";
 
 const TABS: [View, GlyphName, string][] = [
   ["Today", "sun", "⌘1"],
@@ -19,18 +20,22 @@ const TABS: [View, GlyphName, string][] = [
   ["Done", "done", "⌘2"],
 ];
 
-/** Clairday's main window, under the traffic lights: floating tabs over one page. */
+/** Clairday's main window, under the traffic lights: tabs on the sky, one sun on the horizon, a page below. */
 export function ClairdayWindow() {
   const w = useClair();
   const open = w.tasks.find((t) => t.id === w.details);
   const side = !!open && w.sheet !== "Panel";
-  const part = w.today.length + w.done.length ? w.done.length / (w.today.length + w.done.length) : 0;
+  const [scrolled, setScrolled] = useState(false);
   return (
-    <div className={surface(w, "win" + (side ? " withdetails" : ""))} style={{ ...skyStyle(w), "--horizon": w.view === "Today" ? 6 + 4 * part + "%" : "0%" } as React.CSSProperties}>
+    <div className={surface(w, "win" + (side ? " withdetails" : "") + (scrolled ? " scrolled" : ""))} style={skyStyle(w)}>
       <div className="topbar">
         <nav className="tabs" aria-label="Screens">
           {TABS.map(([name, icon, key]) => (
-            <button key={name} title={`${name} (${key})`} aria-current={w.view === name ? "page" : undefined} onClick={() => w.view !== name && w.show(name)}>
+            <button key={name} title={`${name} (${key})`} aria-current={w.view === name ? "page" : undefined} onClick={() => {
+              if (w.view === name) return;
+              setScrolled(false);
+              w.show(name);
+            }}>
               <Glyph name={icon} size={14} width={1.9} />
               <span>{name}</span>
             </button>
@@ -40,7 +45,8 @@ export function ClairdayWindow() {
           <Glyph name="search" size={15} width={2} />
         </button>
       </div>
-      <div className="page" key={w.view}>
+      <div className="page" key={w.view} onScroll={(e) => setScrolled(e.currentTarget.scrollTop > 40)}>
+        <Sky className={"winsky" + (w.view === "Search" ? " low" : w.view === "Today" && isClear(w) ? " open" : "")} clear={isClear(w)} />
         {w.view === "Today" && <Today />}
         {w.view === "Board" && (
           <div className="sheet boardpage">
@@ -51,12 +57,7 @@ export function ClairdayWindow() {
         )}
         {w.view === "Overview" && (
           <div className="sheet">
-            <div className="header">
-              <div>
-                <small>{longDate(w.day)}</small>
-                <h2>{!w.today.length && w.done.length ? "Clear day." : "Today so far"}</h2>
-              </div>
-            </div>
+            <Header title={isClear(w) ? "Clear day." : "Today so far"} />
             <Overview />
           </div>
         )}
@@ -70,12 +71,16 @@ export function ClairdayWindow() {
   );
 }
 
+/** Everything on Today is done, and nothing is filtered: the sky opens and says so. */
+const isClear = (w: World) => !w.tag && !w.today.length && (w.done.length > 0 || w.clearedNow);
+
 export function Header({ title }: { title: string }) {
   const w = useClair();
   const days = Array.from({ length: 7 }, (_, i) => addDays(w.day, i - 6));
   const free = w.s.meeting > new Date(w.now).getHours();
+  const clear = title === "Clear day.";
   return (
-    <div className="header">
+    <div className={"header" + (clear ? " clear" : "") + (clear && w.clearedNow ? " play" : "")}>
       <div>
         <small className="dateline">
           {longDate(w.day)}
@@ -89,9 +94,10 @@ export function Header({ title }: { title: string }) {
         </small>
         <h2>{title}</h2>
         <small className="tally">
+          {clear && <span>{w.done[0] ? "Finished at " + clock(w.done[0].done) : "Nothing left for today."}</span>}
           {w.today.length > 0 && <span>{w.today.length} left</span>}
           {w.today.length > 0 && w.done.length > 0 && <i>·</i>}
-          {w.done.length > 0 && <span>{w.done.length} done</span>}
+          {!clear && w.done.length > 0 && <span>{w.done.length} done</span>}
           {title === "Today" && free && w.today.length > 0 && (
             <>
               <i>·</i>
@@ -161,6 +167,7 @@ function laterGroups(list: Task[], day: number) {
 function Today() {
   const w = useClair();
   const [allDone, setAllDone] = useState(false);
+  const clear = isClear(w);
   const today = w.today.filter(w.match),
     done = w.done.filter(w.match),
     later = w.later.filter(w.match);
@@ -172,10 +179,11 @@ function Today() {
   const row = (t: Task) => <Row key={t.id} t={t} hero={t === lead} />;
   const shown = allDone ? done : done.slice(0, 3);
   return (
-    <div className="sheet columns">
+    <div className="sheet">
+      <Header title={clear ? "Clear day." : "Today"} />
+      <Composer placeholder={w.tag ? `Add to #${w.tag}` : "What’s on your mind?"} />
+      <div className="columns">
       <div className="list">
-        <Header title="Today" />
-        <Composer placeholder={w.tag ? `Add to #${w.tag}` : "What’s on your mind?"} />
         <div className="filters">
           <TagRow list={[...w.active, ...w.done]} />
           {today.length > 0 && (
@@ -207,7 +215,7 @@ function Today() {
         ) : w.tag ? (
           <p className="none">Nothing on Today with #{w.tag}.</p>
         ) : w.done.length || w.clearedNow ? (
-          <ClearDay />
+          <Overview />
         ) : (
           <p className="none">Nothing on Today.</p>
         )}
@@ -245,7 +253,8 @@ function Today() {
           </section>
         )}
       </div>
-      {!w.details && <DayColumn />}
+      {!w.details && !clear && <DayColumn />}
+      </div>
     </div>
   );
 }

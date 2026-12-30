@@ -478,9 +478,10 @@ export function useClair() {
 }
 /** The colours of the sky behind a Clairday surface. */
 export function skyStyle(w: World): React.CSSProperties {
-  const glow = { "--glow": w.sky.glow } as React.CSSProperties;
+  const { sky } = w;
+  const glow = { "--glow": sky.glow } as React.CSSProperties;
   if (!w.s.sky) return glow;
-  return { ...glow, "--sky": `linear-gradient(${w.sky.top}, ${w.sky.bottom})`, "--sky-bottom": w.sky.bottom } as React.CSSProperties;
+  return { ...glow, "--page": sky.page, "--tile": sky.tile, "--sun": sky.sun, "--tint": sky.tint, "--fill": sky.fill, "--hero": sky.hero } as React.CSSProperties;
 }
 /** Class names every Clairday surface carries. */
-export const surface = (w: World, more = "") => `cl${w.dark ? " dk" : ""}${w.dark && w.s.sky ? " plum" : ""} ${more}`;
+export const surface = (w: World, more = "") => `cl${w.dark ? " dk" : ""}${w.s.sky ? " lit" : ""}${w.dark && w.s.sky ? " plum" : ""} ${more}`;

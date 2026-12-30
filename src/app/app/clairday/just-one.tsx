@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import { Glyph } from "./glyph";
+import { Sky } from "./horizon";
 import { Tag } from "./parts";
 import { useClair } from "./world";
 
@@ -16,26 +17,25 @@ export function JustOne() {
   return (
     <div className="inveil" onMouseDown={(e) => e.target === e.currentTarget && close()}>
       <div className="justone" role="dialog" aria-label="Just One">
+        <Sky className="onesky">
         <div className="onehead">
-          <i>
-            <Glyph name={focusing ? "timer" : "sparkles"} size={16} />
-          </i>
-          {focusing ? "In focus" : "Just One"}
+          {focusing ? "In focus" : "Just one"}
           <button className="round" aria-label="Close" onClick={close}>
             <Glyph name="x" size={13} />
           </button>
         </div>
-        {!t ? (
-          <p>Nothing left for today.</p>
-        ) : (
-          <>
-            <h2>{t.text}</h2>
+        {t ? <h2>{t.text}</h2> : <p>Nothing left for today.</p>}
+        {t && (
             <p>
               {t.tags.map((x) => (
                 <Tag key={x} name={x} />
               ))}
               {focusing ? `${Math.ceil(w.left / 60)} min left` : t.pin ? "You pinned this one." : t.deadline ? "It has a deadline coming." : "A good place to start."}
             </p>
+        )}
+        </Sky>
+        {t && (
+          <>
             {(t.note || step) && (
               <div className="leftoff">
                 <span>

@@ -33,6 +33,22 @@ export function Facts({ facts, card = false, className = "facts-line" }: { facts
 /** A task's facts in words, for screen readers. */
 export const spoken = (facts: string[]) => facts.map((f) => f.replace(/^pin:$/, "pinned").replace(ICON, "$2")).join(", ");
 
+/**
+ * The sky at the top of every Clairday window: the hour's light, with one sun on the horizon where the
+ * page begins (App/UI/Horizon.swift in the Mac app). `rise` is how much of the sun is up; it climbs
+ * as the day's tasks are ticked. Where it stands and how big it is come from --sun-x and --sun-r.
+ */
+export function AppSky({ rise = 0.4, className = "", children }: { rise?: number; className?: string; children: React.ReactNode }) {
+  return (
+    <div className={`asky ${className}`} style={{ "--rise": rise } as React.CSSProperties}>
+      <i className="asun" aria-hidden="true" />
+      {children}
+    </div>
+  );
+}
+/** The app's rule for the sun: low when the day starts, all of its half once everything is done. */
+export const sunRise = (done: number, left: number) => 0.4 + (0.6 * done) / Math.max(1, done + left);
+
 export function Tick({ done, label, onClick, className = "tick", tabIndex }: { done: boolean; label: string; onClick: () => void; className?: string; tabIndex?: number }) {
   return (
     <button type="button" className={className} role="checkbox" aria-checked={done} aria-label={label} disabled={done} tabIndex={tabIndex} onClick={onClick}>

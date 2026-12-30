@@ -3,14 +3,13 @@ import { useEffect, useRef } from "react";
 import { addDays, dayKey } from "../../../lib/dates";
 import { Board } from "./board";
 import { Details } from "./details";
-import { Glyph, type GlyphName } from "./glyph";
+import { Glyph } from "./glyph";
+import { Sky } from "./horizon";
 import { ClearDay } from "./overview";
 import { Chips, Key, Row } from "./parts";
 import { clock, dueText, longDate } from "./theme";
 import { skyStyle, surface, useClair } from "./world";
 import { Heading } from "./window";
-
-const STAGE_ICON: Record<string, GlyphName> = { dawn: "sunrise", morning: "cloudsun", afternoon: "sun", sunset: "sunrise", evening: "moon" };
 
 function Foot({ keys }: { keys: [string, string, (() => void)?][] }) {
   const w = useClair();
@@ -46,12 +45,14 @@ export function Panel() {
     todo = rest.filter((t) => !w.isTonight(t));
   const row = (t: (typeof w.tasks)[number]) => <Row key={t.id} t={t} inline={w.details === t.id ? <Details t={t} inline /> : undefined} />;
   const close = () => w.setSheet("");
+  const clear = !found && mode !== "board" && !w.today.length;
   const swap = () => {
     w.select("");
     w.setPanelMode(mode === "list" ? "board" : "list");
   };
   return (
     <div className={surface(w, "panel" + (mode === "board" ? " wide" : ""))} style={skyStyle(w)} role="dialog" aria-label="Quick Entry">
+      <Sky className={"psky" + (input ? " typing" : "") + (clear ? " open" : "")} clear={clear}>
       <div className="pinput">
         <button className={"plus" + (input ? " live" : "")} aria-label="Add task" onClick={() => (found ? found[0] && w.openDetails(found[0].id) : (w.add(input, w.from.source, w.from.context), w.setInput("")))}>
           <Glyph name={found ? "search" : "plus"} size={18} width={1.6} />
@@ -88,13 +89,10 @@ export function Panel() {
             }
           }}
         />
-        {!input && (
-          <small>
-            <Glyph name={STAGE_ICON[w.sky.stage]} size={15} width={1.4} />
-            {clock(w.now)}
-          </small>
-        )}
+        <small>{input ? <>{found ? "Open" : "Add"} <Key>↵</Key></> : clock(w.now)}</small>
       </div>
+      {clear && <ClearDay />}
+      </Sky>
       <Chips text={input} setText={w.setInput} />
       <div className="pbody">
         {found ? (
@@ -120,9 +118,7 @@ export function Panel() {
             {tonight.length > 0 && <Heading name="Tonight" icon="moon" />}
             {tonight.map(row)}
           </>
-        ) : (
-          <ClearDay compact />
-        )}
+        ) : null}
       </div>
       <Foot
         keys={
@@ -143,13 +139,12 @@ function FocusCard() {
   const w = useClair();
   const on = w.s.focus > 0;
   const t = (on && w.target) || w.current;
-  if (!t) return <ClearDay compact />;
+  if (!t) return null;
   const step = t.steps.find((x) => !x.done),
     part = on ? 1 - w.s.focus / w.s.total : 0;
   return (
     <>
       <div className="phead lead">
-        <Glyph name={on ? "headphones" : "sunrise"} size={16} />
         <b>{on ? "In focus" : "Up next"}</b>
         {on && "until " + clock(w.now + w.left * 1000)}
         <span />
@@ -232,14 +227,13 @@ export function Morning() {
     .slice(0, 3);
   return (
     <div className={surface(w, "panel morning")} style={skyStyle(w)} role="dialog" aria-label="Good morning">
-      <div className="pbody">
-        <h2>
-          <Glyph name="leaf" size={27} width={1.5} />
-          Good morning.
-        </h2>
+      <Sky className="msky">
+        <h2>Good morning.</h2>
         <p>
           {longDate(w.day)} · {w.today.length} {w.today.length === 1 ? "task" : "tasks"}
         </p>
+      </Sky>
+      <div className="pbody">
         {w.today.length > 0 && <h6>Today</h6>}
         {w.today.slice(0, 5).map((t) => (
           <Row key={t.id} t={t} />
@@ -268,9 +262,11 @@ export function Peek() {
     <div className={surface(w, "peek")} style={skyStyle(w)}>
       {t ? (
         <>
-          <b className="lead">{t.doing ? "Doing" : "Up next"}</b>
-          <h2>{t.text}</h2>
-          <small>{[t.deadline && dueText(t.deadline, w.day).text, ...t.tags.map((x) => "#" + x)].filter(Boolean).join(" · ")}</small>
+          <Sky className="cardsky">
+            <small>{t.doing ? "Doing" : "Up next"}</small>
+            <h2>{t.text}</h2>
+            <small>{[t.deadline && dueText(t.deadline, w.day).text, ...t.tags.map((x) => "#" + x)].filter(Boolean).join(" · ")}</small>
+          </Sky>
           {step && <small>Next step: {step.text} · {t.steps.filter((x) => x.done).length}/{t.steps.length}</small>}
           {w.today.filter((x) => x !== t).slice(0, 3).map((x) => (
             <p key={x.id}>
@@ -280,7 +276,7 @@ export function Peek() {
           ))}
         </>
       ) : (
-        <h2>Clear day.</h2>
+        <Sky className="cardsky" clear><h2>Clear day.</h2></Sky>
       )}
       <small>{w.today.length} left today · let go to close</small>
     </div>

@@ -1,12 +1,12 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { WeatherMoon, type JiggiconHandle } from "jiggicons-react";
+import { AppSky } from "./bits";
 
 /**
  * The end of the Mac app's Day overview, rebuilt in HTML with the same example data as its
  * snapshot: what you did and where the time went, nothing else from the window. It plays when
- * it scrolls into view: the moon moves, the numbers count up, then the tag bars fill. It plays once and
+ * it scrolls into view: the sun comes up, the numbers count up, then the tag bars fill. It plays once and
  * stays still afterwards. Silent: sound on this page only answers something the visitor did.
  * The colours are the app's (DayOverviewView).
  */
@@ -22,7 +22,6 @@ const easeOut = (t: number) => 1 - Math.pow(1 - t, 3);
 
 export function Overview() {
   const root = useRef<HTMLDivElement>(null);
-  const moon = useRef<JiggiconHandle>(null);
   const [state, setState] = useState<"pre" | "play" | "done">("pre");
   const [t, setT] = useState(1); // count-up progress; 1 = the real numbers (also before JS runs)
 
@@ -36,7 +35,6 @@ export function Overview() {
         if (!e.isIntersecting) return;
         io.disconnect();
         setState("play");
-        moon.current?.play();
         if (still) return;
         const start = performance.now();
         const tick = (now: number) => {
@@ -67,14 +65,14 @@ export function Overview() {
       role="img"
       aria-label="Clear day. Finished at 5:42 PM. 1 hour 27 minutes of focus today, in 3 stretches. Nicely done. 7 done, 1 let go, 1 hour 27 minutes focused, 3 times, longest 50 minutes, 15 this week. Where it went: #acme 4, #home 2, #api 1. Longest: Ship v2 release notes, 55 minutes."
     >
-      <div className="ov-head" aria-hidden="true">
-        <h3 className="ov-title">
-          <WeatherMoon ref={moon} size={28} animate="none" className="ov-moon" />
-          Clear day.
-        </h3>
-        <p className="ov-sub">Finished at 5:42 PM</p>
-        <p className="ov-said">1h 27m of focus today, in 3 stretches. Nicely done.</p>
-      </div>
+      <AppSky className="ov-sky" rise={state === "pre" ? 0 : 1}>
+        <div className="ov-head" aria-hidden="true">
+          <p className="ov-sub">Wednesday, December 2</p>
+          <h3 className="ov-title">Clear day.</h3>
+          <p className="ov-sub">Finished at 5:42 PM</p>
+        </div>
+      </AppSky>
+      <p className="ov-said" aria-hidden="true">1h 27m of focus today, in 3 stretches. Nicely done.</p>
 
       <div className="ov-stats" aria-hidden="true">
         <div className="ov-stat" style={{ "--i": 0 } as React.CSSProperties}>

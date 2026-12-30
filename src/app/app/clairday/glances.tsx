@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import { Sky } from "./horizon";
 import { Glyph, Mark } from "./glyph";
 import { Check } from "./parts";
 import { clock, clockOf, dueText } from "./theme";
@@ -143,8 +144,10 @@ export function Pill() {
     >
       {card && out && (
         <div className="pillcard">
-          <b className="lead">{t.doing ? "Doing" : "Up next"}</b>
-          <h4>{t.text}</h4>
+          <Sky className="cardsky">
+            <small>{t.doing ? "Doing" : "Up next"}</small>
+            <h4>{t.text}</h4>
+          </Sky>
           {t.deadline && <p><Glyph name="flag" size={14} />{dueText(t.deadline, w.day).text.replace("due", "Due")}</p>}
           {t.time && <p><Glyph name="bell" size={14} />{clockOf(t.time)}</p>}
           {t.tags.length > 0 && <p><Glyph name="hash" size={14} />{t.tags.map((x) => "#" + x).join(" ")}</p>}
