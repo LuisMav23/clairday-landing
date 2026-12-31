@@ -106,6 +106,9 @@ def link(text: str, href: str, cls: str = "cd-accent") -> str:
     return f'<a class="{cls}" href="{href}" style="color:{color};text-decoration:underline;">{text}</a>'
 
 
+# The same address as src/lib/launch.ts. It opens only once the app is released, so send after that.
+APP_STORE_URL = "https://apps.apple.com/app/clairday/id6852968186?mt=12"
+
 WHY = "You’re getting this because this address joined the Clairday waitlist at clairday.app."
 
 EMAILS = {
@@ -144,11 +147,11 @@ EMAILS = {
         "\n".join([
             h1("Clairday is here."),
             p("The to-do list that’s one keystroke away. Press one shortcut from any app, type a task the way you’d say it, and get back to work."),
-            button("Get it on the Mac App Store", "APP_STORE_URL"),
+            button("Get it on the Mac App Store", APP_STORE_URL),
             rows([
                 ("$9.99 one time, for 30 days", "The early-adopter offer: $8 off the regular $17.99."),
                 ("Free for 7 days", "Try every feature, and decide when the trial ends."),
-                ("What you’ll need", "A Mac on macOS 14 Sonoma or later."),
+                ("What you’ll need", "A Mac on macOS 14 Sonoma or later. Not available in the EU or mainland China yet."),
             ]),
             horizon(),
             p("Thanks for waiting. This is the one email we promised.", 0),

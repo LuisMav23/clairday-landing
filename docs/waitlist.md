@@ -15,7 +15,7 @@ Everything below keeps that promise: one confirmation, one welcome (“you’re 
 - They use tables and inline styles, because email apps ignore most modern CSS. No web fonts or images, so nothing loads from elsewhere and nothing shows up broken.
 - Buttondown says “All HTML is technically valid Markdown”, so the whole file can be pasted into Settings → Subscribing → Confirmation / Welcome (https://docs.buttondown.com/designing-your-email). Keep `{{ confirmation_url }}` and `{{ unsubscribe_url }}` as written.
 - Buttondown adds its own header to transactional emails. To hide it, add `.transactional-email-header { display: none; }` under Settings → Email design → CSS (custom CSS is a paid Buttondown feature). The files also carry that rule in their own `<style>`, in case Buttondown keeps it.
-- In `launch.html`, replace `APP_STORE_URL` with the Mac App Store link before sending.
+- `launch.html` has the Mac App Store link in it. The link opens only once the app is released, so check it before sending.
 - Before relying on them, send yourself a test from Buttondown and check it in Apple Mail and Gmail (Gmail drops the dark-mode styles and shows the light version, which is expected).
 
 The plain-text versions below say the same thing, for the free plan or if HTML gives trouble.
@@ -82,9 +82,9 @@ Hi,
 
 Clairday is here: the to-do list that’s one keystroke away. Press one shortcut from any app, type a task the way you’d say it, and get back to work.
 
-[Mac App Store link]
+[Get it on the Mac App Store](https://apps.apple.com/app/clairday/id6852968186?mt=12)
 
-For the first 30 days, it’s $9.99 one time, $8 off the regular $17.99. Try every feature free for 7 days, and decide when the trial ends. It runs on macOS 14 Sonoma or later.
+For the first 30 days, it’s $9.99 one time, $8 off the regular $17.99. Try every feature free for 7 days, and decide when the trial ends. It runs on macOS 14 Sonoma or later. Not available in the EU or mainland China yet.
 
 Thanks for waiting. This is the one email we promised.
 
@@ -99,4 +99,4 @@ Thanks for waiting. This is the one email we promised.
 4. **Create an API key** in Buttondown’s settings (the API section). Copy it somewhere safe; don’t commit it.
 5. **Add it to Vercel.** Go to Vercel → Project → Settings → Environment Variables. Add `BUTTONDOWN_API_KEY` with the key as its value, and tick Production and Preview. Then redeploy, so the site picks it up.
 6. **Test a signup.** Join the waitlist on the live site with an email you can check. In Buttondown → Subscribers, the address should appear tagged `waitlist`. Open the confirmation email, click the link, and check that the subscriber turns active and the welcome email arrives. Delete the test subscriber afterwards.
-7. **On launch day,** fill in the Mac App Store link in section 3 and send it to subscribers tagged `waitlist`. Buttondown adds the one-click unsubscribe link to the footer.
+7. **On launch day,** once the app is released, check that the Mac App Store link in section 3 opens, then send the email to subscribers tagged `waitlist`. Buttondown adds the one-click unsubscribe link to the footer.

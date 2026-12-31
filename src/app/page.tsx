@@ -110,7 +110,7 @@ export default function Home({ searchParams }: PageProps<"/">) {
             height={1080}
             aria-label="Clairday trailer, one minute"
           >
-            <source src="/site/trailer-horizon.mp4" type="video/mp4" />
+            <source src={LAUNCHED ? "/site/trailer-horizon-live.mp4" : "/site/trailer-horizon.mp4"} type="video/mp4" />
           </video>
           <p className="caption">The whole idea in a minute.</p>
         </section>
