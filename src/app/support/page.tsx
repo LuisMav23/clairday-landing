@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import { SITE_URL } from "@/lib/contact";
+import { APP_STORE_URL, LAUNCHED } from "@/lib/launch";
 import { Contact, ReadingPage } from "../site/reading-page";
 
 // Menu names, keys and examples match the Mac app (App/MainMenu.swift, SettingsAndOnboarding.swift,
@@ -43,7 +44,11 @@ export default function Support() {
             <a href="#contact">Contact</a>
           </nav>
           <p className="rp-date in in-2">
-            Clairday is coming soon to the Mac App Store. <Link href="/#waitlist">Join the waitlist</Link>
+            {LAUNCHED ? (
+              <>Don’t have Clairday yet? <a href={APP_STORE_URL}>Get it on the Mac App Store</a></>
+            ) : (
+              <>Clairday is coming soon to the Mac App Store. <Link href="/#waitlist">Join the waitlist</Link></>
+            )}
           </p>
         </>
       }

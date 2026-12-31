@@ -1,10 +1,11 @@
 import type { Metadata, Viewport } from "next";
 import { SITE_URL } from "@/lib/contact";
+import { LAUNCHED } from "@/lib/launch";
 import { Contact, ReadingPage } from "../site/reading-page";
 
 // Every line here describes what the Mac app and this site really do. When one of them changes
 // (a new permission, a new service, a new kind of data), change this page and its date with it.
-const UPDATED = { iso: "2026-12-27", text: "December 27, 2026" };
+const UPDATED = LAUNCHED ? { iso: "2027-01-26", text: "January 26, 2027" } : { iso: "2026-12-27", text: "December 27, 2026" };
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -23,8 +24,10 @@ export default function Privacy() {
         <>
           <h1 className="in in-1">Your tasks stay private.</h1>
           <p className="rp-lede in in-2">
-            They stay on your Mac and, if you sync, in your own iCloud. We can’t see them. The only thing we ask you
-            for is an email address, if you join the waitlist.
+            They stay on your Mac and, if you sync, in your own iCloud. We can’t see them.{" "}
+            {LAUNCHED
+              ? "Before launch, the only thing we asked for was an email address, if you joined the waitlist."
+              : "The only thing we ask you for is an email address, if you join the waitlist."}
           </p>
           <p className="rp-date in in-2">
             Privacy policy, last updated <time dateTime={UPDATED.iso}>{UPDATED.text}</time>
@@ -98,8 +101,11 @@ export default function Privacy() {
       <h2>This website</h2>
       <ul>
         <li>
-          <strong>The waitlist:</strong> if you join, we use your email address to confirm your place and tell you
-          when Clairday launches. It’s kept by Buttondown, our email service, under{" "}
+          <strong>The waitlist:</strong>{" "}
+          {LAUNCHED
+            ? "it’s closed now. If you joined, we used your email address to confirm your place and tell you when Clairday launched."
+            : "if you join, we use your email address to confirm your place and tell you when Clairday launches."}{" "}
+          It’s kept by Buttondown, our email service, under{" "}
           <a href="https://buttondown.com/legal/privacy">its privacy policy</a>. You can unsubscribe at any time.
         </li>
         <li>

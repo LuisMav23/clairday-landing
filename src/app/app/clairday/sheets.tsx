@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useState } from "react";
+import { APP_STORE_URL, LAUNCHED } from "@/lib/launch";
 import { Glyph } from "./glyph";
 import { Sky } from "./horizon";
 import { Key, Seg } from "./parts";
@@ -274,7 +275,7 @@ export function Sheets({ apps, legacy, reset }: { apps: string[]; legacy: string
         <Frame title="Clairday" note="The to-do list that’s one keystroke away.">
           <p className="note">This is a demo of the Mac app, running in a pretend desktop called MaybeOS.</p>
           <div className="buttons">
-            <Link className="cta" href="/#waitlist">Get notified at launch</Link>
+            {LAUNCHED ? <a className="cta" href={APP_STORE_URL}>Get it on the Mac App Store</a> : <Link className="cta" href="/#waitlist">Get notified at launch</Link>}
           </div>
         </Frame>
       );

@@ -18,9 +18,10 @@ import { SmoothScroll } from "./site/smooth-scroll";
 import { Waitlist } from "./site/waitlist";
 import "./site/site.css";
 import { SITE_URL } from "@/lib/contact";
+import { APP_STORE_URL, LAUNCHED } from "@/lib/launch";
 
 const SHARE = {
-  url: "/site/share-horizon.jpg",
+  url: LAUNCHED ? "/site/share-horizon-live.jpg" : "/site/share-horizon.jpg",
   width: 2400,
   height: 1260,
   alt: "Clairday, the to-do list for your Mac that’s one keystroke away, over a dawn sky.",
@@ -79,7 +80,7 @@ export default function Home({ searchParams }: PageProps<"/">) {
             <h1 className="in in-1">The to-do list that’s one keystroke away.</h1>
             <p className="lede in in-2">Press <HeroKeys /> in any Mac app.</p>
             <div className="cta in in-2">
-              <a href="#waitlist" className="btn">Join the waitlist</a>
+              {LAUNCHED ? <a href={APP_STORE_URL} className="btn">Get it on the Mac App Store</a> : <a href="#waitlist" className="btn">Join the waitlist</a>}
               <a href="#trailer" className="watch">
                 <svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true">
                   <circle cx="12" cy="12" r="10.5" stroke="currentColor" strokeWidth="1.6" fill="none" />
@@ -88,7 +89,7 @@ export default function Home({ searchParams }: PageProps<"/">) {
                 Watch trailer
               </a>
             </div>
-            <p className="availability in in-2">Coming soon to the Mac App Store</p>
+            <p className="availability in in-2">{LAUNCHED ? "Free for 7 days · macOS 14 Sonoma or later" : "Coming soon to the Mac App Store"}</p>
           </div>
           <div className="in in-3 preview">
             <Sun />
@@ -230,7 +231,7 @@ export default function Home({ searchParams }: PageProps<"/">) {
               </p>
               <p className="price-detail">$8 off for the first 30 days after launch.</p>
               <p className="price-detail">It ends then, even if your trial is still running.</p>
-              <p className="price-detail"><a href="#waitlist" className="wl-link">Join the waitlist</a> to hear when it starts.</p>
+              {!LAUNCHED && <p className="price-detail"><a href="#waitlist" className="wl-link">Join the waitlist</a> to hear when it starts.</p>}
             </div>
 
             <dl className="price-options">
@@ -241,21 +242,35 @@ export default function Home({ searchParams }: PageProps<"/">) {
               </div>
             </dl>
           </div>
-          <p className="price-platform">Planned U.S. pricing · macOS 14 Sonoma or later</p>
+          <p className="price-platform">
+            {LAUNCHED
+              ? "U.S. prices. Other countries see their own in the App Store. Not available in the EU or mainland China yet."
+              : "Planned U.S. pricing · macOS 14 Sonoma or later"}
+          </p>
           <p className="switch" data-anim="paste">
             <span className="pasted">Bringing a list with you? Paste it into Clairday. Each line becomes a task, dates included.</span>
           </p>
         </section>
 
-        <section id="waitlist" className="end sky night sky-late" data-anim="launch">
+        <section id={LAUNCHED ? "download" : "waitlist"} className="end sky night sky-late" data-anim="launch">
           <span className="crescent" aria-hidden="true" />
           <Image src="/site/logo-white.svg" alt="Clairday" width={205} height={48} />
-          <h2>Get the launch email.</h2>
-          <p>We’ll email you once when Clairday hits the Mac App Store for $9.99.</p>
-          <Suspense fallback={<Waitlist initial={null} />}>
-            <WaitlistFromUrl searchParams={searchParams} />
-          </Suspense>
+          {LAUNCHED ? (
+            <>
+              <h2>Start with today.</h2>
+              <p>Try every feature free for 7 days. Then pay once if you’d like to keep it.</p>
+            </>
+          ) : (
+            <>
+              <h2>Get the launch email.</h2>
+              <p>We’ll email you once when Clairday hits the Mac App Store for $9.99.</p>
+              <Suspense fallback={<Waitlist initial={null} />}>
+                <WaitlistFromUrl searchParams={searchParams} />
+              </Suspense>
+            </>
+          )}
           <div className="cta">
+            {LAUNCHED && <a href={APP_STORE_URL} className="btn">Get it on the Mac App Store</a>}
             <Link href="/app" className="nav-link">Try the interactive demo</Link>
           </div>
         </section>
