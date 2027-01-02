@@ -296,6 +296,13 @@ export default function Home({ searchParams }: PageProps<"/">) {
           <Link href="/privacy">Privacy</Link>
           <Link href="/app">Mac playground</Link>
         </span>
+        {/* Apple asks for this once on a website that uses its names, without ® or ™ outside the U.S. Its trademark list
+            (apple.com/legal/intellectual-property/trademark/appletmlist.html) says which is which; "Apple Intelligence"
+            isn't registered. When a page uses another of its names, add it here. */}
+        <p className="foot-marks">
+          Apple, Finder, Mac, macOS, Siri and Xcode are trademarks and App Store and iCloud are service marks of Apple
+          Inc., registered in the U.S. and other countries and regions. Apple Intelligence is a trademark of Apple Inc.
+        </p>
       </footer>
     </div>
   );

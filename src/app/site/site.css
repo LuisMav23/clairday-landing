@@ -1199,6 +1199,9 @@
 .site .foot a { text-decoration: none; }
 .site .foot a:hover { color: var(--ink); }
 .site .foot-links { display: flex; gap: 24px; }
+/* Apple's credit line, on the home page only. */
+.site .foot:has(.foot-marks) { flex-wrap: wrap; gap: 14px 24px; }
+.site .foot-marks { flex-basis: 100%; margin-top: 14px; font-size: 12px; line-height: 1.5; opacity: 0.8; text-wrap: balance; }
 
 /* ---------- Reading pages (/support, /privacy) ----------
    The landing page's day beside a column of text. --lane is the empty sky right of the column;
