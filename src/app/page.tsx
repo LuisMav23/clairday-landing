@@ -9,6 +9,7 @@ import { FocusNotch } from "./site/focus-notch";
 import { HeroDemo } from "./site/hero-demo";
 import { HeroKeys } from "./site/hero-keys";
 import { KeyList } from "./site/key-list";
+import { LocalPrice } from "./site/local-price";
 import { Morning } from "./site/morning";
 import { NowPill } from "./site/now-pill";
 import { Overview } from "./site/overview";
@@ -218,18 +219,26 @@ export default function Home({ searchParams }: PageProps<"/">) {
             <div className="price-launch" data-anim="pricing-launch">
               <h3>Launch price</h3>
               <p className="price-amount">
-                <strong className="price-digits">
-                  <span className="sr-only">$9.99</span>
-                  <span className="price-figures" aria-hidden="true">
-                    {Array.from("$9.99", (figure, index) => (
-                      <span key={index} style={{ "--figure": index } as React.CSSProperties}>{figure}</span>
-                    ))}
-                  </span>
-                </strong>
-                <s className="price-was"><span className="sr-only">Regular price </span>$17.99</s>
-                <span>one time</span>
+                <LocalPrice>
+                  {({ launch, regular }) => (
+                    <>
+                      <strong className="price-digits">
+                        <span className="sr-only">{launch}</span>
+                        <span className="price-figures" aria-hidden="true">
+                          {Array.from(launch, (figure, index) => (
+                            <span key={index} data-figure={figure} style={{ "--figure": index } as React.CSSProperties}>{figure}</span>
+                          ))}
+                        </span>
+                      </strong>
+                      <span className="price-terms">
+                        <s className="price-was"><span className="sr-only">Regular price </span>{regular}</s>
+                        <span>one time</span>
+                      </span>
+                    </>
+                  )}
+                </LocalPrice>
               </p>
-              <p className="price-detail">$8 off for the first 30 days after launch.</p>
+              <p className="price-detail"><LocalPrice>{({ off }) => `${off} off for the first 30 days after launch.`}</LocalPrice></p>
               <p className="price-detail">It ends then, even if your trial is still running.</p>
               {!LAUNCHED && <p className="price-detail"><a href="#waitlist" className="wl-link">Join the waitlist</a> to hear when it starts.</p>}
             </div>
@@ -237,15 +246,19 @@ export default function Home({ searchParams }: PageProps<"/">) {
             <dl className="price-options">
               <div data-anim="pricing-option">
                 <dt>Regular price</dt>
-                <dd><strong>$17.99</strong> one time</dd>
+                <dd><strong><LocalPrice>{({ regular }) => regular}</LocalPrice></strong> one time</dd>
                 <dd className="price-detail">After the launch offer ends.</dd>
               </div>
             </dl>
           </div>
           <p className="price-platform">
-            {LAUNCHED
-              ? "U.S. prices. Other countries see their own in the App Store. Not available in the EU or mainland China yet."
-              : "Planned U.S. pricing · macOS 14 Sonoma or later"}
+            <LocalPrice>
+              {({ place }) =>
+                LAUNCHED
+                  ? `${place ? `Prices for ${place}. Your App Store country sets what you pay.` : "U.S. prices. Other countries see their own in the App Store."} Not available in the EU or mainland China yet.`
+                  : `${place ? `Planned prices for ${place}` : "Planned U.S. pricing"} · macOS 14 Sonoma or later`
+              }
+            </LocalPrice>
           </p>
           <p className="switch" data-anim="paste">
             <span className="pasted">Bringing a list with you? Paste it into Clairday. Each line becomes a task, dates included.</span>
@@ -263,7 +276,7 @@ export default function Home({ searchParams }: PageProps<"/">) {
           ) : (
             <>
               <h2>Get the launch email.</h2>
-              <p>We’ll email you once when Clairday hits the Mac App Store for $9.99.</p>
+              <p><LocalPrice>{({ launch }) => `We’ll email you once when Clairday hits the Mac App Store for ${launch}.`}</LocalPrice></p>
               <Suspense fallback={<Waitlist initial={null} />}>
                 <WaitlistFromUrl searchParams={searchParams} />
               </Suspense>

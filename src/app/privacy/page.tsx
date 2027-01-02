@@ -5,7 +5,7 @@ import { Contact, ReadingPage } from "../site/reading-page";
 
 // Every line here describes what the Mac app and this site really do. When one of them changes
 // (a new permission, a new service, a new kind of data), change this page and its date with it.
-const UPDATED = LAUNCHED ? { iso: "2027-01-26", text: "January 26, 2027" } : { iso: "2026-12-27", text: "December 27, 2026" };
+const UPDATED = LAUNCHED ? { iso: "2027-01-12", text: "January 12, 2027" } : { iso: "2027-01-02", text: "January 2, 2027" };
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -115,7 +115,8 @@ export default function Privacy() {
         <li>
           <strong>Hosting:</strong> Vercel runs this site. Like any web host, it handles technical details such as
           your IP address to deliver the pages, under{" "}
-          <a href="https://vercel.com/legal/privacy-notice">its privacy policy</a>.
+          <a href="https://vercel.com/legal/privacy-notice">its privacy policy</a>. It also tells the page which
+          country you seem to be in, so we can show local prices. We don’t keep that.
         </li>
       </ul>
       <p>We don’t use advertising or tracking cookies, and we don’t sell your information.</p>

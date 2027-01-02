@@ -1146,6 +1146,8 @@
   letter-spacing: -0.045em;
   font-variant-numeric: tabular-nums;
 }
+/* Wraps under a long price as one piece. */
+.site .price-terms { display: inline-flex; align-items: baseline; gap: 12px; white-space: nowrap; }
 .site .price-was {
   color: var(--ink-2);
   font-size: clamp(24px, 3.4vw, 34px);
@@ -1156,6 +1158,8 @@
 }
 .site .price-figures { display: inline-flex; }
 .site .price-figures > span { display: block; }
+/* Its crossbar runs into the next figure at this size. */
+.site .price-figures > [data-figure="₱"] { margin-inline-end: 0.06em; }
 .site .price-options {
   display: grid;
   align-content: center;
