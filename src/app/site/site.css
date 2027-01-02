@@ -1308,6 +1308,57 @@
 @keyframes rp-rise { from { transform: translateY(60vh); } to { transform: none; } }
 @keyframes rp-set { from { transform: none; } to { transform: translateY(26vh); } }
 
+/* ---------- Wallpapers (/wallpapers) ----------
+   The five pictures themselves, edge to edge, in the day's order. A picture's own ground is the bottom
+   250 of its 1080 points: its name and its button stand there, so the sky and the sun stay clear.
+   The first one's sky carries on above it in the page's own colour, and holds the headline. */
+
+.site.walls .nav { max-width: var(--wide); }
+.site.walls main > .wp { display: grid; max-width: none; padding: 0; }
+.site .wp > * { grid-area: 1 / 1; min-width: 0; }
+.site .wp-sky { position: relative; align-self: end; margin: 0; }
+.site .wp-sky img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: var(--fill); }
+.site .wp-sky figcaption {
+  position: absolute;
+  inset: auto 0 0;
+  height: 23.15%;
+  width: 100%;
+  max-width: var(--wide);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+  display: flex;
+  align-items: center;
+  gap: 0 clamp(14px, 1.6vw, 26px);
+}
+.site .wp-sky h2 { font-size: clamp(32px, 4.6vw, 74px); }
+.site .wp-sky p { margin-top: 0.5em; font-size: clamp(15px, 1.3vw, 20px); font-weight: 500; color: var(--ink-2); }
+.site .wp-sky .btn { margin-left: auto; }
+
+/* The sun's top is at 50.9% of the picture, so this keeps the words above it at every width. */
+.site .wp-intro { position: relative; z-index: 1; width: 100%; max-width: var(--wide); margin: 0 auto; padding: clamp(20px, 4vh, 48px) var(--gutter) calc(27.7vw + clamp(40px, 5vw, 80px)); pointer-events: none; }
+.site .wp-intro > * { pointer-events: auto; width: fit-content; }
+.site .wp-intro h1 { font-size: clamp(46px, 6.4vw, 80px); max-width: 11ch; }
+.site .wp-intro .rp-lede { max-width: 30rem; }
+.site .wp-on-touch { display: none; }
+@media (hover: none) and (pointer: coarse) {
+  .site .wp-on-mac { display: none; }
+  .site .wp-on-touch { display: inline; }
+}
+
+.site.walls .wp-end { padding-top: clamp(96px, 12vw, 160px); }
+.site .wp-end::after { top: 0; }
+.site .wp-end p { text-wrap: balance; }
+.site .wp-end .availability { margin-top: 20px; font-size: 15px; }
+
+/* On a phone each picture is cropped to the shape of a post, so its ground has room for the name and the button. */
+@media (max-width: 640px) {
+  .site .wp-sky img { aspect-ratio: 4 / 5; }
+  .site .wp-sky figcaption { display: grid; grid-template-columns: 1fr auto; align-content: center; }
+  .site .wp-sky p { margin-top: 4px; }
+  .site .wp-sky .btn { grid-area: 1 / 2 / span 2; align-self: center; }
+  .site .wp-intro { padding-bottom: calc(61.5vw + 36px); }
+}
+
 .site :focus-visible { outline: none; box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent); border-radius: 6px; }
 .site .panel-field input:focus-visible { box-shadow: none; }
 

@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { CONTACT_EMAIL } from "@/lib/contact";
 import { APPEAR_SCRIPT, Appear } from "./appear";
+import { Foot } from "./foot";
 import { SmoothScroll } from "./smooth-scroll";
 import "./site.css";
 
@@ -42,14 +43,7 @@ export function ReadingPage({ intro, end, children }: {
           <div className="rp-text">{end}</div>
         </section>
       </main>
-      <footer className="foot sky night sky-evening">
-        <span>© 2026 Clairday</span>
-        <span className="foot-links">
-          <Link href="/">Home</Link>
-          <Link href="/support">Support</Link>
-          <Link href="/privacy">Privacy</Link>
-        </span>
-      </footer>
+      <Foot />
     </div>
   );
 }
